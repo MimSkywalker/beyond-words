@@ -1,0 +1,31 @@
+# All hooks run from the local virtual environment, so nothing is downloaded
+# and the tool versions come from requirements-dev.txt only.
+repos:
+  - repo: local
+    hooks:
+      - id: block-env-files
+        name: block .env files
+        language: fail
+        entry: "Environment files hold secrets and must not be committed:"
+        files: '(^|/)\.env($|\.)'
+        exclude: '(^|/)\.env\.example$'
+
+      - id: check-added-large-files
+        name: block files larger than 500 KB
+        language: system
+        entry: .venv/bin/check-added-large-files --maxkb=500
+        stages: [pre-commit]
+
+      - id: ruff-check
+        name: ruff lint
+        language: system
+        entry: .venv/bin/ruff check --force-exclude
+        types_or: [python, pyi]
+        require_serial: true
+
+      - id: ruff-format
+        name: ruff format
+        language: system
+        entry: .venv/bin/ruff format --check --force-exclude
+        types_or: [python, pyi]
+        require_serial: true
