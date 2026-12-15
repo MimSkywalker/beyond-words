@@ -1,0 +1,11 @@
+# Production dependencies
+Django==5.2.20
+django-environ==0.14.0
+psycopg[binary]==3.3.10
+whitenoise==6.12.0
+
+# Indirect dependencies, pinned for repeatable installs
+asgiref==3.14.0
+psycopg-binary==3.3.10
+sqlparse==0.6.1
+typing-extensions==4.16.0; python_version < "3.13"

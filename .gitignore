@@ -1,7 +1,28 @@
+# Secrets
 .env
+.env.*
+!.env.example
+
+# Python
 .venv/
 __pycache__/
+*.py[cod]
+
+# Django
 media/
 staticfiles/
+
+# Tools
+bin/tailwindcss
 node_modules/
+.ruff_cache/
+
+# Tests
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+test-results/
+
+# Temporary files
 tmp/
