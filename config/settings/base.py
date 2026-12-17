@@ -69,6 +69,8 @@ DATABASES = {
         "PASSWORD": env("DB_PASSWORD"),
         "HOST": env("DB_HOST"),
         "PORT": env.int("DB_PORT"),
+        # Give up after 5 seconds. The default is over 2 minutes, with the visitor waiting.
+        "OPTIONS": {"connect_timeout": 5},
     }
 }
 

@@ -51,3 +51,7 @@ def test_production_settings_pass_the_deploy_check():
     assert result.returncode == 0, output
     # HSTS (W004) stays off until the site has its final domain and HTTPS.
     assert set(re.findall(r"\(([a-z_]+\.[EWC]\d+)\)", output)) == {"security.W004"}, output
+
+
+def test_database_connection_gives_up_quickly():
+    assert connection.get_connection_params()["connect_timeout"] <= 10
