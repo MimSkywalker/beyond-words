@@ -40,6 +40,8 @@ def test_production_settings_pass_the_deploy_check():
         "DJANGO_SECRET_KEY": "0123456789-abcdefghijklmnopqrstuvwxyz-only-for-this-test",
         "DJANGO_ALLOWED_HOSTS": "example.com",
     }
+    # Only the browser tests need this variable; it must never reach production.
+    env.pop("DJANGO_ALLOW_ASYNC_UNSAFE", None)
     result = subprocess.run(
         [sys.executable, "manage.py", "check", "--deploy"],
         cwd=settings.BASE_DIR,

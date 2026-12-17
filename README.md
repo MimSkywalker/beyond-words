@@ -1,3 +1,111 @@
 # Beyond Words
 
 A bilingual (Persian and English) linguistics website, built with Django and PostgreSQL.
+
+The project is at an early stage: for now it has the base setup and one test page.
+
+## Requirements
+
+- Linux or WSL2
+- Python 3.12 or newer
+- PostgreSQL 14 or newer
+
+Node.js is not needed.
+
+## Setup
+
+Run every command from the project folder.
+
+1. Create the virtual environment and install the packages:
+
+   ```bash
+   python3 -m venv .venv
+   .venv/bin/pip install -r requirements-dev.txt
+   .venv/bin/pre-commit install
+   ```
+
+2. Create a PostgreSQL user and database. The tests need the `CREATEDB` permission,
+   because they create a temporary database:
+
+   ```sql
+   CREATE ROLE your_db_user LOGIN CREATEDB PASSWORD 'your_db_password';
+   CREATE DATABASE your_db_name OWNER your_db_user;
+   ```
+
+3. Copy `.env.example` to `.env` and fill in your own values. Never commit `.env`.
+
+4. Create the tables and an admin user:
+
+   ```bash
+   .venv/bin/python manage.py migrate
+   .venv/bin/python manage.py createsuperuser
+   ```
+
+5. Start the site and open <http://localhost:8001>:
+
+   ```bash
+   .venv/bin/python manage.py runserver 8001
+   ```
+
+## Tests
+
+```bash
+.venv/bin/pytest -m "not e2e"          # fast tests
+.venv/bin/pytest -m "not e2e" --cov    # fast tests with coverage
+.venv/bin/pytest -m e2e                # browser tests
+.venv/bin/pytest                       # all tests
+```
+
+The browser tests need Chromium. Install it once:
+
+```bash
+.venv/bin/playwright install chromium
+```
+
+If Chromium does not start because of missing system libraries, install them with
+`sudo .venv/bin/playwright install-deps chromium`.
+
+## Code style
+
+Ruff checks the code before every commit. To run it by hand:
+
+```bash
+.venv/bin/ruff check .
+.venv/bin/ruff format .
+```
+
+## Styles
+
+The site uses Tailwind CSS through its standalone program. Download it once
+(this is the version for 64-bit Intel and AMD Linux):
+
+```bash
+mkdir -p bin
+curl -fL -o bin/tailwindcss https://github.com/tailwindlabs/tailwindcss/releases/download/v4.3.5/tailwindcss-linux-x64
+echo "e47695cee3f0d90623a91f3939b08bdee610eb5ad99340adff9d4145b284d6cc  bin/tailwindcss" | sha256sum -c
+chmod +x bin/tailwindcss
+```
+
+Build the styles after every change in `templates/` or `assets/css/input.css`,
+and commit the result together with the change:
+
+```bash
+./bin/tailwindcss -i assets/css/input.css -o static/css/site.css --minify
+```
+
+Add `--watch` to rebuild automatically while you work.
+
+## Demo data
+
+```bash
+.venv/bin/python manage.py seed_demo
+```
+
+Use `--only <app>` for one app, and `--reset` to delete the demo data and create it again.
+The command refuses to run when `DEBUG` is off, unless `--allow-staging` is given.
+Never use that option on the live site.
+
+## Font license
+
+The Shabnam font is licensed under the SIL Open Font License 1.1.
+See `static/fonts/shabnam/LICENSE.txt`.
