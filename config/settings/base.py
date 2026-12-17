@@ -21,6 +21,13 @@ INSTALLED_APPS = [
     # Let WhiteNoise serve static files in development too, as in production.
     "whitenoise.runserver_nostatic",
     "django.contrib.staticfiles",
+    # Site apps
+    "core",
+    "resume",
+    "contact",
+    "school",
+    "publications",
+    "journal",
 ]
 
 MIDDLEWARE = [

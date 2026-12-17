@@ -1,0 +1,53 @@
+import os
+import re
+import subprocess
+import sys
+
+import pytest
+from django.apps import apps
+from django.conf import settings
+from django.core.management import call_command
+from django.db import connection
+
+SITE_APPS = ["core", "resume", "contact", "school", "publications", "journal"]
+
+
+@pytest.mark.parametrize("label", SITE_APPS)
+def test_site_app_is_installed_with_persian_name(label):
+    verbose_name = apps.get_app_config(label).verbose_name
+    assert re.search(r"[؀-ۿ]", verbose_name)
+    assert not re.search(r"[A-Za-z]", verbose_name)
+
+
+@pytest.mark.django_db
+def test_database_is_postgresql():
+    assert connection.vendor == "postgresql"
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT 1")
+        assert cursor.fetchone() == (1,)
+
+
+@pytest.mark.django_db
+def test_no_missing_migrations():
+    call_command("makemigrations", check=True, dry_run=True)
+
+
+def test_production_settings_pass_the_deploy_check():
+    # A separate process, because the settings of this one are already loaded.
+    env = {
+        **os.environ,
+        "DJANGO_SETTINGS_MODULE": "config.settings.prod",
+        "DJANGO_SECRET_KEY": "0123456789-abcdefghijklmnopqrstuvwxyz-only-for-this-test",
+        "DJANGO_ALLOWED_HOSTS": "example.com",
+    }
+    result = subprocess.run(
+        [sys.executable, "manage.py", "check", "--deploy"],
+        cwd=settings.BASE_DIR,
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    output = result.stdout + result.stderr
+    assert result.returncode == 0, output
+    # HSTS (W004) stays off until the site has its final domain and HTTPS.
+    assert set(re.findall(r"\(([a-z_]+\.[EWC]\d+)\)", output)) == {"security.W004"}, output
