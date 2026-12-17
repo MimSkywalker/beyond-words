@@ -1,0 +1,65 @@
+/*
+ * Tailwind source. The result is static/css/site.css; never edit that file by hand.
+ * This file stays outside static/, because collectstatic cannot resolve the import below.
+ */
+
+/* Read class names from the templates only. */
+@import "tailwindcss" source(none);
+@source "../../templates";
+
+/* The font paths are relative to static/css/site.css. */
+@font-face {
+  font-family: "Shabnam";
+  src: url("../fonts/shabnam/Shabnam-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Shabnam";
+  src: url("../fonts/shabnam/Shabnam-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Shabnam";
+  src: url("../fonts/shabnam/Shabnam-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Shabnam";
+  src: url("../fonts/shabnam/Shabnam-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* "static" writes every variable to the result, even the unused ones. */
+@theme static {
+  /* Remove all default colors, so only the site palette exists. */
+  --color-*: initial;
+  --color-gray: #bec5ca;
+  --color-peach: #f6d9c8;
+  --color-orange: #e99b70;
+  --color-bg: #f8f7f4;
+  --color-text: #444441;
+  --color-card: #ffffff;
+  --color-border: #e4e5e2;
+
+  --font-sans: "Shabnam", Tahoma, sans-serif;
+  /* Placeholder until the English serif font is chosen. */
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+}
