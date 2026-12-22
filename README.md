@@ -2,7 +2,8 @@
 
 A bilingual (Persian and English) linguistics website, built with Django and PostgreSQL.
 
-The project is at an early stage: for now it has the base setup and one test page.
+The project is at an early stage: for now it has the site settings, both languages,
+the base models for content, and a placeholder page for each section.
 
 ## Requirements
 
@@ -46,6 +47,9 @@ Run every command from the project folder.
    ```bash
    .venv/bin/python manage.py runserver 8001
    ```
+
+   To see the real error pages instead of Django's debug pages, put `DJANGO_DEBUG=off`
+   before the command.
 
 ## Tests
 

@@ -3,6 +3,7 @@
 from django.conf.urls.i18n import i18n_patterns
 from django.urls import include, path
 
+from config.urls import handler404  # noqa: F401
 from config.urls import urlpatterns as site_urlpatterns
 
 urlpatterns = [

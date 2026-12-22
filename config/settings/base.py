@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
+    "django.contrib.sitemaps",
     # Let WhiteNoise serve static files in development too, as in production.
     "whitenoise.runserver_nostatic",
     "django.contrib.staticfiles",

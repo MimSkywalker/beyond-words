@@ -34,5 +34,6 @@ def test_admin_is_always_persian(english_client):
     assert 'lang="fa" dir="rtl"' in response.content.decode()
 
 
+@pytest.mark.django_db
 def test_unknown_language_prefix_is_not_found(client):
     assert client.get("/de/").status_code == 404

@@ -66,3 +66,19 @@ def test_home_page_and_language_switch(watched_page, live_server, width):
     page.locator("[data-language-switch]").click()
     expect(page).to_have_url(f"{live_server.url}/fa/resume/")
     page.wait_for_load_state("networkidle")
+
+
+@pytest.mark.parametrize("language", ["fa", "en"])
+def test_not_found_page(page, live_server, width, language):
+    response = page.goto(f"{live_server.url}/{language}/unknown/", wait_until="networkidle")
+    assert response.status == 404
+    message = "This page was not found."
+    expect(page.get_by_role("heading", level=1)).to_have_text(
+        fa(message) if language == "fa" else message
+    )
+    assert page.evaluate("document.documentElement.scrollWidth") <= width
+
+    home = "Back to the homepage"
+    page.get_by_role("link", name=fa(home) if language == "fa" else home).click()
+    expect(page).to_have_url(f"{live_server.url}/{language}/")
+    page.wait_for_load_state("networkidle")

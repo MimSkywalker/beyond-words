@@ -1,5 +1,6 @@
 from django.http import Http404
-from django.shortcuts import redirect
+from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.utils.translation import get_language
 from django.views.generic import TemplateView
 
@@ -21,6 +22,13 @@ class SectionMixin:
 
     def get_context_data(self, **kwargs):
         return super().get_context_data(section=self.section, **kwargs)
+
+
+def page_not_found(request, exception):
+    """The 404 page. It has no version in the other language, so the switch goes home."""
+    home_url = in_language(other_language(), lambda: reverse("core:home"))
+    context = language_context(request, {}, fallback_url=home_url)
+    return render(request, "404.html", context, status=404)
 
 
 class HomeView(SectionMixin, TemplateView):

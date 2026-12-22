@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 10:56+0330\n"
-"PO-Revision-Date: 2026-12-22 10:56+0330\n"
+"POT-Creation-Date: 2026-12-22 10:58+0330\n"
+"PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fa\n"
@@ -322,6 +322,30 @@ msgstr "نشریه"
 #: journal/apps.py
 msgid "Linguistics Journal"
 msgstr "نشریهٔ زبان‌شناسی"
+
+#: templates/404.html
+msgid "Page not found"
+msgstr "صفحه پیدا نشد"
+
+#: templates/404.html
+msgid "This page was not found."
+msgstr "این صفحه پیدا نشد."
+
+#: templates/404.html
+msgid "The address may have changed or been typed wrong."
+msgstr "شاید نشانی عوض شده یا اشتباه نوشته شده باشد."
+
+#: templates/404.html templates/500.html
+msgid "Back to the homepage"
+msgstr "بازگشت به صفحهٔ اول"
+
+#: templates/500.html
+msgid "Something went wrong"
+msgstr "مشکلی پیش آمد"
+
+#: templates/500.html
+msgid "The problem is on our side. Please try again in a few minutes."
+msgstr "مشکل از سایت است. لطفاً چند دقیقهٔ دیگر دوباره تلاش کنید."
 
 #: templates/base.html
 msgid "Main menu"
