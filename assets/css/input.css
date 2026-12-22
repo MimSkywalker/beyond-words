@@ -40,6 +40,23 @@
   font-display: swap;
 }
 
+/* Variable fonts: one file holds every weight from 400 to 800. */
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/eb-garamond/EBGaramond.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/eb-garamond/EBGaramond-Italic.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}
+
 /* "static" writes every variable to the result, even the unused ones. */
 @theme static {
   /* Remove all default colors, so only the site palette exists. */
@@ -53,8 +70,8 @@
   --color-border: #e4e5e2;
 
   --font-sans: "Shabnam", Tahoma, sans-serif;
-  /* Placeholder until the English serif font is chosen. */
-  --font-serif: Georgia, "Times New Roman", serif;
+  /* Also used for IPA, always upright: the italic file has almost no IPA characters. */
+  --font-serif: "EB Garamond", "Times New Roman", serif;
 }
 
 @layer base {

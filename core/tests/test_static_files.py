@@ -34,8 +34,8 @@ def test_site_css_defines_only_the_palette_colors():
 def test_site_css_loads_nothing_from_other_sites():
     css = read_site_css()
     urls = [url.strip("\"'") for url in re.findall(r"url\(([^)]+)\)", css)]
-    assert len(urls) == 4
-    assert all(url.startswith("../fonts/shabnam/") for url in urls)
+    assert len(urls) == 6
+    assert all(url.startswith(("../fonts/shabnam/", "../fonts/eb-garamond/")) for url in urls)
     assert "@import" not in css
 
 
@@ -51,4 +51,7 @@ def test_collectstatic_works_with_the_production_storage(settings, tmp_path):
     assert re.fullmatch(r"static/css/site\.\w+\.css", staticfiles_storage.url("css/site.css")[1:])
     collected_css = next((tmp_path / "css").glob("site.*.css")).read_text(encoding="utf-8")
     assert re.search(r"Shabnam-Regular\.\w{12}\.woff2", collected_css)
+    assert re.search(r"EBGaramond\.\w{12}\.woff2", collected_css)
+    assert re.search(r"EBGaramond-Italic\.\w{12}\.woff2", collected_css)
     assert (tmp_path / "fonts/shabnam/LICENSE.txt").exists()
+    assert (tmp_path / "fonts/eb-garamond/OFL.txt").exists()

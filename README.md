@@ -105,7 +105,11 @@ Use `--only <app>` for one app, and `--reset` to delete the demo data and create
 The command refuses to run when `DEBUG` is off, unless `--allow-staging` is given.
 Never use that option on the live site.
 
-## Font license
+## Font licenses
 
-The Shabnam font is licensed under the SIL Open Font License 1.1.
-See `static/fonts/shabnam/LICENSE.txt`.
+Both fonts are licensed under the SIL Open Font License 1.1.
+
+- Shabnam: see `static/fonts/shabnam/LICENSE.txt`.
+- EB Garamond: see `static/fonts/eb-garamond/OFL.txt`. The files are the variable fonts from
+  [google/fonts](https://github.com/google/fonts/tree/f8c1d3d6cc75e30d77130bdcbfbff27e3b6233fe/ofl/ebgaramond),
+  converted to WOFF2 with every glyph kept.
