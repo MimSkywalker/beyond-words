@@ -1,8 +1,6 @@
 import re
 
 import pytest
-from django.conf import settings
-from django.contrib.auth import get_user_model
 from playwright.sync_api import expect
 
 from core.models import SiteSettings
@@ -10,24 +8,9 @@ from tests.testapp.factories import ArticleFactory
 from tests.testapp.models import Article
 from tests.utils import fa
 
+from .helpers import settle
+
 pytestmark = [pytest.mark.e2e, pytest.mark.urls("tests.testapp.root_urls")]
-
-PASSWORD = "test-password"  # noqa: S105
-
-
-@pytest.fixture
-def fateme(db):
-    return get_user_model().objects.create_superuser("fateme", password=PASSWORD)
-
-
-@pytest.fixture
-def admin_page(watched_page, live_server, client, fateme):
-    """A page that is logged in, and fails on any outside request."""
-    client.force_login(fateme)
-    name = settings.SESSION_COOKIE_NAME
-    cookie = {"name": name, "value": client.cookies[name].value, "url": live_server.url}
-    watched_page.context.add_cookies([cookie])
-    return watched_page
 
 
 def test_login_and_start_page(watched_page, live_server, fateme, width, assert_no_green):
@@ -35,7 +18,7 @@ def test_login_and_start_page(watched_page, live_server, fateme, width, assert_n
     page.goto(f"{live_server.url}/admin/", wait_until="networkidle")
     assert_no_green(page)
     page.locator("[name=username]").fill("fateme")
-    page.locator("[name=password]").fill(PASSWORD)
+    page.locator("[name=password]").fill("test-password")
     page.locator("[type=submit]").click()
     expect(page).to_have_title(re.compile(fa("Fateme Ebrahimipur")))
     page.wait_for_load_state("networkidle")
@@ -91,7 +74,7 @@ def test_address_is_made_while_typing_the_english_title(admin_page, live_server)
     page.locator("nav > a", has_text=re.compile(fa("English"))).click()
     page.locator("[name=title_en]").press_sequentially("What is Syntax")
     expect(page.locator("[name=slug]")).to_have_value("what-is-syntax")
-    page.wait_for_load_state("networkidle")
+    settle(page)
 
 
 def test_button_updates_all_texts(admin_page, live_server, assert_no_green):

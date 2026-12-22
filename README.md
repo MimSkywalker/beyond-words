@@ -138,10 +138,11 @@ no other server. Each folder has its license.
 
 | Library | Version | Used for | Changes |
 | --- | --- | --- | --- |
+| [EasyMDE](https://www.npmjs.com/package/easymde/v/2.21.0) | 2.21.0 | The Markdown editor of the admin | None. These are the two files of `dist/` |
 | [KaTeX](https://www.npmjs.com/package/katex/v/0.19.1) | 0.19.1 | Formulas | Only the WOFF2 fonts are kept, and `katex.min.css` names no other format |
 | [Mermaid](https://www.npmjs.com/package/mermaid/v/12.4.1) | 12.4.1 | Diagrams | None. These are `mermaid.esm.min.mjs` and its folder in `chunks/`, without the source maps |
 
-A page downloads them only if its text has a formula or a diagram.
+A page downloads KaTeX or Mermaid only if its text has a formula or a diagram.
 
 To remove the other font formats from a new version of KaTeX:
 

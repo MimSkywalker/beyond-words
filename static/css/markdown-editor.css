@@ -1,0 +1,150 @@
+/*
+ * The Markdown editor, in the palette of the site. Loaded after the CSS of EasyMDE,
+ * which colors its text in green, blue and red.
+ */
+
+.markdown-editor {
+  --gray: #bec5ca;
+  --peach: #f6d9c8;
+  --orange: #f0803c;
+  --background: #f8f7f4;
+  --text: #444441;
+  --card: #ffffff;
+  --border: #e4e5e2;
+
+  color: var(--text);
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+/* In the admin the label goes above the editor, to leave more room for it. */
+.field-line:has(.markdown-editor) {
+  align-items: stretch;
+  flex-direction: column;
+}
+
+.markdown-editor .editor-toolbar {
+  background: var(--background);
+  border-color: var(--border);
+  padding: 0.25rem;
+}
+
+.markdown-editor .editor-toolbar button {
+  color: var(--text);
+  height: 2rem;
+  min-width: 2rem;
+}
+
+.markdown-editor .editor-toolbar button.active,
+.markdown-editor .editor-toolbar button:hover {
+  background: var(--peach);
+  border-color: transparent;
+}
+
+.markdown-editor .editor-toolbar button:focus-visible {
+  outline: 2px solid var(--orange);
+}
+
+.markdown-editor .editor-toolbar i.separator {
+  border-inline: 1px solid var(--border);
+  border-inline-end: 0;
+}
+
+/* The same rules as in Unfold, for pages that do not load it. */
+.markdown-editor .material-symbols-outlined {
+  direction: ltr;
+  display: inline-block;
+  font-family: "Material Symbols Outlined";
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.markdown-editor .CodeMirror {
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--text);
+  font-family: "Shabnam", "EB Garamond", Tahoma, sans-serif;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.markdown-editor .CodeMirror-focused {
+  border-color: var(--orange);
+}
+
+.markdown-editor .CodeMirror .CodeMirror-cursor {
+  border-color: var(--text);
+}
+
+.markdown-editor .CodeMirror .CodeMirror-line [class*="cm-"] {
+  color: inherit;
+}
+
+.markdown-editor .CodeMirror .CodeMirror-line .cm-comment {
+  background: var(--background);
+}
+
+.markdown-editor .CodeMirror .CodeMirror-line [class*="cm-header"] {
+  font-size: 1.15em;
+  line-height: inherit;
+}
+
+.markdown-editor .CodeMirror .CodeMirror-line .cm-quote {
+  font-style: normal;
+}
+
+.markdown-editor .CodeMirror .CodeMirror-selected,
+.markdown-editor .CodeMirror-line::selection,
+.markdown-editor .CodeMirror-line span::selection {
+  background: var(--peach);
+}
+
+.markdown-editor-preview {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  height: 24rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.markdown-editor-preview iframe {
+  border: 0;
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.markdown-editor-preview .markdown-editor-loading {
+  visibility: hidden;
+}
+
+.markdown-editor-status:empty,
+.markdown-editor-warnings:empty {
+  display: none;
+}
+
+.markdown-editor-status,
+.markdown-editor-warnings {
+  background: var(--peach);
+  border-radius: 4px;
+  grid-column: 1 / -1;
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+}
+
+@media (min-width: 64rem) {
+  .markdown-editor {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .markdown-editor-preview {
+    height: auto;
+  }
+}

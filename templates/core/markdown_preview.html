@@ -1,0 +1,16 @@
+{% load i18n static %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+  <head>
+    <meta charset="utf-8">
+    <title>{% translate "Preview" %}</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    {% include "components/content_assets.html" with has_math=result.has_math has_mermaid=result.has_mermaid only %}
+  </head>
+  <body class="p-4">
+    {# Cleaned by core.markdown. #}
+    <article>{{ result.html|safe }}</article>
+  </body>
+</html>

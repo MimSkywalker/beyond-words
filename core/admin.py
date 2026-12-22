@@ -16,6 +16,7 @@ from unfold.admin import ModelAdmin
 from unfold.decorators import action
 from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
 
+from .editor import MarkdownEditorWidget
 from .formatting import format_date, format_digits
 from .models import MediaImage, SiteSettings
 from .rerender import rerender_content, rerender_links_after_commit
@@ -210,6 +211,8 @@ class ContentAdmin(UpdateLinksMixin, LanguageLabelsMixin, ModelAdmin, Translatio
     ]
     # Each of these is in the tab of every language.
     translated_fields = ["title", "summary", "body_md", "seo_title", "seo_description"]
+    # The ones that are written in Markdown.
+    markdown_fields = ["body_md"]
     show_language_in_labels = False
 
     link_fields = ["title_fa", "title_en", "slug", "status", "published_at", "show_in_english"]
@@ -227,6 +230,20 @@ class ContentAdmin(UpdateLinksMixin, LanguageLabelsMixin, ModelAdmin, Translatio
             for language, name in settings.LANGUAGES
         ]
         return [(title, {"classes": ["tab"], "fields": list(fields)}) for title, fields in tabs]
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if (
+            field
+            and isinstance(db_field, TranslationField)
+            and db_field.translated_field.name in self.markdown_fields
+        ):
+            pk = request.resolver_match.kwargs.get("object_id")
+            field.widget = MarkdownEditorWidget(
+                language=db_field.language,
+                item=f"{self.model._meta.label_lower}:{pk}" if pk else "",
+            )
+        return field
 
     @admin.display(description=_("publication date (Jalali)"), ordering="published_at")
     def published_date(self, obj):

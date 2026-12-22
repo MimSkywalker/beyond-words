@@ -2,10 +2,17 @@ import os
 from urllib.parse import urlsplit
 
 import pytest
+from django.conf import settings
+from django.contrib.auth import get_user_model
 
 # Playwright keeps an event loop running in the test thread, and Django then
 # refuses normal database calls. The tests are not async, so this is safe here.
 os.environ.setdefault("DJANGO_ALLOW_ASYNC_UNSAFE", "true")
+
+
+def is_cancelled(request):
+    """While you type, the editor itself stops a preview that is already old."""
+    return request.failure == "net::ERR_ABORTED" and request.url.endswith("/markdown-preview/")
 
 
 @pytest.fixture
@@ -13,7 +20,7 @@ def watched_page(page, live_server):
     """A page that fails the test on a missing file, script error or outside request."""
     responses, failed, script_errors = [], [], []
     page.on("response", lambda response: responses.append(response))
-    page.on("requestfailed", lambda request: failed.append(request.url))
+    page.on("requestfailed", lambda request: is_cancelled(request) or failed.append(request.url))
     page.on("pageerror", lambda error: script_errors.append(str(error)))
     yield page
     site = urlsplit(live_server.url).netloc
@@ -21,6 +28,29 @@ def watched_page(page, live_server):
     assert [response.url for response in responses if response.status >= 400] == []
     assert failed == []
     assert script_errors == []
+
+
+@pytest.fixture
+def fateme(db):
+    return get_user_model().objects.create_superuser("fateme", password="test-password")  # noqa: S106
+
+
+@pytest.fixture
+def log_in(live_server, client, fateme):
+    def run(page):
+        client.force_login(fateme)
+        name = settings.SESSION_COOKIE_NAME
+        cookie = {"name": name, "value": client.cookies[name].value, "url": live_server.url}
+        page.context.add_cookies([cookie])
+
+    return run
+
+
+@pytest.fixture
+def admin_page(watched_page, log_in):
+    """A page that is logged in, and fails on any outside request."""
+    log_in(watched_page)
+    return watched_page
 
 
 @pytest.fixture(params=[1440, 390], ids=["desktop", "mobile"])

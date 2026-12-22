@@ -77,3 +77,12 @@ def test_katex_css_uses_only_its_own_woff2_fonts():
     folder = settings.BASE_DIR / "static/vendor/katex"
     urls = re.findall(r"url\(([^)]+)\)", (folder / "katex.min.css").read_text(encoding="utf-8"))
     assert {folder / url for url in urls} == set((folder / "fonts").glob("*.woff2"))
+
+
+def test_hand_written_css_uses_only_the_palette():
+    for name in ["admin.css", "markdown-editor.css"]:
+        css = (settings.BASE_DIR / "static/css" / name).read_text(encoding="utf-8")
+        colors = {expand_hex(color) for color in re.findall(r"#[0-9a-fA-F]{3,8}\b", css)}
+        assert colors <= set(PALETTE.values())
+        assert not re.search(r"\b(rgba?|hsla?|oklch)\(", css)
+        assert "http" not in css

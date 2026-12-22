@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 16:12+0330\n"
+"POT-Creation-Date: 2026-12-22 16:23+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -123,6 +123,90 @@ msgstr "حساب کاربری"
 #: core/apps.py
 msgid "Shared settings and content"
 msgstr "تنظیمات و بخش‌های مشترک"
+
+#: core/editor.py
+msgid "Bold"
+msgstr "پررنگ"
+
+#: core/editor.py
+msgid "Italic"
+msgstr "ایتالیک"
+
+#: core/editor.py
+msgid "Highlight"
+msgstr "هایلایت"
+
+#: core/editor.py
+msgid "Heading"
+msgstr "عنوان بخش"
+
+#: core/editor.py
+msgid "Smaller heading"
+msgstr "عنوان کوچک‌تر"
+
+#: core/editor.py
+msgid "Quote"
+msgstr "نقل‌قول"
+
+#: core/editor.py
+msgid "Note box"
+msgstr "کادر نکته"
+
+#: core/editor.py
+msgid "List"
+msgstr "فهرست"
+
+#: core/editor.py
+msgid "Numbered list"
+msgstr "فهرست شماره‌دار"
+
+#: core/editor.py
+msgid "Table"
+msgstr "جدول"
+
+#: core/editor.py
+msgid "Link to another site"
+msgstr "پیوند به سایت دیگر"
+
+#: core/editor.py
+msgid "Link to a text of this site"
+msgstr "پیوند به مطلبی از همین سایت"
+
+#: core/editor.py
+msgid "Image from the image library"
+msgstr "تصویر از کتابخانهٔ عکس"
+
+#: core/editor.py
+msgid "Formula"
+msgstr "فرمول"
+
+#: core/editor.py
+msgid "Diagram"
+msgstr "نمودار"
+
+#: core/editor.py
+msgid "Footnote"
+msgstr "پانویس"
+
+#: core/editor.py
+msgid "Undo"
+msgstr "برگرداندن"
+
+#: core/editor.py
+msgid "Redo"
+msgstr "انجام دوباره"
+
+#: core/editor.py templates/core/markdown_preview.html
+msgid "Preview"
+msgstr "پیش‌نمایش"
+
+#: core/editor.py
+msgid "The preview could not be updated. Your text is not lost."
+msgstr "پیش‌نمایش به‌روز نشد. متن شما از دست نرفته است."
+
+#: core/editor.py
+msgid "You are logged out. Log in on another tab, then continue here."
+msgstr "از حساب خود خارج شده‌اید. در زبانهٔ دیگری وارد شوید و بعد همین‌جا ادامه دهید."
 
 #: core/formatting.py
 msgctxt "Jalali month"
