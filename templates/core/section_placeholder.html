@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ section.label }} | {{ site.display_name }}{% endblock %}
+
+{% block content %}
+  <h1>{{ section.label }}</h1>
+  <p>{% translate "This section is being prepared." %}</p>
+{% endblock %}

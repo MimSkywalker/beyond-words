@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 10:33+0330\n"
-"PO-Revision-Date: 2026-12-22 10:33+0330\n"
+"POT-Creation-Date: 2026-12-22 10:45+0330\n"
+"PO-Revision-Date: 2026-12-22 10:45+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fa\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: config/settings/base.py
+#: config/settings/base.py templates/base.html
 msgid "Persian"
 msgstr "فارسی"
 
@@ -21,42 +21,158 @@ msgstr "فارسی"
 msgid "English"
 msgstr "انگلیسی"
 
-#: contact/apps.py
+#: contact/apps.py core/sections.py
 msgid "Contact"
 msgstr "ارتباط با من"
+
+#: core/admin.py
+msgid "Name and introduction"
+msgstr "نام و معرفی"
+
+#: core/admin.py
+msgid "Homepage"
+msgstr "صفحهٔ اول"
+
+#: core/admin.py
+msgid "Contact details"
+msgstr "اطلاعات تماس"
+
+#: core/admin.py
+msgid "Social links"
+msgstr "شبکه‌های اجتماعی"
+
+#: core/admin.py
+msgid "Site sections"
+msgstr "بخش‌های سایت"
+
+#: core/admin.py
+msgid "A section that is off is not in the menu and cannot be opened."
+msgstr "بخشی که خاموش باشد در منو نمی‌آید و صفحه‌اش باز نمی‌شود."
 
 #: core/apps.py
 msgid "Shared settings and content"
 msgstr "تنظیمات و بخش‌های مشترک"
 
+#: core/models.py
+msgid "site name"
+msgstr "نام سایت"
+
+#: core/models.py
+msgid "tagline"
+msgstr "زیرعنوان"
+
+#: core/models.py
+msgid "The short line under the site name."
+msgstr "جملهٔ کوتاهی که زیر نام سایت می‌آید."
+
+#: core/models.py
+msgid "short introduction"
+msgstr "معرفی کوتاه"
+
+#: core/models.py
+msgid "photo"
+msgstr "عکس"
+
+#: core/models.py
+msgid "homepage main sentence"
+msgstr "جملهٔ اصلی صفحهٔ اول"
+
+#: core/models.py
+msgid "homepage second sentence"
+msgstr "جملهٔ دوم صفحهٔ اول"
+
+#: core/models.py
+msgid "footer text"
+msgstr "متن فوتر"
+
+#: core/models.py
+msgid "email"
+msgstr "ایمیل"
+
+#: core/models.py
+msgid "phone"
+msgstr "تلفن"
+
+#: core/models.py
+msgid "Telegram link"
+msgstr "لینک تلگرام"
+
+#: core/models.py
+msgid "Instagram link"
+msgstr "لینک اینستاگرام"
+
+#: core/models.py
+msgid "LinkedIn link"
+msgstr "لینک لینکدین"
+
+#: core/models.py
+msgid "Google Scholar link"
+msgstr "لینک گوگل اسکالر"
+
+#: core/models.py
+msgid "ResearchGate link"
+msgstr "لینک ریسرچ‌گیت"
+
+#: core/models.py
+msgid "show the résumé"
+msgstr "نمایش رزومه"
+
+#: core/models.py
+msgid "show the publications"
+msgstr "نمایش آثار علمی"
+
+#: core/models.py
+msgid "show the linguistics school"
+msgstr "نمایش مدرسهٔ زبان‌شناسی"
+
+#: core/models.py
+msgid "show the journal"
+msgstr "نمایش نشریه"
+
+#: core/models.py
+msgid "show the contact page"
+msgstr "نمایش صفحهٔ ارتباط با من"
+
+#: core/models.py
+msgid "site settings"
+msgstr "تنظیمات سایت"
+
+#: core/models.py
+msgid "Fateme Ebrahimipur"
+msgstr "فاطمه ابراهیمی‌پور"
+
+#: core/sections.py
+msgid "Home"
+msgstr "خانه"
+
+#: core/sections.py resume/apps.py
+msgid "Résumé"
+msgstr "رزومه"
+
+#: core/sections.py publications/apps.py
+msgid "Publications"
+msgstr "آثار علمی"
+
+#: core/sections.py school/apps.py
+msgid "Linguistics School"
+msgstr "مدرسهٔ زبان‌شناسی"
+
+#: core/sections.py
+msgid "Journal"
+msgstr "نشریه"
+
 #: journal/apps.py
 msgid "Linguistics Journal"
 msgstr "نشریهٔ زبان‌شناسی"
 
-#: publications/apps.py
-msgid "Publications"
-msgstr "آثار علمی"
+#: templates/base.html
+msgid "Main menu"
+msgstr "منوی اصلی"
 
-#: resume/apps.py
-msgid "Résumé"
-msgstr "رزومه"
+#: templates/base.html
+msgid "Footer menu"
+msgstr "منوی فوتر"
 
-#: school/apps.py
-msgid "Linguistics School"
-msgstr "مدرسهٔ زبان‌شناسی"
-
-#: templates/core/hello.html
-msgid "Hello"
-msgstr "سلام"
-
-#: templates/core/hello.html
-msgid "This site is under construction."
-msgstr "این سایت در حال ساخت است."
-
-#: templates/core/hello.html
-msgid "The database is connected."
-msgstr "اتصال به پایگاه داده برقرار است."
-
-#: templates/core/hello.html
-msgid "The database is not connected. Please try again in a few minutes."
-msgstr "اتصال به پایگاه داده برقرار نیست. لطفاً کمی بعد دوباره تلاش کنید."
+#: templates/core/section_placeholder.html
+msgid "This section is being prepared."
+msgstr "این بخش در حال آماده‌سازی است."

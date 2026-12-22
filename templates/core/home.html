@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>{% firstof site.hero_title site.display_name %}</h1>
+  {% if site.hero_subtitle %}<p>{{ site.hero_subtitle }}</p>{% endif %}
+  {% if site.photo %}<img src="{{ site.photo.url }}" alt="{{ site.display_name }}" width="{{ site.photo.width }}" height="{{ site.photo.height }}">{% endif %}
+  {% if site.intro %}{{ site.intro|linebreaks }}{% endif %}
+{% endblock %}

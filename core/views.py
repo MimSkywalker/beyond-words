@@ -1,29 +1,31 @@
-import logging
+from django.http import Http404
+from django.views.generic import TemplateView
 
-from django.db import Error, connection
-from django.shortcuts import render
-
-logger = logging.getLogger(__name__)
-
-
-def database_is_available():
-    try:
-        with connection.cursor() as cursor:
-            cursor.execute("SELECT 1")
-            cursor.fetchone()
-    except Error:
-        # The details go to the log only, never to the visitor.
-        logger.exception("The database is not available.")
-        return False
-    return True
+from .models import SiteSettings
+from .sections import get_section
 
 
-def hello(request):
-    """Temporary page that shows the site runs and reaches its database."""
-    database_ok = database_is_available()
-    return render(
-        request,
-        "core/hello.html",
-        {"database_ok": database_ok},
-        status=200 if database_ok else 503,
-    )
+class SectionMixin:
+    """Answer 404 while the section of this page is turned off in the site settings."""
+
+    section_key = None
+
+    def dispatch(self, request, *args, **kwargs):
+        self.section = get_section(self.section_key)
+        if not self.section.is_enabled(SiteSettings.load()):
+            raise Http404("This section is turned off.")
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs):
+        return super().get_context_data(section=self.section, **kwargs)
+
+
+class HomeView(SectionMixin, TemplateView):
+    section_key = "home"
+    template_name = "core/home.html"
+
+
+class SectionPlaceholderView(SectionMixin, TemplateView):
+    """Temporary first page of a section, until its own phase builds the real one."""
+
+    template_name = "core/section_placeholder.html"

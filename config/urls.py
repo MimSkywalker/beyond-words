@@ -16,4 +16,9 @@ urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 urlpatterns += i18n_patterns(
     path("", include("core.urls")),
+    path("resume/", include("resume.urls")),
+    path("publications/", include("publications.urls")),
+    path("school/", include("school.urls")),
+    path("journal/", include("journal.urls")),
+    path("contact/", include("contact.urls")),
 )
