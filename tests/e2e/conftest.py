@@ -24,7 +24,10 @@ def watched_page(page, live_server):
     """A page that fails the test on a missing file, script error or outside request."""
     responses, failed, script_errors = [], [], []
     page.on("response", lambda response: responses.append(response))
-    page.on("requestfailed", lambda request: is_cancelled(request) or failed.append(request.url))
+    page.on(
+        "requestfailed",
+        lambda request: is_cancelled(request) or failed.append((request.failure, request.url)),
+    )
     page.on("pageerror", lambda error: script_errors.append(str(error)))
     yield page
     site = urlsplit(live_server.url).netloc

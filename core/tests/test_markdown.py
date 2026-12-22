@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from core.markdown import ImageReference, NoReferences, render_markdown
@@ -58,6 +60,67 @@ def test_empty_text_has_no_result(text):
 )
 def test_basic_markdown(text, expected):
     assert html(text) == expected
+
+
+CODE = '<pre dir="ltr"><code>{}</code></pre>'
+
+
+@pytest.mark.parametrize("indent", ["\t", "    ", "\t\t", " \t "])
+def test_indented_image_code_is_an_image(indent):
+    # A tab comes along when the code is copied from the image list with the mouse.
+    result = html(f"{indent}![[wave.png]]")
+    assert result == html("![[wave.png]]")
+    assert result.startswith("<figure>")
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("\tمتن", "<p>متن</p>"),
+        ("    متن", "<p>متن</p>"),
+        ("یک\n\n    دو **مهم**\n\nسه", "<p>یک</p><p>دو <strong>مهم</strong></p><p>سه</p>"),
+        ("\t## Verb", '<h2 id="verb">Verb</h2>'),
+        ("\t> نقل", "<blockquote><p>نقل</p></blockquote>"),
+        # Only the signs of code make code, also when they are indented.
+        ("```\n    a\n\tb\n```", CODE.format("    a\n\tb\n")),
+        ("\t```\n\ta\n\t```", CODE.format("a\n")),
+        ("\t`a`", '<p><code dir="ltr">a</code></p>'),
+    ],
+)
+def test_indentation_never_makes_code(text, expected):
+    assert html(text).replace(">\n<", "><").strip() == expected
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("- a\n    - b\n        - c\n- d", "a(b(c))d"),
+        ("- a\n\t- b\n\t\t- c\n- d", "a(b(c))d"),
+        ("1. a\n    1. b\n2. c", "a(b)c"),
+        # A list with every line indented.
+        ("\t- a\n\t- b", "ab"),
+        ("    1. a\n    2. b", "ab"),
+        ("\t- a\n\t\t- b\n\t\t- c\n\t- d", "a(bc)d"),
+        ("- a\n\n\t\t- b\n\t\t- c", "a(bc)"),
+        # Only the first line is indented, as after copying from a table.
+        ("\t- a\n- b", "ab"),
+    ],
+)
+def test_nested_and_indented_lists(text, expected):
+    result = re.sub(r"</?p>|\s", "", html(text))
+    result = re.sub(r"^<[uo]l>|</[uo]l>$|</?li>", "", result)
+    assert re.sub(r"<[uo]l>", "(", re.sub(r"</[uo]l>", ")", result)) == expected
+
+
+def test_content_inside_a_list_item():
+    text = "1. یک\n\n    دو\n\n    ```\n    a\n      b\n    ```\n\n    ![[wave.png]]\n2. سه"
+    result = html(text)
+    assert result.count("<ol>") == 1
+    assert result.count("<li>") == 2
+    first = result.partition("</li>")[0]
+    assert "<p>دو</p>" in first
+    assert CODE.format("a\n  b\n") in first
+    assert "<figure>" in first
 
 
 def test_table_keeps_the_alignment():

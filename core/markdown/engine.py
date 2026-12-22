@@ -17,6 +17,7 @@ from .callouts import callouts_plugin
 from .comments import comments_plugin
 from .headings import headings_plugin
 from .highlight import highlight_plugin
+from .indentation import indentation_plugin
 from .ipa import ipa_plugin
 from .links import links_plugin
 from .references import NoReferences
@@ -144,6 +145,7 @@ def build_parser():
         double_inline=True,
     )
     for plugin in [
+        indentation_plugin,
         comments_plugin,
         callouts_plugin,
         highlight_plugin,
@@ -154,8 +156,7 @@ def build_parser():
     ]:
         md.use(plugin)
 
-    for name in ["fence", "code_block"]:
-        md.add_render_rule(name, render_code_block)
+    md.add_render_rule("fence", render_code_block)
     md.add_render_rule("code_inline", render_inline_code)
     for name in MATH_TYPES:
         md.add_render_rule(name, render_math)

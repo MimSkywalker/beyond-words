@@ -40,6 +40,40 @@
     ["redo", "redo", EasyMDE.redo],
   ];
 
+  // The site never reads an indented line as code, so the editor must not color it as code.
+  // CodeMirror has no option for this. Its mode is changed once, for all editors of the page.
+  function ignoreIndentedCode(editor) {
+    const CodeMirror = editor.constructor;
+    const original = CodeMirror.modes.markdown;
+    if (!original.ignoresIndentedCode) {
+      const changed = (...options) => {
+        const mode = original(...options);
+        const readToken = mode.token;
+        mode.token = (stream, state) => {
+          const start = stream.pos;
+          const style = readToken(stream, state);
+          if (!state.indentedCode) return style;
+          // Read the line again, as if its text began at the edge. CodeMirror allows headings,
+          // quotes and lists up to 3 spaces after the last number in listStack.
+          const { listStack } = state;
+          stream.pos = start;
+          state.indentedCode = false;
+          state.indentationDiff = 0;
+          // The mode counts a tab as 4 columns, and the editor as "tabSize".
+          state.indentation = stream.column();
+          state.listStack = [...listStack, state.indentation];
+          const newStyle = readToken(stream, state);
+          state.listStack = [...listStack, ...state.listStack.slice(listStack.length + 1)];
+          return newStyle;
+        };
+        return mode;
+      };
+      changed.ignoresIndentedCode = true;
+      CodeMirror.defineMode("markdown", changed);
+    }
+    editor.setOption("mode", editor.getOption("mode"));
+  }
+
   function createElement(tag, className, parent) {
     const element = document.createElement(tag);
     element.className = className;
@@ -85,6 +119,7 @@
         };
       }),
     });
+    ignoreIndentedCode(editor);
     const label = textarea.id && document.querySelector(`label[for="${textarea.id}"]`);
     if (label) {
       editor.getInputField().setAttribute("aria-label", label.textContent.trim());

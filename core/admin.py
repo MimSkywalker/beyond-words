@@ -166,6 +166,9 @@ class MediaImageAdmin(UpdateLinksMixin, LanguageLabelsMixin, ModelAdmin, Transla
     list_display_links = ["preview", "name"]
     search_fields = ["name", "caption_fa", "caption_en"]
 
+    class Media:
+        js = ["js/copy-code.js"]
+
     @admin.display(description=_("preview"))
     def preview(self, obj):
         if not obj.image:
@@ -176,9 +179,18 @@ class MediaImageAdmin(UpdateLinksMixin, LanguageLabelsMixin, ModelAdmin, Transla
 
     @admin.display(description=_("code for the text"))
     def code_to_copy(self, obj):
-        # One click selects all of it.
+        if not obj.pk:
+            return ""
+        # One click selects all of the code. Selecting it with the mouse in a table can also
+        # copy an invisible tab, so the button is the safe way.
         return format_html(
-            '<code dir="ltr" style="user-select: all">{}</code>', obj.embed_code if obj.pk else ""
+            '<span class="copy-code"><code dir="ltr" style="user-select: all">{code}</code>'
+            '<button type="button" aria-live="polite" data-copy="{code}" data-copied="{copied}" '
+            'data-failed="{failed}">{copy}</button></span>',
+            code=obj.embed_code,
+            copy=_("Copy"),
+            copied=_("Copied"),
+            failed=_("Not copied"),
         )
 
 

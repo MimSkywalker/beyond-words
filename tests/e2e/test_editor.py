@@ -273,3 +273,17 @@ def test_text_that_was_refused_by_the_form_is_still_unsaved(admin_page, live_ser
     page.wait_for_timeout(500)
     assert questions == ["beforeunload"]
     settle(page)
+
+
+def test_editor_does_not_color_indented_lines_as_code(admin_page, live_server):
+    text = (
+        "\t![[photo.jpg]]\n\n    یک پاراگراف\n\n\t## تیتر\n\n- یک\n    - دو\n\n            سه\n\n"
+        "`کد`\n\n```\n    بلوک\n```\n\n    پایان"
+    )
+    editor = open_editor(admin_page, live_server, ArticleFactory(body_md_fa=text))
+    code = editor.locator(".cm-comment").all_text_contents()
+    # Only the two real pieces of code, and not the last line after the block.
+    assert re.sub(r"[`\s]", "", "".join(code)) == "کدبلوک"
+    expect(editor.locator(".cm-header")).to_contain_text(["تیتر"])
+    expect(preview(editor).locator("pre")).to_have_count(1)
+    expect(preview(editor).locator("h2")).to_have_text("تیتر")

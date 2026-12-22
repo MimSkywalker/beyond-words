@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 16:47+0330\n"
+"POT-Creation-Date: 2026-12-22 17:31+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -90,6 +90,18 @@ msgstr "پیش‌نمایش"
 #: core/admin.py
 msgid "code for the text"
 msgstr "کد برای متن"
+
+#: core/admin.py
+msgid "Copy"
+msgstr "کپی"
+
+#: core/admin.py
+msgid "Copied"
+msgstr "کپی شد"
+
+#: core/admin.py
+msgid "Not copied"
+msgstr "کپی نشد"
 
 #: core/admin.py
 msgid "Publishing"
