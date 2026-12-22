@@ -2,7 +2,12 @@
 Django==5.2.20
 django-environ==0.14.0
 django-modeltranslation==0.20.6
+django-unfold==0.110.1
 jdatetime==6.1.1
+linkify-it-py==2.2.3
+markdown-it-py==4.4.0
+mdit-py-plugins==0.8.0
+nh3==0.3.8
 Pillow==13.0.0
 psycopg[binary]==3.3.10
 whitenoise==6.12.0
@@ -10,6 +15,7 @@ whitenoise==6.12.0
 # Indirect dependencies, pinned for repeatable installs
 asgiref==3.14.0
 jalali-core==1.0.1
+mdurl==0.1.2
 psycopg-binary==3.3.10
 sqlparse==0.6.1
 typing-extensions==4.16.0

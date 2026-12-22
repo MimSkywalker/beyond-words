@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 10:58+0330\n"
+"POT-Creation-Date: 2026-12-22 11:39+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -123,6 +123,162 @@ msgstr "اسفند"
 msgid "%(minutes)s min read"
 msgstr "%(minutes)s دقیقه"
 
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Note"
+msgstr "یادداشت"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Abstract"
+msgstr "چکیده"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Summary"
+msgstr "خلاصه"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "In short"
+msgstr "به‌طور خلاصه"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Info"
+msgstr "اطلاعات"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "To do"
+msgstr "کارهای پیش رو"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Tip"
+msgstr "نکته"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Hint"
+msgstr "راهنمایی"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Important"
+msgstr "مهم"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Success"
+msgstr "موفقیت"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Check"
+msgstr "بررسی‌شده"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Done"
+msgstr "انجام‌شده"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Question"
+msgstr "پرسش"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Help"
+msgstr "کمک"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Common question"
+msgstr "پرسش پرتکرار"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Warning"
+msgstr "هشدار"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Caution"
+msgstr "احتیاط"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Attention"
+msgstr "توجه"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Failure"
+msgstr "ناموفق"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Fail"
+msgstr "ناموفق"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Missing"
+msgstr "ناموجود"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Danger"
+msgstr "خطر"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Error"
+msgstr "خطا"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Bug"
+msgstr "ایراد"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Example"
+msgstr "مثال"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Quote"
+msgstr "نقل‌قول"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Citation"
+msgstr "ارجاع"
+
+#: core/markdown/comments.py
+#, python-format
+msgid ""
+"A comment was opened with %% but never closed, so the text after it is "
+"hidden."
+msgstr "یک کامنت با %% باز شده ولی بسته نشده است؛ برای همین متنِ بعد از آن نمایش داده نمی‌شود."
+
+#: core/markdown/engine.py
+msgid "Back to the text"
+msgstr "بازگشت به متن"
+
+#: core/markdown/links.py
+#, python-brace-format
+msgid "The image “{name}” is not in the image library."
+msgstr "عکس «{name}» در کتابخانهٔ عکس نیست."
+
+#: core/markdown/sanitize.py
+#, python-brace-format
+msgid "The image “{url}” is not on this site, so it is not shown."
+msgstr "عکس «{url}» روی این سایت نیست؛ برای همین نمایش داده نمی‌شود."
+
 #: core/models.py
 msgid "site name"
 msgstr "نام سایت"
@@ -240,8 +396,8 @@ msgid ""
 "Leave it empty to use the moment of publishing. With a date in the future, "
 "the item stays hidden until then."
 msgstr ""
-"اگر خالی بماند، همان لحظهٔ انتشار ثبت می‌شود. اگر تاریخ آینده باشد، مطلب تا "
-"آن زمان پنهان می‌ماند."
+"اگر خالی بماند، همان لحظهٔ انتشار ثبت می‌شود. اگر تاریخ آینده باشد، مطلب تا آن "
+"زمان پنهان می‌ماند."
 
 #: core/models.py
 msgid "show in the English section"
