@@ -7,7 +7,7 @@ from django.core.management import call_command
 PALETTE = {
     "gray": "#bec5ca",
     "peach": "#f6d9c8",
-    "orange": "#e99b70",
+    "orange": "#f0803c",
     "bg": "#f8f7f4",
     "text": "#444441",
     "card": "#ffffff",
