@@ -4,8 +4,10 @@ import pytest
 from django.db import OperationalError, connection
 from django.urls import reverse
 
-CONNECTED = "اتصال به پایگاه داده برقرار است."
-NOT_CONNECTED = "اتصال به پایگاه داده برقرار نیست."
+from tests.utils import fa
+
+CONNECTED = fa("The database is connected.")
+NOT_CONNECTED = fa("The database is not connected. Please try again in a few minutes.")
 
 
 @pytest.mark.django_db
@@ -16,7 +18,7 @@ def test_hello_page_when_the_database_is_connected(client):
     assert reverse("core:hello") == "/"
     assert response.status_code == 200
     assert '<html lang="fa" dir="rtl">' in page
-    assert "سلام" in page
+    assert fa("Hello") in page
     assert "/static/css/site.css" in page
     assert CONNECTED in page
     assert NOT_CONNECTED not in page

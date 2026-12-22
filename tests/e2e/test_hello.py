@@ -3,6 +3,8 @@ from urllib.parse import urlsplit
 import pytest
 from playwright.sync_api import expect
 
+from tests.utils import fa
+
 pytestmark = pytest.mark.e2e
 
 
@@ -16,8 +18,8 @@ def test_hello_page_in_a_real_browser(page, live_server, width):
     page.set_viewport_size({"width": width, "height": 900})
     page.goto(live_server.url, wait_until="networkidle")
 
-    expect(page.get_by_role("heading", level=1)).to_have_text("سلام")
-    expect(page.get_by_text("اتصال به پایگاه داده برقرار است.")).to_be_visible()
+    expect(page.get_by_role("heading", level=1)).to_have_text(fa("Hello"))
+    expect(page.get_by_text(fa("The database is connected."))).to_be_visible()
     expect(page.locator("html")).to_have_attribute("lang", "fa")
     expect(page.locator("html")).to_have_attribute("dir", "rtl")
 

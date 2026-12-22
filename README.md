@@ -95,6 +95,17 @@ and commit the result together with the change:
 
 Add `--watch` to rebuild automatically while you work.
 
+## Translations
+
+Text in the code is English. The Persian translation is in `locale/fa` and needs `gettext`:
+
+```bash
+.venv/bin/python manage.py makemessages -l fa --ignore tests --add-location file
+.venv/bin/python manage.py compilemessages -l fa --ignore .venv
+```
+
+Commit the `.po` and `.mo` files together.
+
 ## Demo data
 
 ```bash

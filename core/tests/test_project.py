@@ -8,14 +8,16 @@ from django.apps import apps
 from django.conf import settings
 from django.core.management import call_command
 from django.db import connection
+from django.utils import translation
 
 SITE_APPS = ["core", "resume", "contact", "school", "publications", "journal"]
 
 
 @pytest.mark.parametrize("label", SITE_APPS)
 def test_site_app_is_installed_with_persian_name(label):
-    verbose_name = apps.get_app_config(label).verbose_name
-    assert re.search(r"[؀-ۿ]", verbose_name)
+    with translation.override("fa"):
+        verbose_name = str(apps.get_app_config(label).verbose_name)
+    assert re.search(r"[\u0600-\u06FF]", verbose_name)
     assert not re.search(r"[A-Za-z]", verbose_name)
 
 
