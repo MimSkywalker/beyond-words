@@ -58,7 +58,11 @@ const themeVariables = {
   ...series("gitBranchLabel", 8, [TEXT, TEXT, TEXT, CARD]),
 };
 
-const fontFamily = getComputedStyle(document.body).fontFamily;
+// Shabnam has almost no IPA signs, so EB Garamond comes right after it, as in the texts.
+const fontFamily = getComputedStyle(document.body).fontFamily.replace(
+  /"?Shabnam"?(?!, "EB Garamond")/,
+  '$&, "EB Garamond"',
+);
 
 // This must run before anything waits: without it, Mermaid starts by itself when the page
 // is loaded, with its own colors and font.

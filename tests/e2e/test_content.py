@@ -18,7 +18,7 @@ flowchart TD
     A[واج کوچک‌ترین واحد معناساز زبان است] --> B{آیا معنای واژه عوض می‌شود؟}
     B -->|بله، جفت کمینه است| C([دو واج جداگانه داریم])
     B -->|خیر| D[واج‌گونه‌های یک واج هستند]
-    D --> E["Allophone /tʰ/"]
+    D --> E["Allophone /tʰɲə/"]
 ```"""
 
 OTHER_DIAGRAMS = """```mermaid
@@ -93,10 +93,10 @@ def check_flowchart(page):
         "آیا معنای واژه عوض می‌شود؟",
         "دو واج جداگانه داریم",
         "واج‌گونه‌های یک واج هستند",
-        "Allophone /tʰ/",
+        "Allophone /tʰɲə/",
     ]
     for label in labels:
-        assert label["font"].startswith("Shabnam")
+        assert label["font"].startswith('Shabnam, "EB Garamond"')
         assert label["outside"] <= 0, label
     assert page.evaluate("document.fonts.check('16px Shabnam', 'واج')")
     # Nothing is cut off: a label is never wider than the place Mermaid gave it.
@@ -116,6 +116,28 @@ def test_flowchart_with_persian_labels_fits_its_boxes(
     check_flowchart(watched_page)
     expect(watched_page.locator("pre.mermaid, .mermaid-workbench")).to_have_count(0)
     assert_no_green(watched_page)
+
+
+def test_ipa_in_a_diagram_uses_eb_garamond(watched_page, live_server):
+    open_text(watched_page, live_server.url, FLOWCHART)
+    wait_for_diagrams(watched_page)
+    # Ask the browser which fonts really drew each label.
+    browser = watched_page.context.new_cdp_session(watched_page)
+    browser.send("DOM.enable")
+    browser.send("CSS.enable")
+    root = browser.send("DOM.getDocument")["root"]["nodeId"]
+    labels = browser.send(
+        "DOM.querySelectorAll", {"nodeId": root, "selector": ".mermaid-diagram .node .nodeLabel"}
+    )["nodeIds"]
+    fonts = [
+        {
+            font["familyName"]
+            for font in browser.send("CSS.getPlatformFontsForNode", {"nodeId": label})["fonts"]
+        }
+        for label in labels
+    ]
+    assert fonts[0] == {"Shabnam"}
+    assert fonts[-1] == {"Shabnam", "EB Garamond"}
 
 
 def test_other_diagrams_use_no_green(watched_page, live_server, assert_no_green):

@@ -1,14 +1,41 @@
 from django import forms
+from django.conf import settings
 from django.contrib import admin, messages
+from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+from django.contrib.auth.models import Group, User
 from django.db import models
+from django.http import HttpResponse
 from django.shortcuts import redirect
+from django.urls import reverse
 from django.utils.html import format_html
+from django.utils.text import capfirst
 from django.utils.translation import gettext_lazy as _
 from modeltranslation.admin import TranslationAdmin
+from modeltranslation.fields import TranslationField
+from unfold.admin import ModelAdmin
+from unfold.decorators import action
+from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
 
+from .formatting import format_date, format_digits
 from .models import MediaImage, SiteSettings
-from .rerender import rerender_links_after_commit
+from .rerender import rerender_content, rerender_links_after_commit
 from .sections import SECTIONS
+
+
+class LanguageLabelsMixin:
+    """Write the language of a translated field in words, instead of "[fa]" and "[en]"."""
+
+    # Off in a form where every language has its own tab.
+    show_language_in_labels = True
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if field and isinstance(db_field, TranslationField):
+            field.label = capfirst(db_field.translated_field.verbose_name)
+            if self.show_language_in_labels:
+                language = dict(settings.LANGUAGES)[db_field.language]
+                field.label = f"{field.label} ({language})"
+        return field
 
 
 class UpdateLinksMixin:
@@ -30,9 +57,44 @@ class UpdateLinksMixin:
         super().delete_queryset(request, queryset)
         rerender_links_after_commit(request)
 
+    # A dialog, so that the change is made by a POST request and not by opening a link.
+    @action(
+        description=_("Update all texts"),
+        icon="refresh",
+        permissions=["change"],
+        url_path="update-all-texts",
+        dialog={
+            "title": _("Update all texts"),
+            "description": _(
+                "Links and images in all texts are made again, for example after a scheduled "
+                "item is published. What you wrote does not change."
+            ),
+            "form_submit_text": _("Update"),
+        },
+    )
+    def update_all_texts(self, request, form):
+        result = rerender_content()
+        messages.success(
+            request,
+            _("%(checked)s texts were checked and %(changed)s of them changed.")
+            % {
+                "checked": format_digits(result.checked),
+                "changed": format_digits(result.changed),
+            },
+        )
+        if result.failed:
+            messages.error(
+                request, _("These texts could not be updated: %s") % ", ".join(result.failed)
+            )
+        # The dialog sends its form in the background. This makes the browser load the list again.
+        opts = self.model._meta
+        url = reverse(f"admin:{opts.app_label}_{opts.model_name}_changelist")
+        return HttpResponse(headers={"HX-Redirect": url})
+
 
 @admin.register(SiteSettings)
-class SiteSettingsAdmin(UpdateLinksMixin, TranslationAdmin):
+class SiteSettingsAdmin(UpdateLinksMixin, LanguageLabelsMixin, ModelAdmin, TranslationAdmin):
+    menu_icon = "tune"
     link_fields = [section.flag for section in SECTIONS if section.flag]
     # A link typed without "https://" gets it, instead of the old "http://".
     formfield_overrides = {models.URLField: {"assume_scheme": "https"}}
@@ -92,7 +154,9 @@ class MediaImageForm(forms.ModelForm):
 
 
 @admin.register(MediaImage)
-class MediaImageAdmin(UpdateLinksMixin, TranslationAdmin):
+class MediaImageAdmin(UpdateLinksMixin, LanguageLabelsMixin, ModelAdmin, TranslationAdmin):
+    menu_icon = "image"
+    actions_list = ["update_all_texts"]
     link_fields = ["name", "image", "caption_fa", "caption_en", "alt_fa", "alt_en"]
     form = MediaImageForm
     fields = ["image", "preview", "name", "code_to_copy", "caption", "alt"]
@@ -129,16 +193,48 @@ class ContentAdminForm(forms.ModelForm):
         return cleaned_data
 
 
-class ContentAdmin(UpdateLinksMixin, TranslationAdmin):
-    """Base of the admin pages for every `ContentModel`."""
+class ContentAdmin(UpdateLinksMixin, LanguageLabelsMixin, ModelAdmin, TranslationAdmin):
+    """Base of the admin pages for every `ContentModel`.
+
+    A subclass adds its own fields to `general_fields` or `translated_fields`.
+    """
+
+    general_fields = [
+        "status",
+        "published_at",
+        "published_date",
+        "show_in_english",
+        "slug",
+        "cover",
+        "last_change",
+    ]
+    # Each of these is in the tab of every language.
+    translated_fields = ["title", "summary", "body_md", "seo_title", "seo_description"]
+    show_language_in_labels = False
 
     link_fields = ["title_fa", "title_en", "slug", "status", "published_at", "show_in_english"]
     form = ContentAdminForm
     prepopulated_fields = {"slug": ("title_en",)}
-    list_display = ["title", "status", "published_at", "show_in_english"]
+    readonly_fields = ["published_date", "last_change"]
+    list_display = ["title", "status", "published_date", "show_in_english"]
     list_filter = ["status", "show_in_english"]
     search_fields = ["title_fa", "title_en"]
-    date_hierarchy = "published_at"
+    actions_list = ["update_all_texts"]
+
+    def get_fieldsets(self, request, obj=None):
+        tabs = [(_("Publishing"), self.general_fields)] + [
+            (name, [f"{field}_{language}" for field in self.translated_fields])
+            for language, name in settings.LANGUAGES
+        ]
+        return [(title, {"classes": ["tab"], "fields": list(fields)}) for title, fields in tabs]
+
+    @admin.display(description=_("publication date (Jalali)"), ordering="published_at")
+    def published_date(self, obj):
+        return format_date(obj.published_at) if obj.published_at else None
+
+    @admin.display(description=_("last change"), ordering="updated_at")
+    def last_change(self, obj):
+        return format_date(obj.updated_at) if obj.updated_at else None
 
     def save_model(self, request, obj, form, change):
         if change and "slug" in form.changed_data and obj.is_published:
@@ -149,3 +245,24 @@ class ContentAdmin(UpdateLinksMixin, TranslationAdmin):
         super().save_model(request, obj, form, change)
         for warning in obj.text_warnings:
             messages.warning(request, warning)
+
+
+# There is one role on this site, so groups and single permissions only add noise.
+admin.site.unregister(Group)
+admin.site.unregister(User)
+
+
+@admin.register(User)
+class UserAdmin(BaseUserAdmin, ModelAdmin):
+    menu_icon = "person"
+    form = UserChangeForm
+    add_form = UserCreationForm
+    change_password_form = AdminPasswordChangeForm
+    fieldsets = [
+        (None, {"fields": ["username", "password"]}),
+        (_("Name and email"), {"fields": ["first_name", "last_name", "email"]}),
+        (_("Access"), {"fields": ["is_active", "is_staff", "is_superuser"]}),
+    ]
+    filter_horizontal = []
+    list_display = ["username", "email", "is_active"]
+    list_filter = []

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 11:48+0330\n"
+"POT-Creation-Date: 2026-12-22 16:12+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -21,9 +21,43 @@ msgstr "فارسی"
 msgid "English"
 msgstr "انگلیسی"
 
+#: config/settings/unfold.py core/models.py
+msgid "Fateme Ebrahimipur"
+msgstr "فاطمه ابراهیمی‌پور"
+
+#: config/settings/unfold.py
+msgid "Site management"
+msgstr "مدیریت سایت"
+
 #: contact/apps.py core/sections.py
 msgid "Contact"
 msgstr "ارتباط با من"
+
+#: core/admin.py
+msgid "Update all texts"
+msgstr "به‌روز کردن همهٔ متن‌ها"
+
+#: core/admin.py
+msgid ""
+"Links and images in all texts are made again, for example after a scheduled "
+"item is published. What you wrote does not change."
+msgstr ""
+"پیوندها و تصویرهای همهٔ متن‌ها دوباره ساخته می‌شوند، مثلاً پس از انتشار یک مطلب "
+"زمان‌بندی‌شده. نوشته‌های شما تغییر نمی‌کند."
+
+#: core/admin.py
+msgid "Update"
+msgstr "به‌روز کن"
+
+#: core/admin.py
+#, python-format
+msgid "%(checked)s texts were checked and %(changed)s of them changed."
+msgstr "%(checked)s متن بررسی شد و %(changed)s متن تغییر کرد."
+
+#: core/admin.py
+#, python-format
+msgid "These texts could not be updated: %s"
+msgstr "این متن‌ها به‌روز نشدند: %s"
 
 #: core/admin.py
 msgid "Name and introduction"
@@ -58,9 +92,33 @@ msgid "code for the text"
 msgstr "کد برای متن"
 
 #: core/admin.py
+msgid "Publishing"
+msgstr "انتشار"
+
+#: core/admin.py
+msgid "publication date (Jalali)"
+msgstr "تاریخ انتشار (شمسی)"
+
+#: core/admin.py core/models.py
+msgid "last change"
+msgstr "آخرین تغییر"
+
+#: core/admin.py
 msgid ""
 "The address of a published item changed. Old links to it no longer work."
 msgstr "نشانی یک مطلب منتشرشده عوض شد. لینک‌های قبلی آن دیگر کار نمی‌کنند."
+
+#: core/admin.py
+msgid "Name and email"
+msgstr "نام و ایمیل"
+
+#: core/admin.py
+msgid "Access"
+msgstr "دسترسی"
+
+#: core/admin_menu.py
+msgid "User account"
+msgstr "حساب کاربری"
 
 #: core/apps.py
 msgid "Shared settings and content"
@@ -374,16 +432,8 @@ msgid "site settings"
 msgstr "تنظیمات سایت"
 
 #: core/models.py
-msgid "Fateme Ebrahimipur"
-msgstr "فاطمه ابراهیمی‌پور"
-
-#: core/models.py
 msgid "created at"
 msgstr "زمان ساخت"
-
-#: core/models.py
-msgid "last change"
-msgstr "آخرین تغییر"
 
 #: core/models.py
 msgid "name"
@@ -546,12 +596,287 @@ msgstr "مدرسهٔ زبان‌شناسی"
 msgid "Journal"
 msgstr "نشریه"
 
+#: core/unfold_texts.py
+msgid "Add row"
+msgstr "افزودن ردیف"
+
+#: core/unfold_texts.py
+msgid "After you've created a user, you’ll be able to edit more user options."
+msgstr "پس از ساختن کاربر می‌توانید بقیهٔ مشخصات او را ویرایش کنید."
+
+#: core/unfold_texts.py
+msgid "All applications"
+msgstr "همهٔ بخش‌ها"
+
+#: core/unfold_texts.py
+msgid "Apply Filters"
+msgstr "اعمال فیلترها"
+
+#: core/unfold_texts.py
+msgid "Available shortcuts"
+msgstr "میان‌برهای صفحه‌کلید"
+
+#: core/unfold_texts.py
+msgid "Cancel"
+msgstr "انصراف"
+
+#: core/unfold_texts.py
+msgid "Changelist shortcuts"
+msgstr "میان‌برهای فهرست"
+
+#: core/unfold_texts.py
+msgid "Choose file to upload"
+msgstr "انتخاب فایل برای بارگذاری"
+
+#: core/unfold_texts.py
+msgid "Click to cancel"
+msgstr "برای انصراف کلیک کنید"
+
+#: core/unfold_texts.py
+msgid "Click to download"
+msgstr "برای دریافت کلیک کنید"
+
+#: core/unfold_texts.py
+msgid "Command tool shortcuts"
+msgstr "میان‌برهای جست‌وجوی سریع"
+
+#: core/unfold_texts.py
+msgid "Create new record"
+msgstr "ساختن مورد تازه"
+
+#: core/unfold_texts.py
+msgid "Dark"
+msgstr "تیره"
+
+#: core/unfold_texts.py
+msgid "Date"
+msgstr "تاریخ"
+
+#: core/unfold_texts.py
+msgid "False"
+msgstr "خیر"
+
+#: core/unfold_texts.py
+msgid "Filters"
+msgstr "فیلترها"
+
+#: core/unfold_texts.py
+msgid "Forgotten your password or username?"
+msgstr "گذرواژه یا نام کاربری را فراموش کرده‌اید؟"
+
+#: core/unfold_texts.py
+msgid "General"
+msgstr "عمومی"
+
+#: core/unfold_texts.py
+msgid "Global shortcuts"
+msgstr "میان‌برهای همهٔ صفحه‌ها"
+
+#: core/unfold_texts.py
+msgid "Go back"
+msgstr "بازگشت"
+
+#: core/unfold_texts.py
+msgid "Image preview"
+msgstr "پیش‌نمایش تصویر"
+
+#: core/unfold_texts.py
+msgid "Light"
+msgstr "روشن"
+
+#: core/unfold_texts.py
+msgid "Navigate"
+msgstr "جابه‌جایی"
+
+#: core/unfold_texts.py
+msgid "Next"
+msgstr "بعدی"
+
+#: core/unfold_texts.py
+msgid "No data"
+msgstr "داده‌ای نیست"
+
+#: core/unfold_texts.py
+msgid "No results found"
+msgstr "چیزی پیدا نشد"
+
+#: core/unfold_texts.py
+msgid "Nothing matched your search"
+msgstr "چیزی با جست‌وجوی شما پیدا نشد"
+
+#: core/unfold_texts.py
+msgid "Open command tool"
+msgstr "باز کردن جست‌وجوی سریع"
+
+#: core/unfold_texts.py
+msgid "Open selection"
+msgstr "باز کردن مورد انتخاب‌شده"
+
+#: core/unfold_texts.py
+msgid "Open selection in new tab"
+msgstr "باز کردن مورد انتخاب‌شده در زبانهٔ تازه"
+
+#: core/unfold_texts.py
+msgid "Open shortcuts list"
+msgstr "باز کردن فهرست میان‌برها"
+
+#: core/unfold_texts.py
+msgid "Previous"
+msgstr "قبلی"
+
+#: core/unfold_texts.py
+msgid ""
+"Raw passwords are not stored, so there is no way to see this user’s "
+"password, but you can change the password using <a href=\"{}\" class=\"text-"
+"primary-600 dark:text-primary-500\">this form</a>."
+msgstr ""
+"گذرواژه به شکل خوانا ذخیره نمی‌شود و نمی‌توان آن را دید، ولی می‌توانید آن را با "
+"<a href=\"{}\" class=\"text-primary-600 dark:text-primary-500\">این فرم</a> "
+"عوض کنید."
+
+#: core/unfold_texts.py
+msgid "Recent searches"
+msgstr "جست‌وجوهای اخیر"
+
+#: core/unfold_texts.py
+msgid "Record picture"
+msgstr "تصویر مورد"
+
+#: core/unfold_texts.py
+msgid "Reset filters"
+msgstr "پاک کردن فیلترها"
+
+#: core/unfold_texts.py
+msgid "Return to site"
+msgstr "بازگشت به سایت"
+
+#: core/unfold_texts.py
+msgid "Run"
+msgstr "اجرا"
+
+#: core/unfold_texts.py
+msgid "Search apps and models..."
+msgstr "جست‌وجوی بخش‌ها..."
+
+#: core/unfold_texts.py
+msgid "Select"
+msgstr "انتخاب"
+
+#: core/unfold_texts.py
+msgid "Select action"
+msgstr "انتخاب کار"
+
+#: core/unfold_texts.py
+msgid "Select action to run"
+msgstr "کاری را انتخاب کنید"
+
+#: core/unfold_texts.py
+msgid "Select currency"
+msgstr "انتخاب واحد پول"
+
+#: core/unfold_texts.py
+msgid "Select record"
+msgstr "انتخاب مورد"
+
+#: core/unfold_texts.py
+msgid "Select value"
+msgstr "انتخاب مقدار"
+
+#: core/unfold_texts.py
+msgid "Submit"
+msgstr "تأیید"
+
+#: core/unfold_texts.py
+msgid "System"
+msgstr "مطابق دستگاه"
+
+#: core/unfold_texts.py
+msgid "This item will be deleted."
+msgstr "این مورد حذف می‌شود."
+
+#: core/unfold_texts.py
+msgid "This page yielded into no results."
+msgstr "در این صفحه چیزی نیست."
+
+#: core/unfold_texts.py
+msgid "Toggle dark/light mode"
+msgstr "تغییر حالت روشن و تیره"
+
+#: core/unfold_texts.py
+msgid "Toggle filter"
+msgstr "باز و بسته کردن فیلتر"
+
+#: core/unfold_texts.py
+msgid "Toggle password visibility"
+msgstr "نمایش یا پنهان کردن گذرواژه"
+
+#: core/unfold_texts.py
+msgid "Toggle sidebar"
+msgstr "باز و بسته کردن منو"
+
+#: core/unfold_texts.py
+msgid "True"
+msgstr "بله"
+
+#: core/unfold_texts.py
+msgid "Type to search"
+msgstr "برای جست‌وجو بنویسید"
+
+#: core/unfold_texts.py
+msgid "Welcome"
+msgstr "خوش آمدید"
+
+#: core/unfold_texts.py
+msgid "Welcome back to"
+msgstr "خوش آمدید به"
+
+#: core/unfold_texts.py
+msgid "You have been successfully logged out from the administration"
+msgstr "از بخش مدیریت خارج شدید."
+
+#: core/unfold_texts.py
+msgid "Please correct the error below."
+msgid_plural "Please correct the errors below."
+msgstr[0] "لطفاً خطای زیر را برطرف کنید."
+msgstr[1] "لطفاً خطاهای زیر را برطرف کنید."
+
+#: core/unfold_texts.py
+msgid "entry"
+msgid_plural "entries"
+msgstr[0] "مورد"
+msgstr[1] "مورد"
+
+#: core/unfold_texts.py
+#, python-format
+msgid ""
+"\n"
+"            Found <span class=\"font-medium text-important\">%(counter)s</"
+"span> result in %(time)s seconds\n"
+"        "
+msgid_plural ""
+"\n"
+"            Found <span class=\"font-medium text-important\">%(counter)s</"
+"span> results in %(time)s seconds\n"
+"        "
+msgstr[0] ""
+"\n"
+"            <span class=\"font-medium text-important\">%(counter)s</span> "
+"نتیجه در %(time)s ثانیه پیدا شد\n"
+"        "
+msgstr[1] ""
+"\n"
+"            <span class=\"font-medium text-important\">%(counter)s</span> "
+"نتیجه در %(time)s ثانیه پیدا شد\n"
+"        "
+
 #: core/wikilinks.py
 #, python-brace-format
 msgid ""
 "“{title}” is the title of {items}. The link goes to the first one. To choose "
 "another one, write its address, such as [[{address}|{title}]]."
-msgstr "«{title}» عنوان این مطالب است: {items}. لینک به اولی می‌رود. برای انتخاب مطلب دیگر، نشانی آن را بنویسید، مثل [[{address}|{title}]]."
+msgstr ""
+"«{title}» عنوان این مطالب است: {items}. لینک به اولی می‌رود. برای انتخاب مطلب "
+"دیگر، نشانی آن را بنویسید، مثل [[{address}|{title}]]."
 
 #: journal/apps.py
 msgid "Linguistics Journal"
