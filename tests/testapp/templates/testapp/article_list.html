@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {% for item in object_list %}{% include "components/content_card.html" %}{% endfor %}
+{% endblock %}

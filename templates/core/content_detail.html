@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}{{ object.page_title }} | {{ site.display_name }}{% endblock %}
+
+{% block meta %}
+  {% if object.meta_description %}<meta name="description" content="{{ object.meta_description }}">{% endif %}
+{% endblock %}
+
+{% block content %}
+  <article>
+    <h1>{{ object.title }}</h1>
+    {% if object.summary %}<p>{{ object.summary }}</p>{% endif %}
+    {% block body %}{% endblock %}
+  </article>
+{% endblock %}

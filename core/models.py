@@ -1,7 +1,10 @@
 from django.core.cache import cache
+from django.core.exceptions import ValidationError
 from django.db import models, transaction
 from django.db.models.signals import post_delete, post_save
 from django.dispatch import receiver
+from django.utils import timezone
+from django.utils.text import slugify
 from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 
@@ -74,3 +77,171 @@ def clear_site_settings_cache(**kwargs):
     cache.delete(SiteSettings.CACHE_KEY)
     # Again after the commit: until then, another request can put the old values back.
     transaction.on_commit(lambda: cache.delete(SiteSettings.CACHE_KEY))
+
+
+class TimeStampedModel(models.Model):
+    created_at = models.DateTimeField(_("created at"), auto_now_add=True)
+    updated_at = models.DateTimeField(_("last change"), auto_now=True)
+
+    class Meta:
+        abstract = True
+
+
+class PublishableQuerySet(models.QuerySet):
+    def published(self):
+        return self.filter(
+            status=PublishableModel.Status.PUBLISHED, published_at__lte=timezone.now()
+        )
+
+
+class PublishableModel(models.Model):
+    class Status(models.TextChoices):
+        DRAFT = "draft", _("Draft")
+        PUBLISHED = "published", _("Published")
+
+    status = models.CharField(
+        _("status"), max_length=10, choices=Status.choices, default=Status.DRAFT
+    )
+    published_at = models.DateTimeField(
+        _("publication date"),
+        null=True,
+        blank=True,
+        help_text=_(
+            "Leave it empty to use the moment of publishing. "
+            "With a date in the future, the item stays hidden until then."
+        ),
+    )
+
+    class Meta:
+        abstract = True
+
+    def save(self, *args, **kwargs):
+        if self.status == self.Status.PUBLISHED and self.published_at is None:
+            self.published_at = timezone.now()
+        super().save(*args, **kwargs)
+
+    @property
+    def is_published(self):
+        return (
+            self.status == self.Status.PUBLISHED
+            and self.published_at is not None
+            and self.published_at <= timezone.now()
+        )
+
+
+class EnglishVisibilityQuerySet(models.QuerySet):
+    def visible_in(self, language):
+        """Everything is visible in Persian, and only the checked items in English."""
+        return self.filter(show_in_english=True) if language == "en" else self
+
+
+class EnglishVisibilityMixin(models.Model):
+    # The box can be checked only when this field has text.
+    ENGLISH_BODY_FIELD = "body_md_en"
+
+    show_in_english = models.BooleanField(
+        _("show in the English section"),
+        default=False,
+        help_text=_("You can check this only after writing the English text."),
+    )
+
+    class Meta:
+        abstract = True
+
+    def clean(self):
+        super().clean()
+        if self.show_in_english and not (getattr(self, self.ENGLISH_BODY_FIELD) or "").strip():
+            raise ValidationError(
+                {"show_in_english": _("Write the English text first, or uncheck this box.")}
+            )
+
+    def available_languages(self):
+        return ["fa", "en"] if self.show_in_english else ["fa"]
+
+
+class ContentQuerySet(PublishableQuerySet, EnglishVisibilityQuerySet):
+    pass
+
+
+class ContentModel(TimeStampedModel, PublishableModel, EnglishVisibilityMixin):
+    """Base of everything Fateme writes: lessons, articles, news and so on.
+
+    A subclass must define `get_absolute_url()` and register its translations
+    with `core.translation.ContentTranslationOptions`.
+    """
+
+    title = models.CharField(_("title"), max_length=200)
+    slug = models.SlugField(
+        _("address"),
+        max_length=100,
+        unique=True,
+        blank=True,
+        help_text=_("Made from the English title. Better not to change it after publishing."),
+    )
+    summary = models.TextField(_("summary"), blank=True)
+    body_md = models.TextField(_("text"), blank=True)
+    cover = PreparedImageField(_("cover image"), upload_to="covers", blank=True)
+    seo_title = models.CharField(
+        _("title for search engines"),
+        max_length=200,
+        blank=True,
+        help_text=_("If it is empty, the title is used."),
+    )
+    seo_description = models.TextField(
+        _("description for search engines"),
+        blank=True,
+        help_text=_("If it is empty, the summary is used."),
+    )
+
+    # Calculated from the text when the item is saved, never typed by hand.
+    body_html = models.TextField(editable=False, blank=True)
+    toc = models.JSONField(editable=False, blank=True, default=list)
+    word_count = models.PositiveIntegerField(editable=False, null=True)
+    reading_time = models.PositiveSmallIntegerField(editable=False, null=True)
+
+    objects = ContentQuerySet.as_manager()
+
+    class Meta:
+        abstract = True
+        ordering = ["-published_at", "-created_at"]
+
+    def __str__(self):
+        return self.title
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = self.make_unique_slug()
+        super().save(*args, **kwargs)
+
+    def clean(self):
+        super().clean()
+        if self.title_en and not self.slug and not slugify(self.title_en):
+            raise ValidationError({"title_en": _("The English title needs Latin letters.")})
+
+    @classmethod
+    def slug_from(cls, title_en):
+        max_length = cls._meta.get_field("slug").max_length
+        return slugify(title_en or "")[:max_length].strip("-")
+
+    def make_unique_slug(self):
+        base = self.slug_from(self.title_en)
+        if not base:
+            raise ValueError("An English title with Latin letters is needed to make the slug.")
+        max_length = self._meta.get_field("slug").max_length
+        others = type(self)._default_manager.exclude(pk=self.pk)
+        slug, number = base, 1
+        while others.filter(slug=slug).exists():
+            number += 1
+            suffix = f"-{number}"
+            slug = base[: max_length - len(suffix)] + suffix
+        return slug
+
+    # The translated fields never fall back to Persian here,
+    # so these two only use text of the current language.
+    @property
+    def page_title(self):
+        return self.seo_title.strip() or self.title
+
+    @property
+    def meta_description(self):
+        return self.seo_description.strip() or self.summary.strip()

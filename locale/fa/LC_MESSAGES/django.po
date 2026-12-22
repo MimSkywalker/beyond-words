@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 10:45+0330\n"
-"PO-Revision-Date: 2026-12-22 10:45+0330\n"
+"POT-Creation-Date: 2026-12-22 10:49+0330\n"
+"PO-Revision-Date: 2026-12-22 10:49+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fa\n"
@@ -48,6 +48,11 @@ msgstr "بخش‌های سایت"
 #: core/admin.py
 msgid "A section that is off is not in the menu and cannot be opened."
 msgstr "بخشی که خاموش باشد در منو نمی‌آید و صفحه‌اش باز نمی‌شود."
+
+#: core/admin.py
+msgid ""
+"The address of a published item changed. Old links to it no longer work."
+msgstr "نشانی یک مطلب منتشرشده عوض شد. لینک‌های قبلی آن دیگر کار نمی‌کنند."
 
 #: core/apps.py
 msgid "Shared settings and content"
@@ -140,6 +145,94 @@ msgstr "تنظیمات سایت"
 #: core/models.py
 msgid "Fateme Ebrahimipur"
 msgstr "فاطمه ابراهیمی‌پور"
+
+#: core/models.py
+msgid "created at"
+msgstr "زمان ساخت"
+
+#: core/models.py
+msgid "last change"
+msgstr "آخرین تغییر"
+
+#: core/models.py
+msgid "Draft"
+msgstr "پیش‌نویس"
+
+#: core/models.py
+msgid "Published"
+msgstr "منتشرشده"
+
+#: core/models.py
+msgid "status"
+msgstr "وضعیت"
+
+#: core/models.py
+msgid "publication date"
+msgstr "تاریخ انتشار"
+
+#: core/models.py
+msgid ""
+"Leave it empty to use the moment of publishing. With a date in the future, "
+"the item stays hidden until then."
+msgstr ""
+"اگر خالی بماند، همان لحظهٔ انتشار ثبت می‌شود. اگر تاریخ آینده باشد، مطلب تا "
+"آن زمان پنهان می‌ماند."
+
+#: core/models.py
+msgid "show in the English section"
+msgstr "نمایش در بخش انگلیسی"
+
+#: core/models.py
+msgid "You can check this only after writing the English text."
+msgstr "این تیک را فقط بعد از نوشتن متن انگلیسی می‌شود زد."
+
+#: core/models.py
+msgid "Write the English text first, or uncheck this box."
+msgstr "اول متن انگلیسی را بنویسید یا این تیک را بردارید."
+
+#: core/models.py
+msgid "title"
+msgstr "عنوان"
+
+#: core/models.py
+msgid "address"
+msgstr "نشانی"
+
+#: core/models.py
+msgid "Made from the English title. Better not to change it after publishing."
+msgstr "از روی عنوان انگلیسی ساخته می‌شود. بهتر است بعد از انتشار عوض نشود."
+
+#: core/models.py
+msgid "summary"
+msgstr "خلاصه"
+
+#: core/models.py
+msgid "text"
+msgstr "متن"
+
+#: core/models.py
+msgid "cover image"
+msgstr "عکس کاور"
+
+#: core/models.py
+msgid "title for search engines"
+msgstr "عنوان برای موتورهای جستجو"
+
+#: core/models.py
+msgid "If it is empty, the title is used."
+msgstr "اگر خالی باشد، عنوان مطلب به کار می‌رود."
+
+#: core/models.py
+msgid "description for search engines"
+msgstr "توضیح برای موتورهای جستجو"
+
+#: core/models.py
+msgid "If it is empty, the summary is used."
+msgstr "اگر خالی باشد، خلاصه به کار می‌رود."
+
+#: core/models.py
+msgid "The English title needs Latin letters."
+msgstr "عنوان انگلیسی باید حروف لاتین داشته باشد."
 
 #: core/sections.py
 msgid "Home"
