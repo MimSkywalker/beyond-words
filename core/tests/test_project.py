@@ -57,5 +57,18 @@ def test_production_settings_pass_the_deploy_check():
     assert set(re.findall(r"\(([a-z_]+\.[EWC]\d+)\)", output)) == {"security.W004"}, output
 
 
+def test_unknown_media_storage_stops_the_site_with_a_clear_message():
+    env = {**os.environ, "MEDIA_STORAGE": "cloud"}
+    result = subprocess.run(
+        [sys.executable, "manage.py", "check"],
+        cwd=settings.BASE_DIR,
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode != 0
+    assert "MEDIA_STORAGE is 'cloud', but it must be one of: local." in result.stderr
+
+
 def test_database_connection_gives_up_quickly():
     assert connection.get_connection_params()["connect_timeout"] <= 10
