@@ -117,6 +117,7 @@ Commit the `.po` and `.mo` files together.
 ```
 
 Use `--only <app>` for one app, and `--reset` to delete the demo data and create it again.
+Site settings that are already filled in are kept, but `--reset` replaces them with the demo values.
 The command refuses to run when `DEBUG` is off, unless `--allow-staging` is given.
 Never use that option on the live site.
 
