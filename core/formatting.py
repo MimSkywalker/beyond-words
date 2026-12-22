@@ -1,0 +1,59 @@
+"""Dates and numbers as visitors read them: Jalali and Persian digits, or Gregorian."""
+
+from datetime import datetime
+
+import jdatetime
+from django.utils import timezone
+from django.utils.formats import date_format
+from django.utils.translation import get_language, gettext, pgettext_lazy
+
+# The ten Persian digits, U+06F0 to U+06F9.
+PERSIAN_DIGITS = str.maketrans(
+    "0123456789", "\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9"
+)
+
+JALALI_MONTHS = [
+    pgettext_lazy("Jalali month", "Farvardin"),
+    pgettext_lazy("Jalali month", "Ordibehesht"),
+    pgettext_lazy("Jalali month", "Khordad"),
+    pgettext_lazy("Jalali month", "Tir"),
+    pgettext_lazy("Jalali month", "Mordad"),
+    pgettext_lazy("Jalali month", "Shahrivar"),
+    pgettext_lazy("Jalali month", "Mehr"),
+    pgettext_lazy("Jalali month", "Aban"),
+    pgettext_lazy("Jalali month", "Azar"),
+    pgettext_lazy("Jalali month", "Dey"),
+    pgettext_lazy("Jalali month", "Bahman"),
+    pgettext_lazy("Jalali month", "Esfand"),
+]
+
+
+def to_local_date(value):
+    """Return the calendar day in Tehran for a date or a datetime."""
+    if isinstance(value, datetime):
+        return timezone.localtime(value).date() if timezone.is_aware(value) else value.date()
+    return value
+
+
+def format_digits(value):
+    text = str(value)
+    return text.translate(PERSIAN_DIGITS) if get_language() == "fa" else text
+
+
+def format_date(value):
+    day = to_local_date(value)
+    if get_language() != "fa":
+        return date_format(day, "F j, Y")
+    jalali = jdatetime.date.fromgregorian(date=day)
+    return format_digits(f"{jalali.day} {JALALI_MONTHS[jalali.month - 1]} {jalali.year}")
+
+
+def format_year(value):
+    day = to_local_date(value)
+    if get_language() != "fa":
+        return str(day.year)
+    return format_digits(jdatetime.date.fromgregorian(date=day).year)
+
+
+def format_reading_time(minutes):
+    return gettext("%(minutes)s min read") % {"minutes": format_digits(minutes)}

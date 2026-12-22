@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 10:49+0330\n"
-"PO-Revision-Date: 2026-12-22 10:49+0330\n"
+"POT-Creation-Date: 2026-12-22 10:56+0330\n"
+"PO-Revision-Date: 2026-12-22 10:56+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fa\n"
@@ -57,6 +57,71 @@ msgstr "نشانی یک مطلب منتشرشده عوض شد. لینک‌های
 #: core/apps.py
 msgid "Shared settings and content"
 msgstr "تنظیمات و بخش‌های مشترک"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Farvardin"
+msgstr "فروردین"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Ordibehesht"
+msgstr "اردیبهشت"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Khordad"
+msgstr "خرداد"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Tir"
+msgstr "تیر"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Mordad"
+msgstr "مرداد"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Shahrivar"
+msgstr "شهریور"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Mehr"
+msgstr "مهر"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Aban"
+msgstr "آبان"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Azar"
+msgstr "آذر"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Dey"
+msgstr "دی"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Bahman"
+msgstr "بهمن"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Esfand"
+msgstr "اسفند"
+
+#: core/formatting.py
+#, python-format
+msgid "%(minutes)s min read"
+msgstr "%(minutes)s دقیقه"
 
 #: core/models.py
 msgid "site name"

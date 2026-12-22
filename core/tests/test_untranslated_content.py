@@ -106,4 +106,5 @@ def test_english_summary_is_used_as_the_description(client):
     page = client.get("/en/articles/syntax/").content.decode()
     assert '<meta name="description" content="About syntax">' in page
     assert "<p>About syntax</p>" in page
+    assert "<p data-date>December 9, 2026</p>" in page
     assert "<p>About syntax</p>" in client.get("/en/articles/").content.decode()
