@@ -99,6 +99,19 @@ def test_same_title_links_to_the_first_published_item_and_warns():
     assert article.text_warnings == []
 
 
+def test_title_wins_over_the_address_of_another_item():
+    # The item with the matching address is older, and still does not get the link.
+    ArticleFactory(
+        slug="syntax",
+        title_fa="صرف",
+        title_en="Morphology",
+        published_at=datetime(2026, 1, 1, tzinfo=UTC),
+    )
+    ArticleFactory(slug="second", title_fa="نحو", title_en="Syntax")
+    assert html("[[Syntax]]") == link("second", "Syntax")
+    assert html("[[syntax]]") == link("second", "syntax")
+
+
 def test_item_whose_two_titles_are_the_same_is_not_a_repetition():
     ArticleFactory(slug="ipa", title_fa="IPA", title_en="ipa")
     article = ArticleFactory(body_md_fa="[[IPA]]")

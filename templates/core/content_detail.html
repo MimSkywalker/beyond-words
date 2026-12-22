@@ -7,6 +7,10 @@
   {% if object.meta_description %}<meta name="description" content="{{ object.meta_description }}">{% endif %}
 {% endblock %}
 
+{% block assets %}
+  {% include "components/content_assets.html" with has_math=object.has_math has_mermaid=object.has_mermaid only %}
+{% endblock %}
+
 {% block content %}
   <article>
     <h1>{{ object.title }}</h1>

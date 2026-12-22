@@ -192,6 +192,16 @@ def test_only_texts_with_double_brackets_are_checked(target, reader):
     assert html(only_english, "en") == "<p>x</p>\n"
 
 
+def test_automatic_update_never_touches_texts_without_double_brackets(send, target, reader):
+    plain = ArticleFactory(body_md_fa="[نحو](/a)", body_md_en="Text")
+    # An update would replace this value, so it shows whether the item was touched.
+    Article.objects.filter(pk=plain.pk).update(body_html_fa="untouched")
+    before = Article.objects.filter(pk=plain.pk).values().get()
+    send(admin_url(target), article_data(target, slug="new"))
+    assert LINK.format("new") in html(reader)
+    assert Article.objects.filter(pk=plain.pk).values().get() == before
+
+
 def test_updating_keeps_the_date_of_the_last_change(target, reader):
     before = Article.objects.values("updated_at", "body_md_fa").get(pk=reader.pk)
     Article.objects.filter(pk=target.pk).update(slug="new")

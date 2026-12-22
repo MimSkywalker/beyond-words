@@ -12,6 +12,7 @@
       <link rel="alternate" hreflang="{{ alternate.language }}" href="{{ alternate.url }}">
     {% endfor %}
     <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    {% block assets %}{% endblock %}
   </head>
   <body>
     <header>

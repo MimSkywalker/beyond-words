@@ -14,6 +14,9 @@ repos:
         name: block files larger than 500 KB
         language: system
         entry: .venv/bin/check-added-large-files --maxkb=500
+        # Two parts of Mermaid 12.4.1 that cannot be split. No other file is exempt.
+        exclude: >-
+          ^static/vendor/mermaid/chunks/mermaid\.esm\.min/(chunk-MWUZ53VY|elk-QQWTBHY4)\.mjs$
         stages: [pre-commit]
 
       - id: ruff-check

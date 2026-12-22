@@ -1,5 +1,3 @@
-from urllib.parse import urlsplit
-
 import pytest
 from playwright.sync_api import expect
 
@@ -7,27 +5,6 @@ from core.models import SiteSettings
 from tests.utils import fa
 
 pytestmark = pytest.mark.e2e
-
-
-@pytest.fixture
-def watched_page(page, live_server):
-    """A page that fails the test on a missing file, script error or outside request."""
-    responses, failed, script_errors = [], [], []
-    page.on("response", lambda response: responses.append(response))
-    page.on("requestfailed", lambda request: failed.append(request.url))
-    page.on("pageerror", lambda error: script_errors.append(str(error)))
-    yield page
-    site = urlsplit(live_server.url).netloc
-    assert {urlsplit(response.url).netloc for response in responses} == {site}
-    assert [response.url for response in responses if response.status >= 400] == []
-    assert failed == []
-    assert script_errors == []
-
-
-@pytest.fixture(params=[1440, 390], ids=["desktop", "mobile"])
-def width(request, page):
-    page.set_viewport_size({"width": request.param, "height": 900})
-    return request.param
 
 
 def test_home_page_and_language_switch(watched_page, live_server, width):

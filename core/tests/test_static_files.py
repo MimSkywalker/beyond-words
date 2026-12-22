@@ -55,3 +55,25 @@ def test_collectstatic_works_with_the_production_storage(settings, tmp_path):
     assert re.search(r"EBGaramond-Italic\.\w{12}\.woff2", collected_css)
     assert (tmp_path / "fonts/shabnam/LICENSE.txt").exists()
     assert (tmp_path / "fonts/eb-garamond/OFL.txt").exists()
+
+
+def test_only_two_vendor_files_are_over_the_commit_limit():
+    vendor = settings.BASE_DIR / "static/vendor"
+    large = {
+        str(path.relative_to(settings.BASE_DIR))
+        for path in vendor.rglob("*")
+        if path.is_file() and path.stat().st_size > 500 * 1024
+    }
+    config = (settings.BASE_DIR / ".pre-commit-config.yaml").read_text(encoding="utf-8")
+    exempt = re.compile(re.search(r"exclude: >-\s+(\^static/\S+)", config)[1])
+    chunks = "static/vendor/mermaid/chunks/mermaid.esm.min"
+    assert large == {f"{chunks}/chunk-MWUZ53VY.mjs", f"{chunks}/elk-QQWTBHY4.mjs"}
+    assert all(exempt.match(path) for path in large)
+    assert not exempt.match(f"{chunks}/other.mjs")
+    assert not exempt.match("core/elk-QQWTBHY4.mjs")
+
+
+def test_katex_css_uses_only_its_own_woff2_fonts():
+    folder = settings.BASE_DIR / "static/vendor/katex"
+    urls = re.findall(r"url\(([^)]+)\)", (folder / "katex.min.css").read_text(encoding="utf-8"))
+    assert {folder / url for url in urls} == set((folder / "fonts").glob("*.woff2"))

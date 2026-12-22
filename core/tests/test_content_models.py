@@ -3,6 +3,7 @@ from datetime import timedelta
 import pytest
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
+from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone, translation
 
@@ -100,6 +101,21 @@ def test_saving_fills_the_calculated_fields_of_each_language():
         assert article.body_html.startswith("<p>One</p>")
         assert (article.toc, article.word_count, article.reading_time) == ([], 1, 1)
         assert (article.has_math, article.has_mermaid) == (False, True)
+
+
+@pytest.mark.parametrize(
+    ("media_url", "source"),
+    [
+        ("/media/", "data: ;"),
+        ("https://files.example.com/m/", "data: https://files.example.com/m/;"),
+    ],
+)
+def test_page_with_a_diagram_lets_the_browser_load_only_our_files(settings, media_url, source):
+    settings.MEDIA_URL = media_url
+    template = "components/content_assets.html"
+    page = render_to_string(template, {"has_mermaid": True})
+    assert f"img-src 'self' {source}" in page
+    assert "Content-Security-Policy" not in render_to_string(template, {"has_math": True})
 
 
 def test_calculated_fields_of_an_empty_text_are_empty():

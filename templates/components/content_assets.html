@@ -1,0 +1,16 @@
+{% comment %}
+  The scripts that draw formulas and diagrams. Give it has_math and has_mermaid,
+  so that a page without them downloads nothing.
+{% endcomment %}
+{% load content static %}
+{% if has_math %}
+  <link rel="stylesheet" href="{% static 'vendor/katex/katex.min.css' %}">
+  <script src="{% static 'vendor/katex/katex.min.js' %}" defer></script>
+  <script src="{% static 'js/content-math.js' %}" defer></script>
+{% endif %}
+{% if has_mermaid %}
+  {# A diagram can name a picture or a style on another site. The browser must not load it. #}
+  {% media_source as media %}
+  <meta http-equiv="Content-Security-Policy" content="img-src 'self' data: {{ media }}; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' {{ media }}; connect-src 'self'; frame-src 'none'">
+  <script src="{% static 'js/content-mermaid.js' %}" type="module"></script>
+{% endif %}

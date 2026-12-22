@@ -131,6 +131,27 @@ Site settings that are already filled in are kept, but `--reset` replaces them w
 The command refuses to run when `DEBUG` is off, unless `--allow-staging` is given.
 Never use that option on the live site.
 
+## Vendor files
+
+`static/vendor/` holds libraries from npm. They are part of the repository, so the site needs
+no other server. Each folder has its license.
+
+| Library | Version | Used for | Changes |
+| --- | --- | --- | --- |
+| [KaTeX](https://www.npmjs.com/package/katex/v/0.19.1) | 0.19.1 | Formulas | Only the WOFF2 fonts are kept, and `katex.min.css` names no other format |
+| [Mermaid](https://www.npmjs.com/package/mermaid/v/12.4.1) | 12.4.1 | Diagrams | None. These are `mermaid.esm.min.mjs` and its folder in `chunks/`, without the source maps |
+
+A page downloads them only if its text has a formula or a diagram.
+
+To remove the other font formats from a new version of KaTeX:
+
+```bash
+sed -E -i 's/,url\([^)]*\.woff\) format\("woff"\),url\([^)]*\.ttf\) format\("truetype"\)//g' static/vendor/katex/katex.min.css
+```
+
+Files over 500 KB cannot be committed. Two files of Mermaid are exempt by name in
+`.pre-commit-config.yaml`; update those names together with Mermaid.
+
 ## Font licenses
 
 Both fonts are licensed under the SIL Open Font License 1.1.

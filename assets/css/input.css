@@ -80,3 +80,53 @@
     color: var(--color-text);
   }
 }
+
+/*
+ * The parts of a rendered text that need a rule to work at all.
+ * The real typography comes with the design of the text page.
+ */
+@layer components {
+  .ipa {
+    font-family: var(--font-serif);
+    font-style: normal;
+  }
+
+  /* Browsers show these in yellow and blue. */
+  mark {
+    background-color: var(--color-peach);
+    color: inherit;
+  }
+
+  input[type="checkbox"] {
+    accent-color: var(--color-orange);
+  }
+
+  pre,
+  .math-block {
+    overflow-x: auto;
+  }
+
+  span.math-block {
+    display: block;
+  }
+
+  .mermaid-diagram {
+    overflow-x: auto;
+  }
+
+  .mermaid-diagram svg {
+    height: auto;
+    max-width: 100%;
+  }
+
+  /* Persian and English labels both follow their own direction. */
+  .mermaid-diagram :is(foreignObject *, text) {
+    unicode-bidi: plaintext;
+  }
+
+  .mermaid-workbench {
+    inset-block-start: 0;
+    position: absolute;
+    visibility: hidden;
+  }
+}
