@@ -12,10 +12,10 @@ NOT_CONNECTED = fa("The database is not connected. Please try again in a few min
 
 @pytest.mark.django_db
 def test_hello_page_when_the_database_is_connected(client):
-    response = client.get("/")
+    response = client.get("/fa/")
     page = response.content.decode()
 
-    assert reverse("core:hello") == "/"
+    assert reverse("core:hello") == "/fa/"
     assert response.status_code == 200
     assert '<html lang="fa" dir="rtl">' in page
     assert fa("Hello") in page
@@ -34,7 +34,7 @@ def test_hello_page_when_the_database_is_down(client, settings, monkeypatch, cap
 
     monkeypatch.setattr(connection, "cursor", fail)
     with caplog.at_level(logging.ERROR, logger="core.views"):
-        response = client.get("/")
+        response = client.get("/fa/")
     page = response.content.decode()
 
     assert response.status_code == 503
