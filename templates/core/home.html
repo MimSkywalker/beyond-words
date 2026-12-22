@@ -1,8 +1,9 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <h1>{% firstof site.hero_title site.display_name %}</h1>
-  {% if site.hero_subtitle %}<p>{{ site.hero_subtitle }}</p>{% endif %}
-  {% if site.photo %}<img src="{{ site.photo.url }}" alt="{{ site.display_name }}" width="{{ site.photo.width }}" height="{{ site.photo.height }}">{% endif %}
-  {% if site.intro %}{{ site.intro|linebreaks }}{% endif %}
+  {% firstof site.hero_title site.display_name as title %}
+  {% include "components/section_title.html" with title=title level=1 only %}
+  {% if site.hero_subtitle %}<p class="mt-8 text-[1.2em] leading-relaxed">{{ site.hero_subtitle }}</p>{% endif %}
+  {% if site.photo %}<img src="{{ site.photo.url }}" alt="{{ site.display_name }}" width="{{ site.photo.width }}" height="{{ site.photo.height }}" class="mt-8 h-auto w-60 rounded-xl">{% endif %}
+  {% if site.intro %}<div class="mt-8 max-w-190 space-y-4 leading-8">{{ site.intro|linebreaks }}</div>{% endif %}
 {% endblock %}

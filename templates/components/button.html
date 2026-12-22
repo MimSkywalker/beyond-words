@@ -1,0 +1,3 @@
+{% load icons %}
+{% comment %} A link that looks like a button. style="primary" is orange, and arrow=True adds an arrow. {% endcomment %}
+<a href="{{ url }}" class="button {% if style == 'primary' %}button-primary{% else %}button-outline{% endif %}">{{ text }}{% if arrow %}{% icon "arrow-right" "size-[18px] rtl:-scale-x-100" %}{% endif %}</a>

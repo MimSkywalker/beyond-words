@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 17:31+0330\n"
+"POT-Creation-Date: 2026-12-22 21:53+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -13,7 +13,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: config/settings/base.py templates/base.html templates/core/styleguide.html
+#: config/settings/base.py templates/components/language_switch.html
+#: templates/core/styleguide.html
 msgid "Persian"
 msgstr "فارسی"
 
@@ -1003,13 +1004,47 @@ msgstr "مشکلی پیش آمد"
 msgid "The problem is on our side. Please try again in a few minutes."
 msgstr "مشکل از سایت است. لطفاً چند دقیقهٔ دیگر دوباره تلاش کنید."
 
-#: templates/base.html
-msgid "Main menu"
-msgstr "منوی اصلی"
+#: templates/components/contact_icons.html
+msgid "Email"
+msgstr "ایمیل"
 
-#: templates/base.html
+#: templates/components/contact_icons.html
+msgid "Phone"
+msgstr "تلفن"
+
+#: templates/components/language_switch.html
+msgid "Language"
+msgstr "زبان"
+
+#: templates/components/language_switch.html
+msgctxt "short name of a language"
+msgid "FA"
+msgstr "فا"
+
+#: templates/components/site_footer.html
 msgid "Footer menu"
 msgstr "منوی فوتر"
+
+#: templates/components/site_footer.html
+#, python-format
+msgid "© %(year)s %(name)s. All rights reserved."
+msgstr "© %(year)s %(name)s. تمامی حقوق محفوظ است."
+
+#: templates/components/site_footer.html
+msgid "Designed and built by <strong>Mohammad Moghaddamnezhad</strong>"
+msgstr "طراحی و ساخت: <strong>محمد مقدم‌نژاد</strong>"
+
+#: templates/components/site_header.html
+msgid "Open the menu"
+msgstr "باز کردن منو"
+
+#: templates/components/site_header.html
+msgid "Close the menu"
+msgstr "بستن منو"
+
+#: templates/components/site_header.html
+msgid "Main menu"
+msgstr "منوی اصلی"
 
 #: templates/core/section_placeholder.html
 msgid "This section is being prepared."

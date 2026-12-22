@@ -1,4 +1,5 @@
 from django.urls import reverse
+from django.utils import timezone
 
 from .languages import in_language, language_context, other_language, same_page_urls
 from .models import SiteSettings
@@ -12,5 +13,6 @@ def site(request):
     return {
         "site": site_settings,
         "menu": enabled_sections(site_settings),
+        "now": timezone.now(),
         **language_context(request, same_page_urls(request), fallback_url=home_url),
     }

@@ -12,34 +12,12 @@
       <link rel="alternate" hreflang="{{ alternate.language }}" href="{{ alternate.url }}">
     {% endfor %}
     <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <script src="{% static 'js/menu.js' %}" defer></script>
     {% block assets %}{% endblock %}
   </head>
-  <body>
-    <header>
-      <a href="{% url 'core:home' %}">{{ site.display_name }}</a>
-      <nav aria-label="{% translate 'Main menu' %}">
-        <ul>
-          {% for item in menu %}
-            <li><a href="{{ item.get_absolute_url }}"{% if item.key == section.key %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
-          {% endfor %}
-        </ul>
-      </nav>
-      <a href="{{ language_switch_url }}" lang="{{ other_language }}" hreflang="{{ other_language }}" data-language-switch>{% if other_language == "en" %}English{% else %}{% language "fa" %}{% translate "Persian" %}{% endlanguage %}{% endif %}</a>
-    </header>
-    <main>{% block content %}{% endblock %}</main>
-    <footer>
-      <p>{{ site.display_name }}</p>
-      {% if site.tagline %}<p>{{ site.tagline }}</p>{% endif %}
-      <nav aria-label="{% translate 'Footer menu' %}">
-        <ul>
-          {% for item in menu %}
-            <li><a href="{{ item.get_absolute_url }}">{{ item.label }}</a></li>
-          {% endfor %}
-        </ul>
-      </nav>
-      {% if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}
-      {% if site.phone %}<a href="tel:{{ site.phone }}" dir="ltr">{{ site.phone }}</a>{% endif %}
-      {% if site.footer_text %}<p>{{ site.footer_text }}</p>{% endif %}
-    </footer>
+  <body class="flex min-h-dvh flex-col">
+    {% include "components/site_header.html" %}
+    <main class="{% block main_class %}site-container w-full flex-1 py-10 lg:py-19{% endblock %}">{% block content %}{% endblock %}</main>
+    {% include "components/site_footer.html" %}
   </body>
 </html>

@@ -69,6 +69,12 @@ class SiteSettings(models.Model):
     def display_name(self):
         return self.site_name or gettext("Fateme Ebrahimipur")
 
+    @property
+    def phone_link(self):
+        """The phone number for a tel: link: only Latin digits, and the + at the start."""
+        digits = "".join(str(int(char)) for char in self.phone if char.isdecimal())
+        return f"+{digits}" if digits and self.phone.strip().startswith("+") else digits
+
     @classmethod
     def load(cls):
         """Return the settings, or unsaved default ones if nothing was saved yet."""

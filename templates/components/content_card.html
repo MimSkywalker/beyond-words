@@ -1,6 +1,10 @@
-{% load formatting %}
-<article>
-  <h2><a href="{{ item.get_absolute_url }}">{{ item.title }}</a></h2>
-  {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
-  <p data-date>{{ item.published_at|site_date }}</p>
+{% comment %} One item of a list. "label" is the name of its topic, if it has one. {% endcomment %}
+<article class="card relative flex flex-col">
+  {% if item.cover %}<img src="{{ item.cover.url }}" alt="" width="{{ item.cover.width }}" height="{{ item.cover.height }}" loading="lazy" class="aspect-[400/204] w-full object-cover">{% endif %}
+  <div class="flex flex-1 flex-col px-5.5 pb-5.5">
+    {% if label %}<div class="{% if item.cover %}-mt-4{% else %}mt-5.5{% endif %} relative">{% include "components/label.html" with text=label only %}</div>{% endif %}
+    <h2 class="mt-3 text-[24px] leading-normal font-bold en:text-[27px] en:font-semibold"><a href="{{ item.get_absolute_url }}" class="after:absolute after:inset-0">{{ item.title }}</a></h2>
+    {% if item.summary %}<p class="mt-1.5 mb-5 leading-7 text-text/90">{{ item.summary }}</p>{% endif %}
+    <div class="mt-auto">{% include "components/content_meta.html" %}</div>
+  </div>
 </article>

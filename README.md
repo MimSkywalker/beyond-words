@@ -60,6 +60,14 @@ Run every command from the project folder.
 .venv/bin/pytest                       # all tests
 ```
 
+Some browser tests compare the pages with the reference images in `tests/e2e/snapshots/`.
+The difference is saved in `test-results/snapshots/`. After a planned change of the look, save new
+reference images and check them before you commit:
+
+```bash
+UPDATE_SNAPSHOTS=1 .venv/bin/pytest -m e2e tests/e2e/test_snapshots.py
+```
+
 The browser tests need Chromium. Install it once:
 
 ```bash
@@ -147,6 +155,7 @@ no other server. Each folder has its license.
 | --- | --- | --- | --- |
 | [EasyMDE](https://www.npmjs.com/package/easymde/v/2.21.0) | 2.21.0 | The Markdown editor of the admin | None. These are the two files of `dist/` |
 | [KaTeX](https://www.npmjs.com/package/katex/v/0.19.1) | 0.19.1 | Formulas | Only the WOFF2 fonts are kept, and `katex.min.css` names no other format |
+| [Lucide](https://www.npmjs.com/package/lucide-static/v/1.95.0) | 1.95.0 | Icons | None. Only the icons that the site uses are kept, from `icons/` |
 | [Mermaid](https://www.npmjs.com/package/mermaid/v/12.4.1) | 12.4.1 | Diagrams | None. These are `mermaid.esm.min.mjs` and its folder in `chunks/`, without the source maps |
 
 A page downloads KaTeX or Mermaid only if its text has a formula or a diagram.

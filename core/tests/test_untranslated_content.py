@@ -91,8 +91,10 @@ def test_english_pages_have_no_persian_text_when_optional_fields_are_empty(clien
     for page in [list_page, detail_page]:
         assert not PERSIAN.search(visible_part(page))
         # The empty summary is not rendered at all; only the text itself is a paragraph.
-        article = re.search(r"<article>.*?</article>", page, re.DOTALL)[0]
-        assert article.count("<p>") == article.count("<p>English text</p>")
+        article = re.search(r"<article\b.*?</article>", page, re.DOTALL)[0]
+        paragraphs = re.findall(r"<p\b[^>]*>(.*?)</p>", article, re.DOTALL)
+        texts = {" ".join(re.sub(r"<[^>]+>|\|", " ", text).split()) for text in paragraphs}
+        assert texts <= {"English text", "December 9, 2026 1 min read"}
     assert "<title>Syntax | Fateme Ebrahimipur</title>" in detail_page
     assert 'name="description"' not in detail_page
 
@@ -107,5 +109,6 @@ def test_english_summary_is_used_as_the_description(client):
     page = client.get("/en/articles/syntax/").content.decode()
     assert '<meta name="description" content="About syntax">' in page
     assert "<p>About syntax</p>" in page
-    assert "<p data-date>December 9, 2026 | 1 min read</p>" in page
-    assert "<p>About syntax</p>" in client.get("/en/articles/").content.decode()
+    assert "December 9, 2026" in page
+    assert "1 min read" in page
+    assert "About syntax</p>" in client.get("/en/articles/").content.decode()

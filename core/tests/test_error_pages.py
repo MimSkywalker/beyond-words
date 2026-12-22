@@ -19,7 +19,7 @@ def test_not_found_page(client, path, language, switch):
     assert response.status_code == 404
     assert f'<html lang="{language}"' in page
     assert (fa(message) if language == "fa" else message) in page
-    assert f'<a href="/{language}/resume/">' in page  # The menu is still there.
+    assert f'<a href="/{language}/resume/"' in page  # The menu is still there.
     assert f'<a href="{switch}" lang=' in page
     assert 'rel="alternate"' not in page
 

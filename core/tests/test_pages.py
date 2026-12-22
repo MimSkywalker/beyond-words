@@ -59,7 +59,7 @@ def test_section_page_follows_its_own_flag(client, section, language):
     SiteSettings(**{FLAGS[section]: True}).save()
     response = client.get(url)
     assert response.status_code == 200
-    assert f'<a href="{url}" aria-current="page">' in response.content.decode()
+    assert f'<a href="{url}" aria-current="page"' in response.content.decode()
     with translation.override(language):
         assert reverse(f"{section}:index") == url
 

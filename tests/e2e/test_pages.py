@@ -7,6 +7,12 @@ from tests.utils import fa
 pytestmark = pytest.mark.e2e
 
 
+def open_menu(page, width):
+    """On small screens the menu and the language switch are behind a button."""
+    if width < 1024:
+        page.locator("[data-menu-button]").click()
+
+
 def test_home_page_and_language_switch(watched_page, live_server, width):
     page = watched_page
     SiteSettings(show_resume=True).save()
@@ -32,14 +38,17 @@ def test_home_page_and_language_switch(watched_page, live_server, width):
     # The page fits the screen without sideways scrolling.
     assert page.evaluate("document.documentElement.scrollWidth") <= width
 
+    open_menu(page, width)
     page.locator("[data-language-switch]").click()
     expect(page).to_have_url(f"{live_server.url}/en/")
     expect(page.locator("html")).to_have_attribute("lang", "en")
     expect(page.locator("html")).to_have_attribute("dir", "ltr")
     expect(page.get_by_role("heading", level=1)).to_have_text("Fateme Ebrahimipur")
 
+    open_menu(page, width)
     page.get_by_role("navigation", name="Main menu").get_by_role("link", name="Résumé").click()
     expect(page).to_have_url(f"{live_server.url}/en/resume/")
+    open_menu(page, width)
     page.locator("[data-language-switch]").click()
     expect(page).to_have_url(f"{live_server.url}/fa/resume/")
     page.wait_for_load_state("networkidle")
