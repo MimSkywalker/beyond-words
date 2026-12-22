@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 11:39+0330\n"
+"POT-Creation-Date: 2026-12-22 11:43+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -48,6 +48,14 @@ msgstr "بخش‌های سایت"
 #: core/admin.py
 msgid "A section that is off is not in the menu and cannot be opened."
 msgstr "بخشی که خاموش باشد در منو نمی‌آید و صفحه‌اش باز نمی‌شود."
+
+#: core/admin.py
+msgid "preview"
+msgstr "پیش‌نمایش"
+
+#: core/admin.py
+msgid "code for the text"
+msgstr "کد برای متن"
 
 #: core/admin.py
 msgid ""
@@ -263,7 +271,9 @@ msgstr "ارجاع"
 msgid ""
 "A comment was opened with %% but never closed, so the text after it is "
 "hidden."
-msgstr "یک کامنت با %% باز شده ولی بسته نشده است؛ برای همین متنِ بعد از آن نمایش داده نمی‌شود."
+msgstr ""
+"یک کامنت با %% باز شده ولی بسته نشده است؛ برای همین متنِ بعد از آن نمایش داده "
+"نمی‌شود."
 
 #: core/markdown/engine.py
 msgid "Back to the text"
@@ -374,6 +384,52 @@ msgstr "زمان ساخت"
 #: core/models.py
 msgid "last change"
 msgstr "آخرین تغییر"
+
+#: core/models.py
+msgid "name"
+msgstr "نام"
+
+#: core/models.py
+msgid ""
+"The name you use in the text, such as photo.jpg. Leave it empty to use the "
+"name of the uploaded file."
+msgstr "نامی که در متن می‌نویسید، مثل photo.jpg. اگر خالی بماند، نام فایل آپلودشده به کار می‌رود."
+
+#: core/models.py
+msgid "image"
+msgstr "عکس"
+
+#: core/models.py
+msgid "caption"
+msgstr "زیرنویس"
+
+#: core/models.py
+msgid "The line shown under the image."
+msgstr "خطی که زیر عکس نمایش داده می‌شود."
+
+#: core/models.py
+msgid "description for blind visitors"
+msgstr "توضیح برای نابینایان"
+
+#: core/models.py
+msgid "Say in one sentence what is in the image. Screen readers read it aloud."
+msgstr "در یک جمله بگویید در عکس چه دیده می‌شود. نرم‌افزارهای صفحه‌خوان آن را بلند می‌خوانند."
+
+#: core/models.py
+msgid "image library"
+msgstr "کتابخانهٔ عکس"
+
+#: core/models.py
+msgid "Another image already has this name."
+msgstr "عکس دیگری همین نام را دارد."
+
+#: core/models.py
+msgid "The name cannot have [ ] | / or \\ in it."
+msgstr "نام نمی‌تواند نشانه‌های [ ] | / یا \\ داشته باشد."
+
+#: core/models.py
+msgid "The name must end like an image file, for example .jpg or .png."
+msgstr "نام باید مثل نام یک فایل عکس تمام شود، مثلاً با ‎.jpg یا ‎.png."
 
 #: core/models.py
 msgid "Draft"

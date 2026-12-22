@@ -3,6 +3,7 @@
 import re
 
 import nh3
+from django.conf import settings
 from django.utils.text import format_lazy
 from django.utils.translation import gettext_lazy as _
 
@@ -78,5 +79,12 @@ def sanitize(html, warnings):
 
 
 def is_local(url):
+    # Browsers ignore line breaks, tabs and other control characters in an address,
+    # so with them it can lead to another place than the one we check.
+    if re.search(r"[\x00-\x20\x7f]", url):
+        return False
+    # The uploaded files can later move to a storage service with its own address.
+    if url.startswith(settings.MEDIA_URL):
+        return True
     # Browsers read "\" as "/", and "//" starts the address of another site.
     return url.startswith("/") and not url.replace("\\", "/").startswith("//")

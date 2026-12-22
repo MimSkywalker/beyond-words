@@ -1,11 +1,18 @@
 from modeltranslation.translator import TranslationOptions, register
 
-from .models import SiteSettings
+from .models import MediaImage, SiteSettings
 
 
 @register(SiteSettings)
 class SiteSettingsTranslationOptions(TranslationOptions):
     fields = ("site_name", "tagline", "intro", "hero_title", "hero_subtitle", "footer_text")
+
+
+@register(MediaImage)
+class MediaImageTranslationOptions(TranslationOptions):
+    fields = ("caption", "alt")
+    # An English page must never show a Persian caption.
+    fallback_languages = {"default": ()}
 
 
 class ContentTranslationOptions(TranslationOptions):

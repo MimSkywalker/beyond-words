@@ -1,6 +1,10 @@
+import re
+import unicodedata
+
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.db import models, transaction
+from django.db.models.functions import Lower
 from django.db.models.signals import post_delete, post_save
 from django.dispatch import receiver
 from django.utils import timezone
@@ -9,6 +13,7 @@ from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 
 from .fields import PreparedImageField
+from .markdown.links import IMAGE_NAME
 
 
 class SiteSettings(models.Model):
@@ -85,6 +90,88 @@ class TimeStampedModel(models.Model):
 
     class Meta:
         abstract = True
+
+
+class MediaImageQuerySet(models.QuerySet):
+    def with_name(self, name):
+        return self.filter(name__iexact=MediaImage.clean_name(name)).first()
+
+
+class MediaImage(TimeStampedModel):
+    """A picture of the image library, used in a text with ![[name]]."""
+
+    # These characters have a meaning inside ![[...]].
+    FORBIDDEN = r"[\[\]|/\\]"
+
+    name = models.CharField(
+        _("name"),
+        max_length=200,
+        blank=True,
+        help_text=_(
+            "The name you use in the text, such as photo.jpg. "
+            "Leave it empty to use the name of the uploaded file."
+        ),
+    )
+    image = PreparedImageField(
+        _("image"), upload_to="library", width_field="width", height_field="height"
+    )
+    caption = models.CharField(
+        _("caption"), max_length=300, blank=True, help_text=_("The line shown under the image.")
+    )
+    alt = models.CharField(
+        _("description for blind visitors"),
+        max_length=300,
+        blank=True,
+        help_text=_("Say in one sentence what is in the image. Screen readers read it aloud."),
+    )
+    # These come after the image, so that they are saved with the size of the prepared file.
+    width = models.PositiveIntegerField(editable=False, null=True)
+    height = models.PositiveIntegerField(editable=False, null=True)
+
+    objects = MediaImageQuerySet.as_manager()
+
+    class Meta:
+        verbose_name = _("image")
+        verbose_name_plural = _("image library")
+        ordering = ["-created_at"]
+        constraints = [
+            models.UniqueConstraint(
+                Lower("name"),
+                name="core_unique_image_name",
+                violation_error_message=_("Another image already has this name."),
+            ),
+        ]
+
+    def __str__(self):
+        return self.name
+
+    def save(self, *args, **kwargs):
+        self.name = self.clean_name(self.name) or self.name_from_file(self.image.name)
+        super().save(*args, **kwargs)
+
+    def clean(self):
+        super().clean()
+        self.name = self.clean_name(self.name)
+        if re.search(self.FORBIDDEN, self.name):
+            raise ValidationError({"name": _("The name cannot have [ ] | / or \\ in it.")})
+        if self.name and not IMAGE_NAME.search(self.name):
+            raise ValidationError(
+                {"name": _("The name must end like an image file, for example .jpg or .png.")}
+            )
+
+    @staticmethod
+    def clean_name(name):
+        """Write the same visible name always in the same way."""
+        return " ".join(unicodedata.normalize("NFC", name or "").split())
+
+    @classmethod
+    def name_from_file(cls, file_name):
+        name = (file_name or "").replace("\\", "/").rpartition("/")[2]
+        return cls.clean_name(re.sub(cls.FORBIDDEN, "-", name))
+
+    @property
+    def embed_code(self):
+        return f"![[{self.name}]]"
 
 
 class PublishableQuerySet(models.QuerySet):

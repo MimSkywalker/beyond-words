@@ -2,10 +2,11 @@ from django import forms
 from django.contrib import admin, messages
 from django.db import models
 from django.shortcuts import redirect
+from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 from modeltranslation.admin import TranslationAdmin
 
-from .models import SiteSettings
+from .models import MediaImage, SiteSettings
 
 
 @admin.register(SiteSettings)
@@ -54,6 +55,42 @@ class SiteSettingsAdmin(TranslationAdmin):
         if SiteSettings.objects.exists():
             return redirect("admin:core_sitesettings_change", 1)
         return redirect("admin:core_sitesettings_add")
+
+
+class MediaImageForm(forms.ModelForm):
+    def clean(self):
+        cleaned_data = super().clean()
+        name = MediaImage.clean_name(cleaned_data.get("name"))
+        image = cleaned_data.get("image")
+        # Fill the empty name here, so that a repeated name gives an error next to the field.
+        if "name" in cleaned_data:
+            cleaned_data["name"] = name or MediaImage.name_from_file(image.name if image else "")
+        return cleaned_data
+
+
+@admin.register(MediaImage)
+class MediaImageAdmin(TranslationAdmin):
+    form = MediaImageForm
+    fields = ["image", "preview", "name", "code_to_copy", "caption", "alt"]
+    readonly_fields = ["preview", "code_to_copy"]
+    list_display = ["preview", "name", "code_to_copy", "caption"]
+    list_display_links = ["preview", "name"]
+    search_fields = ["name", "caption_fa", "caption_en"]
+
+    @admin.display(description=_("preview"))
+    def preview(self, obj):
+        if not obj.image:
+            return ""
+        return format_html(
+            '<img src="{}" alt="" width="96" style="height: auto" loading="lazy">', obj.image.url
+        )
+
+    @admin.display(description=_("code for the text"))
+    def code_to_copy(self, obj):
+        # One click selects all of it.
+        return format_html(
+            '<code dir="ltr" style="user-select: all">{}</code>', obj.embed_code if obj.pk else ""
+        )
 
 
 class ContentAdminForm(forms.ModelForm):

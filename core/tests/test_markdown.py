@@ -257,6 +257,11 @@ def test_missing_image_shows_nothing_and_warns_once():
         "![a](//example.com/a.png)",
         r'<img src="/\example.com/a.png">',
         '<img src="https://example.com/a.png" alt="a>b">',
+        '<img src="/&#9;/example.com/a.png">',
+        '<img src="/&#10;/example.com/a.png">',
+        '<img src="&#1;//example.com/a.png">',
+        '<img src=" //example.com/a.png">',
+        '<img src="example.com/a.png">',
     ],
 )
 def test_image_from_another_site_is_not_shown(text):
