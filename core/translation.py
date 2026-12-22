@@ -1,6 +1,6 @@
 from modeltranslation.translator import TranslationOptions, register
 
-from .models import MediaImage, SiteSettings
+from .models import ContentModel, MediaImage, SiteSettings
 
 
 @register(SiteSettings)
@@ -27,10 +27,7 @@ class ContentTranslationOptions(TranslationOptions):
         "body_md",
         "seo_title",
         "seo_description",
-        "body_html",
-        "toc",
-        "word_count",
-        "reading_time",
+        *ContentModel.CALCULATED_FIELDS,
     )
     required_languages = {"fa": ("title",), "en": ("title",)}
     # An empty English text must stay empty and never show the Persian one.

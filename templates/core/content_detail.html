@@ -12,6 +12,7 @@
     <h1>{{ object.title }}</h1>
     <p data-date>{{ object.published_at|site_date }}{% if object.reading_time %} | {{ object.reading_time|reading_time }}{% endif %}</p>
     {% if object.summary %}<p>{{ object.summary }}</p>{% endif %}
-    {% block body %}{% endblock %}
+    {# Cleaned by core.markdown when the item was saved. #}
+    {% block body %}{{ object.body_html|safe }}{% endblock %}
   </article>
 {% endblock %}

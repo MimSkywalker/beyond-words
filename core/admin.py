@@ -7,10 +7,33 @@ from django.utils.translation import gettext_lazy as _
 from modeltranslation.admin import TranslationAdmin
 
 from .models import MediaImage, SiteSettings
+from .rerender import rerender_links_after_commit
+from .sections import SECTIONS
+
+
+class UpdateLinksMixin:
+    """After a change that other texts can show, update the links and images in those texts."""
+
+    # Only a change of these fields can make a link or an image different.
+    link_fields = ()
+
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+        if not change or set(self.link_fields) & set(form.changed_data):
+            rerender_links_after_commit(request)
+
+    def delete_model(self, request, obj):
+        super().delete_model(request, obj)
+        rerender_links_after_commit(request)
+
+    def delete_queryset(self, request, queryset):
+        super().delete_queryset(request, queryset)
+        rerender_links_after_commit(request)
 
 
 @admin.register(SiteSettings)
-class SiteSettingsAdmin(TranslationAdmin):
+class SiteSettingsAdmin(UpdateLinksMixin, TranslationAdmin):
+    link_fields = [section.flag for section in SECTIONS if section.flag]
     # A link typed without "https://" gets it, instead of the old "http://".
     formfield_overrides = {models.URLField: {"assume_scheme": "https"}}
     fieldsets = [
@@ -69,7 +92,8 @@ class MediaImageForm(forms.ModelForm):
 
 
 @admin.register(MediaImage)
-class MediaImageAdmin(TranslationAdmin):
+class MediaImageAdmin(UpdateLinksMixin, TranslationAdmin):
+    link_fields = ["name", "image", "caption_fa", "caption_en", "alt_fa", "alt_en"]
     form = MediaImageForm
     fields = ["image", "preview", "name", "code_to_copy", "caption", "alt"]
     readonly_fields = ["preview", "code_to_copy"]
@@ -105,9 +129,10 @@ class ContentAdminForm(forms.ModelForm):
         return cleaned_data
 
 
-class ContentAdmin(TranslationAdmin):
+class ContentAdmin(UpdateLinksMixin, TranslationAdmin):
     """Base of the admin pages for every `ContentModel`."""
 
+    link_fields = ["title_fa", "title_en", "slug", "status", "published_at", "show_in_english"]
     form = ContentAdminForm
     prepopulated_fields = {"slug": ("title_en",)}
     list_display = ["title", "status", "published_at", "show_in_english"]
@@ -122,3 +147,5 @@ class ContentAdmin(TranslationAdmin):
                 _("The address of a published item changed. Old links to it no longer work."),
             )
         super().save_model(request, obj, form, change)
+        for warning in obj.text_warnings:
+            messages.warning(request, warning)

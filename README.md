@@ -110,6 +110,16 @@ Text in the code is English. The Persian translation is in `locale/fa` and needs
 
 Commit the `.po` and `.mo` files together.
 
+## Rendered texts
+
+Texts are written in Markdown and stored as ready HTML. The links and images in them are updated
+after every change in the admin. To update everything by hand, for example after a scheduled item
+is published:
+
+```bash
+.venv/bin/python manage.py render_content
+```
+
 ## Demo data
 
 ```bash

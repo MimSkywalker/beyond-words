@@ -86,13 +86,42 @@ def test_only_published_items_with_a_past_date_are_public():
     assert not future.is_published
 
 
-def test_calculated_fields_are_separate_for_each_language():
-    article = ArticleFactory(word_count_fa=10, toc_fa=[{"id": "a"}], body_html_fa="<p>fa</p>")
+def test_saving_fills_the_calculated_fields_of_each_language():
+    article = ArticleFactory(
+        body_md_fa="## تیتر\n\nمتن فارسی $x$", body_md_en="One\n\n```mermaid\ngraph\n```"
+    )
     article = Article.objects.get(pk=article.pk)
     with translation.override("fa"):
-        assert (article.word_count, article.toc) == (10, [{"id": "a"}])
+        assert article.body_html.startswith('<h2 id="تیتر">تیتر</h2>\n<p>متن فارسی <span')
+        assert article.toc == [{"id": "تیتر", "title": "تیتر", "level": 2}]
+        assert (article.word_count, article.reading_time) == (3, 1)
+        assert (article.has_math, article.has_mermaid) == (True, False)
     with translation.override("en"):
-        assert (article.word_count, article.toc, article.body_html) == (None, [], "")
+        assert article.body_html.startswith("<p>One</p>")
+        assert (article.toc, article.word_count, article.reading_time) == ([], 1, 1)
+        assert (article.has_math, article.has_mermaid) == (False, True)
+
+
+def test_calculated_fields_of_an_empty_text_are_empty():
+    article = ArticleFactory(body_md_en="English text")
+    article.body_md_en = ""
+    article.save()
+    article = Article.objects.get(pk=article.pk)
+    with translation.override("en"):
+        assert (article.body_html, article.toc) == ("", [])
+        assert (article.word_count, article.reading_time) == (None, None)
+        assert not article.has_math
+
+
+def test_saving_only_some_fields_keeps_the_text_and_its_html_together():
+    article = ArticleFactory(body_md_fa="یک")
+    article.body_md_fa = "یک دو"
+    article.save(update_fields=["status"])
+    assert Article.objects.get(pk=article.pk).body_html_fa == "<p>یک</p>\n"
+
+    article.save(update_fields=["body_md_fa"])
+    article = Article.objects.get(pk=article.pk)
+    assert (article.body_html_fa, article.word_count_fa) == ("<p>یک دو</p>\n", 2)
 
 
 def test_empty_english_fields_never_show_the_persian_text():

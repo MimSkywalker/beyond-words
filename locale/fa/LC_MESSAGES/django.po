@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 11:43+0330\n"
+"POT-Creation-Date: 2026-12-22 11:48+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -393,7 +393,9 @@ msgstr "نام"
 msgid ""
 "The name you use in the text, such as photo.jpg. Leave it empty to use the "
 "name of the uploaded file."
-msgstr "نامی که در متن می‌نویسید، مثل photo.jpg. اگر خالی بماند، نام فایل آپلودشده به کار می‌رود."
+msgstr ""
+"نامی که در متن می‌نویسید، مثل photo.jpg. اگر خالی بماند، نام فایل آپلودشده به "
+"کار می‌رود."
 
 #: core/models.py
 msgid "image"
@@ -413,7 +415,9 @@ msgstr "توضیح برای نابینایان"
 
 #: core/models.py
 msgid "Say in one sentence what is in the image. Screen readers read it aloud."
-msgstr "در یک جمله بگویید در عکس چه دیده می‌شود. نرم‌افزارهای صفحه‌خوان آن را بلند می‌خوانند."
+msgstr ""
+"در یک جمله بگویید در عکس چه دیده می‌شود. نرم‌افزارهای صفحه‌خوان آن را بلند "
+"می‌خوانند."
 
 #: core/models.py
 msgid "image library"
@@ -511,6 +515,17 @@ msgstr "اگر خالی باشد، خلاصه به کار می‌رود."
 msgid "The English title needs Latin letters."
 msgstr "عنوان انگلیسی باید حروف لاتین داشته باشد."
 
+#: core/rerender.py
+msgid ""
+"Your change is saved, but the links in the other texts could not be updated."
+msgstr "تغییر شما ذخیره شد، ولی لینک‌های متن‌های دیگر به‌روز نشدند."
+
+#: core/rerender.py
+#, python-format
+msgid ""
+"Your change is saved, but the links in these texts could not be updated: %s"
+msgstr "تغییر شما ذخیره شد، ولی لینک‌های این متن‌ها به‌روز نشدند: %s"
+
 #: core/sections.py
 msgid "Home"
 msgstr "خانه"
@@ -530,6 +545,13 @@ msgstr "مدرسهٔ زبان‌شناسی"
 #: core/sections.py
 msgid "Journal"
 msgstr "نشریه"
+
+#: core/wikilinks.py
+#, python-brace-format
+msgid ""
+"“{title}” is the title of {items}. The link goes to the first one. To choose "
+"another one, write its address, such as [[{address}|{title}]]."
+msgstr "«{title}» عنوان این مطالب است: {items}. لینک به اولی می‌رود. برای انتخاب مطلب دیگر، نشانی آن را بنویسید، مثل [[{address}|{title}]]."
 
 #: journal/apps.py
 msgid "Linguistics Journal"

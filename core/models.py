@@ -1,6 +1,7 @@
 import re
 import unicodedata
 
+from django.conf import settings
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.db import models, transaction
@@ -13,6 +14,7 @@ from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 
 from .fields import PreparedImageField
+from .markdown import render_markdown
 from .markdown.links import IMAGE_NAME
 
 
@@ -285,6 +287,20 @@ class ContentModel(TimeStampedModel, PublishableModel, EnglishVisibilityMixin):
     toc = models.JSONField(editable=False, blank=True, default=list)
     word_count = models.PositiveIntegerField(editable=False, null=True)
     reading_time = models.PositiveSmallIntegerField(editable=False, null=True)
+    has_math = models.BooleanField(editable=False, default=False)
+    has_mermaid = models.BooleanField(editable=False, default=False)
+
+    CALCULATED_FIELDS = (
+        "body_html",
+        "toc",
+        "word_count",
+        "reading_time",
+        "has_math",
+        "has_mermaid",
+    )
+
+    # Messages about the text, filled when it is rendered. The admin shows them.
+    text_warnings = ()
 
     objects = ContentQuerySet.as_manager()
 
@@ -298,7 +314,38 @@ class ContentModel(TimeStampedModel, PublishableModel, EnglishVisibilityMixin):
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = self.make_unique_slug()
+        update_fields = kwargs.get("update_fields")
+        if update_fields is None:
+            self.render_texts()
+        elif any(name.startswith("body_md") for name in update_fields):
+            self.render_texts()
+            kwargs["update_fields"] = {*update_fields, *self.calculated_values()}
         super().save(*args, **kwargs)
+
+    def render_texts(self, index=None):
+        """Fill the calculated fields of every language from its Markdown text."""
+        # These modules need the models of this one.
+        from .finder import SiteFinder
+
+        finder, warnings = SiteFinder(current=self, index=index), {}
+        for language, _name in settings.LANGUAGES:
+            result = render_markdown(getattr(self, f"body_md_{language}"), language, finder)
+            warnings.update({str(warning): warning for warning in result.warnings})
+            values = {"body_html": result.html} | {
+                name: getattr(result, name) for name in self.CALCULATED_FIELDS[1:]
+            }
+            for name, value in values.items():
+                setattr(self, f"{name}_{language}", value)
+        self.text_warnings = list(warnings.values())
+
+    def calculated_values(self):
+        """Return the calculated fields as they are stored, with their column names."""
+        columns = [
+            f"{name}_{language}"
+            for name in self.CALCULATED_FIELDS
+            for language, _name in settings.LANGUAGES
+        ]
+        return {column: getattr(self, column) for column in columns}
 
     def clean(self):
         super().clean()
