@@ -184,3 +184,92 @@ def test_problem_with_the_preview_never_touches_the_text(page, log_in, live_serv
     expect(preview(editor).locator("p")).to_have_text("first second third fourth")
     expect(status).to_be_empty()
     settle(page)
+
+
+@pytest.fixture
+def questions(admin_page):
+    """Record each time the browser asks before leaving, and answer "stay"."""
+    asked = []
+    # Wide enough for the menu to be open.
+    admin_page.set_viewport_size({"width": 1440, "height": 900})
+
+    def stay(dialog):
+        asked.append(dialog.type)
+        dialog.dismiss()
+
+    admin_page.on("dialog", stay)
+    return asked
+
+
+def leave(page):
+    """Click a link of the menu, as someone who forgot to save."""
+    page.locator("#nav-sidebar-apps a", has_text=re.compile(fa("site settings"))).click()
+
+
+def test_leaving_with_unsaved_text_asks_first(admin_page, live_server, questions):
+    page = admin_page
+    editor = open_editor(page, live_server, ArticleFactory(body_md_fa="saved"))
+    form_url = page.url
+    write(page, editor, " unsaved")
+    leave(page)
+    page.wait_for_timeout(500)
+    assert questions == ["beforeunload"]
+    assert page.url == form_url
+    assert editor.locator("[data-markdown-editor]").input_value() == "saved unsaved"
+
+    # Closing the tab asks too.
+    page.close(run_before_unload=True)
+    page.wait_for_timeout(500)
+    assert questions == ["beforeunload"] * 2
+    assert not page.is_closed()
+
+    # A text that is written with a button of the toolbar counts as well.
+    button(editor, "Undo").click()
+    expect(editor.locator("[data-markdown-editor]")).to_have_value("saved")
+    button(editor, "Highlight").click()
+    leave(page)
+    page.wait_for_timeout(500)
+    assert questions == ["beforeunload"] * 3
+    settle(page)
+
+
+@pytest.mark.parametrize("name", ["_save", "_continue"])
+def test_saving_does_not_ask(admin_page, live_server, questions, name):
+    page = admin_page
+    article = ArticleFactory(body_md_fa="old")
+    editor = open_editor(page, live_server, article)
+    write(page, editor, " new")
+    page.locator(f"[name={name}]").click()
+    expect(page.locator(".bg-green-100")).to_be_visible()
+    article.refresh_from_db()
+    assert article.body_md_fa == "old new"
+    # And the page after it can be left freely.
+    leave(page)
+    expect(page).to_have_url(re.compile("/sitesettings/"))
+    page.wait_for_load_state("networkidle")
+    assert questions == []
+
+
+def test_leaving_without_a_change_does_not_ask(admin_page, live_server, questions):
+    page = admin_page
+    editor = open_editor(page, live_server, ArticleFactory(body_md_fa="saved"))
+    write(page, editor, "x")
+    page.keyboard.press("Backspace")
+    leave(page)
+    expect(page).to_have_url(re.compile("/sitesettings/"))
+    page.wait_for_load_state("networkidle")
+    assert questions == []
+
+
+def test_text_that_was_refused_by_the_form_is_still_unsaved(admin_page, live_server, questions):
+    page = admin_page
+    editor = open_editor(page, live_server)
+    write(page, editor, "text")
+    # The title is missing, so the form comes back with an error.
+    page.locator("[name=_save]").click()
+    expect(page.locator(".errornote").first).to_be_visible()
+    assert questions == []
+    leave(page)
+    page.wait_for_timeout(500)
+    assert questions == ["beforeunload"]
+    settle(page)

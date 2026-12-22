@@ -4,6 +4,7 @@ from .base import *  # noqa: F403
 from .base import INSTALLED_APPS
 
 DEBUG = False
+STYLEGUIDE = True
 
 # A small app with real models, to test the abstract base models of core.
 INSTALLED_APPS = [*INSTALLED_APPS, "tests.testapp"]

@@ -1,11 +1,12 @@
 """Demo data of the core app. The contact details are fake, because this repository is public."""
 
+import math
 from io import BytesIO
 
 from django.core.files.base import ContentFile
 from PIL import Image, ImageDraw
 
-from .models import SiteSettings
+from .models import MediaImage, SiteSettings
 
 PHOTO_NAME = "demo-portrait.png"
 
@@ -43,6 +44,69 @@ SETTINGS = {
 }
 
 
+# The names say that these are samples, so that --reset can never delete a real image.
+IMAGES = {
+    "demo-vowels.png": {
+        "caption_fa": "جایگاه واکه‌ها در دهان",
+        "caption_en": "The place of the vowels in the mouth",
+        "alt_fa": "نمودار ذوزنقه‌ای واکه‌ها با شش نقطه",
+        "alt_en": "A vowel chart with six dots",
+    },
+    # A Persian file name, as Fateme may upload it.
+    "نمونه-درخت.png": {
+        "caption_fa": "نمودار درختی یک جمله",
+        "caption_en": "The tree of a sentence",
+        "alt_fa": "درختی که از یک گره به دو شاخه و سپس به چهار شاخه می‌رسد",
+        "alt_en": "A tree that goes from one node to two branches and then to four",
+    },
+    # Without English texts.
+    "demo-waveform.png": {
+        "caption_fa": "شکل موج واژهٔ «زبان»",
+        "alt_fa": "شکل موج صوتی با دو بخش بلندتر",
+    },
+}
+
+
+def draw_vowels(draw):
+    draw.polygon([(120, 80), (680, 80), (680, 420), (400, 420)], outline="#444441", width=4)
+    draw.line([(260, 250), (680, 250)], fill="#BEC5CA", width=4)
+    for x, y in [(120, 80), (680, 80), (260, 250), (680, 250), (400, 420), (680, 420)]:
+        draw.ellipse((x - 16, y - 16, x + 16, y + 16), fill="#F0803C")
+
+
+def draw_tree(draw):
+    for start, ends in [
+        ((400, 70), [220, 580]),
+        ((220, 250), [130, 310]),
+        ((580, 250), [490, 670]),
+    ]:
+        for x in ends:
+            draw.line([start, (x, start[1] + 180)], fill="#444441", width=4)
+    nodes = [(400, 70), (220, 250), (580, 250), (130, 430), (310, 430), (490, 430), (670, 430)]
+    for x, y in nodes:
+        box = (x - 44, y - 28, x + 44, y + 28)
+        draw.rounded_rectangle(box, radius=12, fill="#F6D9C8", outline="#444441", width=3)
+
+
+def draw_waveform(draw):
+    draw.line([(40, 250), (760, 250)], fill="#BEC5CA", width=3)
+    for x in range(40, 760, 8):
+        position = (x - 40) / 720
+        size = 190 * abs(math.sin(2 * math.pi * position)) * (0.55 + 0.45 * math.sin(x))
+        draw.line([(x, 250 - size), (x, 250 + size)], fill="#F0803C", width=4)
+
+
+DRAWINGS = dict(zip(IMAGES, [draw_vowels, draw_tree, draw_waveform], strict=True))
+
+
+def make_image(name):
+    image = Image.new("RGB", (800, 500), "#F8F7F4")
+    DRAWINGS[name](ImageDraw.Draw(image))
+    output = BytesIO()
+    image.save(output, format="PNG")
+    return ContentFile(output.getvalue())
+
+
 def make_portrait():
     """Draw a simple figure in the palette colors."""
     image = Image.new("RGB", (800, 800), "#F6D9C8")
@@ -64,10 +128,20 @@ def is_untouched(site_settings):
     )
 
 
-def seed():
+def seed_images():
+    for name, texts in IMAGES.items():
+        if MediaImage.objects.with_name(name) is None:
+            image = MediaImage(name=name, **texts)
+            # Replace the file of an earlier run, so that copies do not pile up.
+            field = image.image.field
+            field.storage.delete(field.generate_filename(image, name))
+            image.image.save(name, make_image(name))
+
+
+def seed_settings():
     site_settings = SiteSettings.objects.filter(pk=1).first() or SiteSettings()
     if not is_untouched(site_settings):
-        return "skipped, the site settings are already filled in (use --reset to replace them)"
+        return "the settings are already filled in, so they are skipped (--reset replaces them)"
 
     for name, value in SETTINGS.items():
         setattr(site_settings, name, value)
@@ -78,6 +152,16 @@ def seed():
     site_settings.save()
 
 
+def seed():
+    seed_images()
+    return seed_settings()
+
+
 def reset():
-    """Delete the site settings, even real ones: there is only one row to put the demo in."""
+    """Delete the demo images and the site settings.
+
+    The settings are deleted even if they are real: there is only one row to put the demo in.
+    """
+    for name in IMAGES:
+        MediaImage.objects.filter(name=name).delete()
     SiteSettings.objects.all().delete()

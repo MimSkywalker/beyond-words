@@ -35,3 +35,10 @@ urlpatterns += i18n_patterns(
     path("journal/", include("journal.urls")),
     path("contact/", include("contact.urls")),
 )
+
+if settings.STYLEGUIDE:
+    from core.styleguide import StyleguideView
+
+    urlpatterns += i18n_patterns(
+        path("dev/styleguide/", StyleguideView.as_view(), name="styleguide")
+    )

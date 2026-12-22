@@ -6,7 +6,7 @@ from django.core.management import call_command
 from PIL import Image
 
 from core import demo
-from core.models import SiteSettings
+from core.models import MediaImage, SiteSettings
 
 pytestmark = pytest.mark.django_db
 
@@ -72,6 +72,38 @@ def test_reset_restores_the_demo_values(seed_demo):
     SiteSettings(phone="real", site_name_fa="real").save()
     assert seed_demo("--reset") == "core: done\n"
     assert_demo_values()
+
+
+def test_images_are_made_once(seed_demo, settings):
+    seed_demo()
+    images = MediaImage.objects.order_by("pk")
+    assert [image.name for image in images] == list(demo.IMAGES)
+    assert all((image.width, image.height) == (800, 500) for image in images)
+    assert any(not image.name.isascii() for image in images)
+    # One of them has no English texts, and shows none in English.
+    assert [bool(image.caption_en) for image in images] == [True, True, False]
+    assert all(image.caption_fa and image.alt_fa for image in images)
+
+    before = list(images.values())
+    seed_demo()
+    assert list(images.values()) == before
+    seed_demo("--reset")
+    assert images.count() == 3
+    assert len(list((settings.MEDIA_ROOT / "library").iterdir())) == 3
+
+
+def test_real_and_changed_images_are_kept(seed_demo):
+    seed_demo()
+    demo_image = MediaImage.objects.get(name="demo-vowels.png")
+    demo_image.caption_fa = "changed"
+    demo_image.save()
+    MediaImage(name="real.png", image="library/real.png", width=1, height=1).save()
+    seed_demo()
+    demo_image.refresh_from_db()
+    assert demo_image.caption_fa == "changed"
+    seed_demo("--reset")
+    assert MediaImage.objects.filter(name="real.png").exists()
+    assert MediaImage.objects.get(name="demo-vowels.png").caption_fa != "changed"
 
 
 def test_contact_details_are_fake():

@@ -4,10 +4,14 @@ from urllib.parse import urlsplit
 import pytest
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from playwright.sync_api import expect
 
 # Playwright keeps an event loop running in the test thread, and Django then
 # refuses normal database calls. The tests are not async, so this is safe here.
 os.environ.setdefault("DJANGO_ALLOW_ASYNC_UNSAFE", "true")
+
+# The first diagram has to load Mermaid, which takes up to 8 seconds on a busy computer.
+expect.set_options(timeout=20_000)
 
 
 def is_cancelled(request):

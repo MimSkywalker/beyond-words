@@ -170,6 +170,7 @@
     }
 
     editor.on("change", changed);
+    warnAboutUnsavedText(textarea, editor);
     // An image that was just added in another tab.
     window.addEventListener("focus", changed);
     new ResizeObserver(() => {
@@ -180,6 +181,30 @@
         updatePreview();
       }
     }).observe(root);
+  }
+
+  // Ask before leaving the page while the text is not saved.
+  function warnAboutUnsavedText(textarea, editor) {
+    const { form } = textarea;
+    // The styleguide has no form, so there is nothing to lose.
+    if (!form) return;
+    const saved = editor.getValue();
+    // After an error the page shows the text that was sent, but it is not saved.
+    const wasRefused = document.querySelector(".errornote") !== null;
+    let isSaving = false;
+    form.addEventListener("submit", () => {
+      isSaving = true;
+    });
+    // Still here, for example because the connection failed.
+    editor.on("change", () => {
+      isSaving = false;
+    });
+    window.addEventListener("beforeunload", (event) => {
+      if (isSaving || (!wasRefused && editor.getValue() === saved)) return;
+      event.preventDefault();
+      // Older browsers look at this one.
+      event.returnValue = true;
+    });
   }
 
   // A link must not replace the preview with another page.

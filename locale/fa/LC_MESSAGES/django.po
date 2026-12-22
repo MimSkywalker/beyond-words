@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 16:23+0330\n"
+"POT-Creation-Date: 2026-12-22 16:47+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -13,11 +13,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: config/settings/base.py templates/base.html
+#: config/settings/base.py templates/base.html templates/core/styleguide.html
 msgid "Persian"
 msgstr "فارسی"
 
-#: config/settings/base.py
+#: config/settings/base.py templates/core/styleguide.html
 msgid "English"
 msgstr "انگلیسی"
 
@@ -206,7 +206,8 @@ msgstr "پیش‌نمایش به‌روز نشد. متن شما از دست نر
 
 #: core/editor.py
 msgid "You are logged out. Log in on another tab, then continue here."
-msgstr "از حساب خود خارج شده‌اید. در زبانهٔ دیگری وارد شوید و بعد همین‌جا ادامه دهید."
+msgstr ""
+"از حساب خود خارج شده‌اید. در زبانهٔ دیگری وارد شوید و بعد همین‌جا ادامه دهید."
 
 #: core/formatting.py
 msgctxt "Jalali month"
@@ -1001,3 +1002,27 @@ msgstr "منوی فوتر"
 #: templates/core/section_placeholder.html
 msgid "This section is being prepared."
 msgstr "این بخش در حال آماده‌سازی است."
+
+#: templates/core/styleguide.html
+msgid "Styleguide"
+msgstr "راهنمای ظاهر متن"
+
+#: templates/core/styleguide.html
+msgid "words"
+msgstr "واژه"
+
+#: templates/core/styleguide.html
+msgid "Table of contents"
+msgstr "فهرست مطالب"
+
+#: templates/core/styleguide.html
+msgid "Editors with live preview"
+msgstr "ویرایشگرها با پیش‌نمایش زنده"
+
+#: templates/core/styleguide.html
+msgid "Paste a text from Obsidian here. Nothing on this page is saved."
+msgstr "متنی را از Obsidian اینجا بچسبانید. در این صفحه چیزی ذخیره نمی‌شود."
+
+#: templates/core/styleguide.html
+msgid "Log in to the admin to try the editors."
+msgstr "برای امتحان کردن ویرایشگرها وارد بخش مدیریت شوید."

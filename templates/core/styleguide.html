@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load formatting i18n static %}
+
+{% block title %}{% translate "Styleguide" %}{% endblock %}
+
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block assets %}
+  {% include "components/content_assets.html" with has_math=result.has_math has_mermaid=result.has_mermaid only %}
+  {% if editors %}
+    <link rel="stylesheet" href="{% static 'unfold/fonts/material-symbols/styles.css' %}">
+    {{ editors.media }}
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  <h1>{% translate "Styleguide" %}</h1>
+  <p data-counts>{{ result.word_count|site_digits }} {% translate "words" %} | {{ result.reading_time|reading_time }}</p>
+  <nav aria-label="{% translate 'Table of contents' %}">
+    <ul>
+      {% for heading in result.toc %}
+        <li data-level="{{ heading.level }}"><a href="#{{ heading.id }}">{{ heading.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  {% if result.warnings %}
+    <ul data-warnings>
+      {% for warning in result.warnings %}<li>{{ warning }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+  {# Cleaned by core.markdown. #}
+  <article>{{ result.html|safe }}</article>
+
+  <section>
+    <h2>{% translate "Editors with live preview" %}</h2>
+    {% if editors %}
+      <p>{% translate "Paste a text from Obsidian here. Nothing on this page is saved." %}</p>
+      {% csrf_token %}
+      <h3>{% translate "Persian" %}</h3>
+      {{ editors.fa }}
+      <h3>{% translate "English" %}</h3>
+      {{ editors.en }}
+    {% else %}
+      <p><a href="{{ login_url }}">{% translate "Log in to the admin to try the editors." %}</a></p>
+    {% endif %}
+  </section>
+{% endblock %}

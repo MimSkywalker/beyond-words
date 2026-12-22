@@ -120,6 +120,12 @@ is published:
 .venv/bin/python manage.py render_content
 ```
 
+## Styleguide
+
+`/fa/dev/styleguide/` and `/en/dev/styleguide/` show a sample text with every feature of the
+Markdown engine, and both editors with their live preview. Run `seed_demo` first for the images,
+and log in to the admin for the editors. The page exists only in development, never in production.
+
 ## Demo data
 
 ```bash
@@ -127,6 +133,7 @@ is published:
 ```
 
 Use `--only <app>` for one app, and `--reset` to delete the demo data and create it again.
+It makes the site settings and three sample images. Images with the same names are kept.
 Site settings that are already filled in are kept, but `--reset` replaces them with the demo values.
 The command refuses to run when `DEBUG` is off, unless `--allow-staging` is given.
 Never use that option on the live site.

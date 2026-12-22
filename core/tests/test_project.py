@@ -57,6 +57,35 @@ def test_production_settings_pass_the_deploy_check():
     assert set(re.findall(r"\(([a-z_]+\.[EWC]\d+)\)", output)) == {"security.W004"}, output
 
 
+def test_styleguide_does_not_exist_in_production():
+    env = {
+        **os.environ,
+        "DJANGO_SETTINGS_MODULE": "config.settings.prod",
+        "DJANGO_SECRET_KEY": "only-for-this-test",
+        "DJANGO_ALLOWED_HOSTS": "example.com",
+    }
+    env.pop("DJANGO_ALLOW_ASYNC_UNSAFE", None)
+    code = """
+import django
+django.setup()
+from django.urls import Resolver404, resolve
+print(resolve("/fa/").view_name)
+for language in ["fa", "en"]:
+    try:
+        resolve(f"/{language}/dev/styleguide/")
+    except Resolver404:
+        print("missing")
+"""
+    result = subprocess.run(  # noqa: S603
+        [sys.executable, "-c", code],
+        cwd=settings.BASE_DIR,
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    assert result.stdout.split() == ["core:home", "missing", "missing"], result.stderr
+
+
 def test_unknown_media_storage_stops_the_site_with_a_clear_message():
     env = {**os.environ, "MEDIA_STORAGE": "cloud"}
     result = subprocess.run(
