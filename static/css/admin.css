@@ -1,0 +1,128 @@
+/*
+ * The admin in the font and colors of the site. Written by hand, not made by Tailwind.
+ * The palette is set in config/settings/unfold.py. These rules are in no layer,
+ * so they win over the ones of Unfold, which is loaded after this file.
+ */
+
+@font-face {
+  font-family: "Shabnam";
+  src: url("../fonts/shabnam/Shabnam-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Shabnam";
+  src: url("../fonts/shabnam/Shabnam-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Shabnam";
+  src: url("../fonts/shabnam/Shabnam-Bold.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* For the IPA signs that Shabnam does not have. */
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/eb-garamond/EBGaramond.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: "Shabnam", "EB Garamond", Tahoma, sans-serif;
+}
+
+/* White text on orange is hard to read, and so is orange text on white. */
+.bg-primary-600,
+.bg-red-500,
+.bg-red-600,
+.bg-green-500,
+.bg-green-600,
+.bg-orange-500,
+.bg-orange-600,
+.text-primary-500,
+.text-primary-600,
+.text-red-500,
+.text-red-600 {
+  color: var(--color-base-900);
+}
+
+.hover\:text-primary-600:hover {
+  color: var(--color-base-900);
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary-600);
+  text-underline-offset: 0.35em;
+}
+
+.bg-primary-600 .text-white {
+  color: inherit;
+}
+
+.addlink.bg-primary-600 {
+  border-color: transparent;
+}
+
+/* Deleting must not look like the main button of the page. */
+.bg-red-600 {
+  background-color: var(--color-white);
+  border-color: var(--color-primary-600);
+}
+
+.bg-red-600:hover {
+  background-color: var(--color-primary-100);
+}
+
+nav > a.active {
+  box-shadow: inset 0 2px 0 var(--color-primary-600);
+  color: var(--color-base-900);
+}
+
+/* Places where Unfold uses a fixed side, which is the wrong one in Persian. */
+.datetimeshortcuts {
+  inset-inline: auto 1px;
+}
+
+[dir="rtl"] .text-left {
+  text-align: start;
+}
+
+[dir="rtl"] .lg\:ml-2 {
+  margin-inline: calc(var(--spacing) * 2) 0;
+}
+
+[dir="rtl"] a > .material-symbols-outlined.left-0 {
+  transform: scaleX(-1);
+}
+
+.copy-code {
+  align-items: center;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.copy-code button {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-base-200);
+  border-radius: 6px;
+  cursor: pointer;
+  /* The confirmation is longer than "copy", and must not move the page. */
+  min-width: 4.5rem;
+  padding: 0.125rem 0.5rem;
+  /* Selecting the code with the mouse must not also copy the word on the button. */
+  user-select: none;
+}
+
+.copy-code button:hover,
+.copy-code button:focus-visible {
+  border-color: var(--color-primary-600);
+}

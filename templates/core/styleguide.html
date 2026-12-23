@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% load formatting i18n static %}
+
+{% block title %}{% translate "Styleguide" %} | {{ site.display_name }}{% endblock %}
+
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block assets %}
+  {% include "components/content_assets.html" with has_math=result.has_math has_mermaid=result.has_mermaid only %}
+  {% if editors %}
+    <link rel="stylesheet" href="{% static 'unfold/fonts/material-symbols/styles.css' %}">
+    {{ editors.media }}
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  {% translate "Styleguide" as page_title %}
+  {% include "components/section_title.html" with title=page_title level=1 size="large" only %}
+
+  <section class="mt-12" data-components>
+    {% translate "Shared components" as components_title %}
+    {% include "components/section_title.html" with title=components_title level=2 only %}
+
+    <h3 class="mt-8 mb-4 font-bold">{% translate "Palette" %}</h3>
+    <ul class="flex flex-wrap gap-4">
+      {# Tailwind needs the full names: bg-gray bg-peach bg-orange bg-bg bg-text bg-card bg-border #}
+      {% for name in palette %}
+        <li class="w-24"><span class="block h-16 rounded-lg border border-text/40 bg-{{ name }}"></span><code class="text-[15px]" dir="ltr">{{ name }}</code></li>
+      {% endfor %}
+    </ul>
+
+    <h3 class="mt-10 mb-4 font-bold">{% translate "Titles" %}</h3>
+    <div class="flex flex-wrap items-end gap-x-16 gap-y-6">
+      {% translate "Title of a page" as large_title %}
+      {% include "components/section_title.html" with title=large_title level=2 size="large" only %}
+      {% translate "Title of a section" as small_title %}
+      {% include "components/section_title.html" with title=small_title level=2 only %}
+    </div>
+
+    <h3 class="mt-10 mb-4 font-bold">{% translate "Buttons and labels" %}</h3>
+    <div class="flex flex-wrap items-center gap-4">
+      {% translate "Main button" as main_text %}
+      {% translate "Second button" as second_text %}
+      {% translate "Topic" as topic_text %}
+      {% include "components/button.html" with url="#" text=main_text style="primary" only %}
+      {% include "components/button.html" with url="#" text=main_text style="primary" arrow=True only %}
+      {% include "components/button.html" with url="#" text=second_text only %}
+      {% include "components/button.html" with url="#" text=second_text arrow=True only %}
+      {% include "components/label.html" with text=topic_text only %}
+    </div>
+
+    <h3 class="mt-10 mb-4 font-bold">{% translate "Cards" %}</h3>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-cards>
+      {% for card in cards %}{% include "components/content_card.html" with item=card label=card.label only %}{% endfor %}
+    </div>
+  </section>
+
+  <section class="mt-16 lg:mt-23">
+    {% translate "Sample text" as sample_title %}
+    {% include "components/section_title.html" with title=sample_title level=2 only %}
+    <p class="mt-6" data-counts>{{ result.word_count|site_digits }} {% translate "words" %} | {{ result.reading_time|reading_time }}</p>
+    <nav class="mt-3" aria-label="{% translate 'Table of contents' %}">
+      <ul class="flex flex-wrap gap-x-6 gap-y-1">
+        {% for heading in result.toc %}
+          <li data-level="{{ heading.level }}"><a href="#{{ heading.id }}" class="underline decoration-orange decoration-2 underline-offset-8">{{ heading.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    {% if result.warnings %}
+      <ul class="mt-4 rounded-xl border border-orange bg-card p-4" data-warnings>
+        {% for warning in result.warnings %}<li>{{ warning }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+  {# Cleaned by core.markdown. #}
+  <article class="prose mx-auto mt-12 max-w-190">{{ result.html|safe }}</article>
+
+  <section class="mt-16 lg:mt-23">
+    {% translate "Editors with live preview" as editors_title %}
+    {% include "components/section_title.html" with title=editors_title level=2 only %}
+    {% if editors %}
+      <p class="mt-6">{% translate "Paste a text from Obsidian here. Nothing on this page is saved." %}</p>
+      {% csrf_token %}
+      <h3 class="mt-8 mb-3 font-bold">{% translate "Persian" %}</h3>
+      {{ editors.fa }}
+      <h3 class="mt-8 mb-3 font-bold">{% translate "English" %}</h3>
+      {{ editors.en }}
+    {% else %}
+      <p class="mt-6"><a href="{{ login_url }}" class="underline decoration-orange decoration-2 underline-offset-8">{% translate "Log in to the admin to try the editors." %}</a></p>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ section.label }} | {{ site.display_name }}{% endblock %}
+
+{% block content %}
+  {% include "components/section_title.html" with title=section.label level=1 only %}
+  <p class="mt-8 leading-8">{% translate "This section is being prepared." %}</p>
+{% endblock %}

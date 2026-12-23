@@ -1,0 +1,15 @@
+{% load i18n %}
+{% comment %} Short names in the header line, and full names in the menu of small screens. {% endcomment %}
+<div class="language-switch" role="group" aria-label="{% translate 'Language' %}">
+  {% if other_language == "en" %}
+    {% language "fa" %}<span aria-current="true"><span class="lg:hidden">{% translate "Persian" %}</span><span class="max-lg:hidden">{% translate "FA" context "short name of a language" %}</span></span>{% endlanguage %}
+  {% else %}
+    {% language "fa" %}<a href="{{ language_switch_url }}" lang="fa" hreflang="fa" aria-label="{% translate 'Persian' %}" data-language-switch><span class="lg:hidden">{% translate "Persian" %}</span><span class="max-lg:hidden">{% translate "FA" context "short name of a language" %}</span></a>{% endlanguage %}
+  {% endif %}
+  <span class="max-lg:hidden" aria-hidden="true">|</span>
+  {% if other_language == "en" %}
+    <a href="{{ language_switch_url }}" lang="en" hreflang="en" aria-label="English" data-language-switch><span class="lg:hidden">English</span><span class="max-lg:hidden">EN</span></a>
+  {% else %}
+    <span aria-current="true"><span class="lg:hidden">English</span><span class="max-lg:hidden">EN</span></span>
+  {% endif %}
+</div>

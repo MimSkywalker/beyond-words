@@ -1,0 +1,4 @@
+{% load i18n icons %}
+{% comment %} An icon for each contact detail that is filled in. Give it the look of one link in "classes". {% endcomment %}
+{% if site.email %}<a href="mailto:{{ site.email }}" class="{{ classes }}" aria-label="{% translate 'Email' %}: {{ site.email }}">{% icon "mail" "size-5 lg:size-[22px]" %}</a>{% endif %}
+{% if site.phone_link %}<a href="tel:{{ site.phone_link }}" class="{{ classes }}" aria-label="{% translate 'Phone' %}: {{ site.phone }}">{% icon "phone" "size-[18px] lg:size-[19px]" %}</a>{% endif %}

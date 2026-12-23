@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ object.page_title }} | {{ site.display_name }}{% endblock %}
+
+{% block meta %}
+  {% if object.meta_description %}<meta name="description" content="{{ object.meta_description }}">{% endif %}
+{% endblock %}
+
+{% block assets %}
+  {% include "components/content_assets.html" with has_math=object.has_math has_mermaid=object.has_mermaid only %}
+{% endblock %}
+
+{% block content %}
+  {# "label" is the name of the topic, for a section that has topics. #}
+  <article class="mx-auto max-w-190">
+    {% if label %}<div class="mb-4">{% include "components/label.html" with text=label only %}</div>{% endif %}
+    {% include "components/section_title.html" with title=object.title level=1 size="large" only %}
+    <div class="mt-5 lg:mt-7">{% include "components/content_meta.html" with item=object only %}</div>
+    {% if object.summary %}<p class="lead mt-7 lg:mt-9.5">{{ object.summary }}</p>{% endif %}
+    {# Cleaned by core.markdown when the item was saved. #}
+    <div class="prose mt-9 lg:mt-11.5">{% block body %}{{ object.body_html|safe }}{% endblock %}</div>
+  </article>
+{% endblock %}

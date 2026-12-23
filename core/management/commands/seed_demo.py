@@ -15,6 +15,7 @@ def get_demo_module(label):
 
     The module must define `seed()`, which is safe to run many times,
     and `reset()`, which deletes only what `seed()` creates.
+    `seed()` can return a short note, which is shown instead of "done".
     """
     app_module = apps.get_app_config(label).module
     if not module_has_submodule(app_module, "demo"):
@@ -53,9 +54,8 @@ class Command(BaseCommand):
                 for label in reversed(labels):
                     if modules[label]:
                         modules[label].reset()
-            for label in labels:
-                if modules[label]:
-                    modules[label].seed()
+            notes = {label: modules[label].seed() for label in labels if modules[label]}
 
         for label in labels:
-            self.stdout.write(f"{label}: {'done' if modules[label] else 'no demo data yet'}")
+            result = (notes[label] or "done") if modules[label] else "no demo data yet"
+            self.stdout.write(f"{label}: {result}")

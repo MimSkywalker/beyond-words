@@ -1,0 +1,6 @@
+{% load formatting icons %}
+{% comment %} The date and the reading time of an item. {% endcomment %}
+<p class="flex flex-wrap items-center gap-x-6 gap-y-1 text-[16px] text-text/80 en:text-[17px]" data-date>
+  {% if item.published_at %}<span class="inline-flex items-center gap-2">{% icon "calendar" "size-[15px]" %}{{ item.published_at|site_date }}</span>{% endif %}
+  {% if item.reading_time %}<span class="inline-flex items-center gap-2">{% icon "clock" "size-[15px]" %}{{ item.reading_time|reading_time }}</span>{% endif %}
+</p>

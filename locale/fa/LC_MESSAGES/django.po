@@ -1,0 +1,1152 @@
+# Persian translations for the website of Fateme Ebrahimipur.
+msgid ""
+msgstr ""
+"Project-Id-Version: fateme\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 15:11+0330\n"
+"PO-Revision-Date: 2026-12-22 10:58+0330\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: config/settings/base.py templates/components/language_switch.html
+#: templates/core/styleguide.html
+msgid "Persian"
+msgstr "فارسی"
+
+#: config/settings/base.py templates/core/styleguide.html
+msgid "English"
+msgstr "انگلیسی"
+
+#: config/settings/unfold.py core/models.py
+msgid "Fateme Ebrahimipur"
+msgstr "فاطمه ابراهیمی‌پور"
+
+#: config/settings/unfold.py
+msgid "Site management"
+msgstr "مدیریت سایت"
+
+#: contact/apps.py core/sections.py
+msgid "Contact"
+msgstr "ارتباط با من"
+
+#: core/admin.py
+msgid "Update all texts"
+msgstr "به‌روز کردن همهٔ متن‌ها"
+
+#: core/admin.py
+msgid ""
+"Links and images in all texts are made again, for example after a scheduled "
+"item is published. What you wrote does not change."
+msgstr ""
+"پیوندها و تصویرهای همهٔ متن‌ها دوباره ساخته می‌شوند، مثلاً پس از انتشار یک مطلب "
+"زمان‌بندی‌شده. نوشته‌های شما تغییر نمی‌کند."
+
+#: core/admin.py
+msgid "Update"
+msgstr "به‌روز کن"
+
+#: core/admin.py
+#, python-format
+msgid "%(checked)s texts were checked and %(changed)s of them changed."
+msgstr "%(checked)s متن بررسی شد و %(changed)s متن تغییر کرد."
+
+#: core/admin.py
+#, python-format
+msgid "These texts could not be updated: %s"
+msgstr "این متن‌ها به‌روز نشدند: %s"
+
+#: core/admin.py
+msgid "Name and introduction"
+msgstr "نام و معرفی"
+
+#: core/admin.py
+msgid "Homepage"
+msgstr "صفحهٔ اول"
+
+#: core/admin.py
+msgid "Contact details"
+msgstr "اطلاعات تماس"
+
+#: core/admin.py
+msgid "Social links"
+msgstr "شبکه‌های اجتماعی"
+
+#: core/admin.py
+msgid "Site sections"
+msgstr "بخش‌های سایت"
+
+#: core/admin.py
+msgid "A section that is off is not in the menu and cannot be opened."
+msgstr "بخشی که خاموش باشد در منو نمی‌آید و صفحه‌اش باز نمی‌شود."
+
+#: core/admin.py
+msgid "preview"
+msgstr "پیش‌نمایش"
+
+#: core/admin.py
+msgid "code for the text"
+msgstr "کد برای متن"
+
+#: core/admin.py
+msgid "Copy"
+msgstr "کپی"
+
+#: core/admin.py
+msgid "Copied"
+msgstr "کپی شد"
+
+#: core/admin.py
+msgid "Not copied"
+msgstr "کپی نشد"
+
+#: core/admin.py
+msgid "Publishing"
+msgstr "انتشار"
+
+#: core/admin.py
+msgid "publication date (Jalali)"
+msgstr "تاریخ انتشار (شمسی)"
+
+#: core/admin.py core/models.py
+msgid "last change"
+msgstr "آخرین تغییر"
+
+#: core/admin.py
+msgid ""
+"The address of a published item changed. Old links to it no longer work."
+msgstr "نشانی یک مطلب منتشرشده عوض شد. لینک‌های قبلی آن دیگر کار نمی‌کنند."
+
+#: core/admin.py
+msgid "Name and email"
+msgstr "نام و ایمیل"
+
+#: core/admin.py
+msgid "Access"
+msgstr "دسترسی"
+
+#: core/admin_menu.py
+msgid "User account"
+msgstr "حساب کاربری"
+
+#: core/apps.py
+msgid "Shared settings and content"
+msgstr "تنظیمات و بخش‌های مشترک"
+
+#: core/editor.py
+msgid "Bold"
+msgstr "پررنگ"
+
+#: core/editor.py
+msgid "Italic"
+msgstr "ایتالیک"
+
+#: core/editor.py
+msgid "Highlight"
+msgstr "هایلایت"
+
+#: core/editor.py
+msgid "Heading"
+msgstr "عنوان بخش"
+
+#: core/editor.py
+msgid "Smaller heading"
+msgstr "عنوان کوچک‌تر"
+
+#: core/editor.py
+msgid "Quote"
+msgstr "نقل‌قول"
+
+#: core/editor.py
+msgid "Note box"
+msgstr "کادر نکته"
+
+#: core/editor.py
+msgid "List"
+msgstr "فهرست"
+
+#: core/editor.py
+msgid "Numbered list"
+msgstr "فهرست شماره‌دار"
+
+#: core/editor.py
+msgid "Table"
+msgstr "جدول"
+
+#: core/editor.py
+msgid "Link to another site"
+msgstr "پیوند به سایت دیگر"
+
+#: core/editor.py
+msgid "Link to a text of this site"
+msgstr "پیوند به مطلبی از همین سایت"
+
+#: core/editor.py
+msgid "Image from the image library"
+msgstr "تصویر از کتابخانهٔ عکس"
+
+#: core/editor.py
+msgid "Formula"
+msgstr "فرمول"
+
+#: core/editor.py
+msgid "Diagram"
+msgstr "نمودار"
+
+#: core/editor.py
+msgid "Footnote"
+msgstr "پانویس"
+
+#: core/editor.py
+msgid "Undo"
+msgstr "برگرداندن"
+
+#: core/editor.py
+msgid "Redo"
+msgstr "انجام دوباره"
+
+#: core/editor.py templates/core/markdown_preview.html
+msgid "Preview"
+msgstr "پیش‌نمایش"
+
+#: core/editor.py
+msgid "The preview could not be updated. Your text is not lost."
+msgstr "پیش‌نمایش به‌روز نشد. متن شما از دست نرفته است."
+
+#: core/editor.py
+msgid "You are logged out. Log in on another tab, then continue here."
+msgstr ""
+"از حساب خود خارج شده‌اید. در زبانهٔ دیگری وارد شوید و بعد همین‌جا ادامه دهید."
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Farvardin"
+msgstr "فروردین"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Ordibehesht"
+msgstr "اردیبهشت"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Khordad"
+msgstr "خرداد"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Tir"
+msgstr "تیر"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Mordad"
+msgstr "مرداد"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Shahrivar"
+msgstr "شهریور"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Mehr"
+msgstr "مهر"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Aban"
+msgstr "آبان"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Azar"
+msgstr "آذر"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Dey"
+msgstr "دی"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Bahman"
+msgstr "بهمن"
+
+#: core/formatting.py
+msgctxt "Jalali month"
+msgid "Esfand"
+msgstr "اسفند"
+
+#: core/formatting.py
+#, python-format
+msgid "%(minutes)s min read"
+msgstr "%(minutes)s دقیقه"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Note"
+msgstr "یادداشت"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Abstract"
+msgstr "چکیده"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Summary"
+msgstr "خلاصه"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "In short"
+msgstr "به‌طور خلاصه"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Info"
+msgstr "اطلاعات"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "To do"
+msgstr "کارهای پیش رو"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Tip"
+msgstr "نکته"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Hint"
+msgstr "راهنمایی"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Important"
+msgstr "مهم"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Success"
+msgstr "موفقیت"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Check"
+msgstr "بررسی‌شده"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Done"
+msgstr "انجام‌شده"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Question"
+msgstr "پرسش"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Help"
+msgstr "کمک"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Common question"
+msgstr "پرسش پرتکرار"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Warning"
+msgstr "هشدار"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Caution"
+msgstr "احتیاط"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Attention"
+msgstr "توجه"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Failure"
+msgstr "ناموفق"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Fail"
+msgstr "ناموفق"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Missing"
+msgstr "ناموجود"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Danger"
+msgstr "خطر"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Error"
+msgstr "خطا"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Bug"
+msgstr "ایراد"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Example"
+msgstr "مثال"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Quote"
+msgstr "نقل‌قول"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Citation"
+msgstr "ارجاع"
+
+#: core/markdown/comments.py
+#, python-format
+msgid ""
+"A comment was opened with %% but never closed, so the text after it is "
+"hidden."
+msgstr ""
+"یک کامنت با %% باز شده ولی بسته نشده است؛ برای همین متنِ بعد از آن نمایش داده "
+"نمی‌شود."
+
+#: core/markdown/engine.py
+msgid "Back to the text"
+msgstr "بازگشت به متن"
+
+#: core/markdown/links.py
+#, python-brace-format
+msgid "The image “{name}” is not in the image library."
+msgstr "عکس «{name}» در کتابخانهٔ عکس نیست."
+
+#: core/markdown/sanitize.py
+#, python-brace-format
+msgid "The image “{url}” is not on this site, so it is not shown."
+msgstr "عکس «{url}» روی این سایت نیست؛ برای همین نمایش داده نمی‌شود."
+
+#: core/models.py
+msgid "site name"
+msgstr "نام سایت"
+
+#: core/models.py
+msgid "tagline"
+msgstr "زیرعنوان"
+
+#: core/models.py
+msgid "The short line under the site name."
+msgstr "جملهٔ کوتاهی که زیر نام سایت می‌آید."
+
+#: core/models.py
+msgid "short introduction"
+msgstr "معرفی کوتاه"
+
+#: core/models.py
+msgid "photo"
+msgstr "عکس"
+
+#: core/models.py
+msgid "homepage main sentence"
+msgstr "جملهٔ اصلی صفحهٔ اول"
+
+#: core/models.py
+msgid "homepage second sentence"
+msgstr "جملهٔ دوم صفحهٔ اول"
+
+#: core/models.py
+msgid "footer text"
+msgstr "متن فوتر"
+
+#: core/models.py
+msgid "email"
+msgstr "ایمیل"
+
+#: core/models.py
+msgid "phone"
+msgstr "تلفن"
+
+#: core/models.py
+msgid "Telegram link"
+msgstr "لینک تلگرام"
+
+#: core/models.py
+msgid "Instagram link"
+msgstr "لینک اینستاگرام"
+
+#: core/models.py
+msgid "LinkedIn link"
+msgstr "لینک لینکدین"
+
+#: core/models.py
+msgid "Google Scholar link"
+msgstr "لینک گوگل اسکالر"
+
+#: core/models.py
+msgid "ResearchGate link"
+msgstr "لینک ریسرچ‌گیت"
+
+#: core/models.py
+msgid "show the résumé"
+msgstr "نمایش رزومه"
+
+#: core/models.py
+msgid "show the publications"
+msgstr "نمایش آثار علمی"
+
+#: core/models.py
+msgid "show the linguistics school"
+msgstr "نمایش مدرسهٔ زبان‌شناسی"
+
+#: core/models.py
+msgid "show the journal"
+msgstr "نمایش نشریه"
+
+#: core/models.py
+msgid "show the contact page"
+msgstr "نمایش صفحهٔ ارتباط با من"
+
+#: core/models.py
+msgid "site settings"
+msgstr "تنظیمات سایت"
+
+#: core/models.py
+msgid "created at"
+msgstr "زمان ساخت"
+
+#: core/models.py
+msgid "name"
+msgstr "نام"
+
+#: core/models.py
+msgid ""
+"The name you use in the text, such as photo.jpg. Leave it empty to use the "
+"name of the uploaded file."
+msgstr ""
+"نامی که در متن می‌نویسید، مثل photo.jpg. اگر خالی بماند، نام فایل آپلودشده به "
+"کار می‌رود."
+
+#: core/models.py
+msgid "image"
+msgstr "عکس"
+
+#: core/models.py
+msgid "caption"
+msgstr "زیرنویس"
+
+#: core/models.py
+msgid "The line shown under the image."
+msgstr "خطی که زیر عکس نمایش داده می‌شود."
+
+#: core/models.py
+msgid "description for blind visitors"
+msgstr "توضیح برای نابینایان"
+
+#: core/models.py
+msgid "Say in one sentence what is in the image. Screen readers read it aloud."
+msgstr ""
+"در یک جمله بگویید در عکس چه دیده می‌شود. نرم‌افزارهای صفحه‌خوان آن را بلند "
+"می‌خوانند."
+
+#: core/models.py
+msgid "image library"
+msgstr "کتابخانهٔ عکس"
+
+#: core/models.py
+msgid "Another image already has this name."
+msgstr "عکس دیگری همین نام را دارد."
+
+#: core/models.py
+msgid "The name cannot have [ ] | / or \\ in it."
+msgstr "نام نمی‌تواند نشانه‌های [ ] | / یا \\ داشته باشد."
+
+#: core/models.py
+msgid "The name must end like an image file, for example .jpg or .png."
+msgstr "نام باید مثل نام یک فایل عکس تمام شود، مثلاً با ‎.jpg یا ‎.png."
+
+#: core/models.py
+msgid "Draft"
+msgstr "پیش‌نویس"
+
+#: core/models.py
+msgid "Published"
+msgstr "منتشرشده"
+
+#: core/models.py
+msgid "status"
+msgstr "وضعیت"
+
+#: core/models.py
+msgid "publication date"
+msgstr "تاریخ انتشار"
+
+#: core/models.py
+msgid ""
+"Leave it empty to use the moment of publishing. With a date in the future, "
+"the item stays hidden until then."
+msgstr ""
+"اگر خالی بماند، همان لحظهٔ انتشار ثبت می‌شود. اگر تاریخ آینده باشد، مطلب تا آن "
+"زمان پنهان می‌ماند."
+
+#: core/models.py
+msgid "show in the English section"
+msgstr "نمایش در بخش انگلیسی"
+
+#: core/models.py
+msgid "You can check this only after writing the English text."
+msgstr "این تیک را فقط بعد از نوشتن متن انگلیسی می‌شود زد."
+
+#: core/models.py
+msgid "Write the English text first, or uncheck this box."
+msgstr "اول متن انگلیسی را بنویسید یا این تیک را بردارید."
+
+#: core/models.py
+msgid "title"
+msgstr "عنوان"
+
+#: core/models.py
+msgid "address"
+msgstr "نشانی"
+
+#: core/models.py
+msgid "Made from the English title. Better not to change it after publishing."
+msgstr "از روی عنوان انگلیسی ساخته می‌شود. بهتر است بعد از انتشار عوض نشود."
+
+#: core/models.py
+msgid "summary"
+msgstr "خلاصه"
+
+#: core/models.py
+msgid "text"
+msgstr "متن"
+
+#: core/models.py
+msgid "cover image"
+msgstr "عکس کاور"
+
+#: core/models.py
+msgid "title for search engines"
+msgstr "عنوان برای موتورهای جستجو"
+
+#: core/models.py
+msgid "If it is empty, the title is used."
+msgstr "اگر خالی باشد، عنوان مطلب به کار می‌رود."
+
+#: core/models.py
+msgid "description for search engines"
+msgstr "توضیح برای موتورهای جستجو"
+
+#: core/models.py
+msgid "If it is empty, the summary is used."
+msgstr "اگر خالی باشد، خلاصه به کار می‌رود."
+
+#: core/models.py
+msgid "The English title needs Latin letters."
+msgstr "عنوان انگلیسی باید حروف لاتین داشته باشد."
+
+#: core/rerender.py
+msgid ""
+"Your change is saved, but the links in the other texts could not be updated."
+msgstr "تغییر شما ذخیره شد، ولی لینک‌های متن‌های دیگر به‌روز نشدند."
+
+#: core/rerender.py
+#, python-format
+msgid ""
+"Your change is saved, but the links in these texts could not be updated: %s"
+msgstr "تغییر شما ذخیره شد، ولی لینک‌های این متن‌ها به‌روز نشدند: %s"
+
+#: core/sections.py
+msgid "Home"
+msgstr "خانه"
+
+#: core/sections.py resume/apps.py
+msgid "Résumé"
+msgstr "رزومه"
+
+#: core/sections.py publications/apps.py
+msgid "Publications"
+msgstr "آثار علمی"
+
+#: core/sections.py school/apps.py
+msgid "Linguistics School"
+msgstr "مدرسهٔ زبان‌شناسی"
+
+#: core/sections.py
+msgid "Journal"
+msgstr "نشریه"
+
+#: core/unfold_texts.py
+msgid "Add row"
+msgstr "افزودن ردیف"
+
+#: core/unfold_texts.py
+msgid "After you've created a user, you’ll be able to edit more user options."
+msgstr "پس از ساختن کاربر می‌توانید بقیهٔ مشخصات او را ویرایش کنید."
+
+#: core/unfold_texts.py
+msgid "All applications"
+msgstr "همهٔ بخش‌ها"
+
+#: core/unfold_texts.py
+msgid "Apply Filters"
+msgstr "اعمال فیلترها"
+
+#: core/unfold_texts.py
+msgid "Available shortcuts"
+msgstr "میان‌برهای صفحه‌کلید"
+
+#: core/unfold_texts.py
+msgid "Cancel"
+msgstr "انصراف"
+
+#: core/unfold_texts.py
+msgid "Changelist shortcuts"
+msgstr "میان‌برهای فهرست"
+
+#: core/unfold_texts.py
+msgid "Choose file to upload"
+msgstr "انتخاب فایل برای بارگذاری"
+
+#: core/unfold_texts.py
+msgid "Click to cancel"
+msgstr "برای انصراف کلیک کنید"
+
+#: core/unfold_texts.py
+msgid "Click to download"
+msgstr "برای دریافت کلیک کنید"
+
+#: core/unfold_texts.py
+msgid "Command tool shortcuts"
+msgstr "میان‌برهای جست‌وجوی سریع"
+
+#: core/unfold_texts.py
+msgid "Create new record"
+msgstr "ساختن مورد تازه"
+
+#: core/unfold_texts.py
+msgid "Dark"
+msgstr "تیره"
+
+#: core/unfold_texts.py
+msgid "Date"
+msgstr "تاریخ"
+
+#: core/unfold_texts.py
+msgid "False"
+msgstr "خیر"
+
+#: core/unfold_texts.py
+msgid "Filters"
+msgstr "فیلترها"
+
+#: core/unfold_texts.py
+msgid "Forgotten your password or username?"
+msgstr "گذرواژه یا نام کاربری را فراموش کرده‌اید؟"
+
+#: core/unfold_texts.py
+msgid "General"
+msgstr "عمومی"
+
+#: core/unfold_texts.py
+msgid "Global shortcuts"
+msgstr "میان‌برهای همهٔ صفحه‌ها"
+
+#: core/unfold_texts.py
+msgid "Go back"
+msgstr "بازگشت"
+
+#: core/unfold_texts.py
+msgid "Image preview"
+msgstr "پیش‌نمایش تصویر"
+
+#: core/unfold_texts.py
+msgid "Light"
+msgstr "روشن"
+
+#: core/unfold_texts.py
+msgid "Navigate"
+msgstr "جابه‌جایی"
+
+#: core/unfold_texts.py
+msgid "Next"
+msgstr "بعدی"
+
+#: core/unfold_texts.py
+msgid "No data"
+msgstr "داده‌ای نیست"
+
+#: core/unfold_texts.py
+msgid "No results found"
+msgstr "چیزی پیدا نشد"
+
+#: core/unfold_texts.py
+msgid "Nothing matched your search"
+msgstr "چیزی با جست‌وجوی شما پیدا نشد"
+
+#: core/unfold_texts.py
+msgid "Open command tool"
+msgstr "باز کردن جست‌وجوی سریع"
+
+#: core/unfold_texts.py
+msgid "Open selection"
+msgstr "باز کردن مورد انتخاب‌شده"
+
+#: core/unfold_texts.py
+msgid "Open selection in new tab"
+msgstr "باز کردن مورد انتخاب‌شده در زبانهٔ تازه"
+
+#: core/unfold_texts.py
+msgid "Open shortcuts list"
+msgstr "باز کردن فهرست میان‌برها"
+
+#: core/unfold_texts.py
+msgid "Previous"
+msgstr "قبلی"
+
+#: core/unfold_texts.py
+msgid ""
+"Raw passwords are not stored, so there is no way to see this user’s "
+"password, but you can change the password using <a href=\"{}\" class=\"text-"
+"primary-600 dark:text-primary-500\">this form</a>."
+msgstr ""
+"گذرواژه به شکل خوانا ذخیره نمی‌شود و نمی‌توان آن را دید، ولی می‌توانید آن را با "
+"<a href=\"{}\" class=\"text-primary-600 dark:text-primary-500\">این فرم</a> "
+"عوض کنید."
+
+#: core/unfold_texts.py
+msgid "Recent searches"
+msgstr "جست‌وجوهای اخیر"
+
+#: core/unfold_texts.py
+msgid "Record picture"
+msgstr "تصویر مورد"
+
+#: core/unfold_texts.py
+msgid "Reset filters"
+msgstr "پاک کردن فیلترها"
+
+#: core/unfold_texts.py
+msgid "Return to site"
+msgstr "بازگشت به سایت"
+
+#: core/unfold_texts.py
+msgid "Run"
+msgstr "اجرا"
+
+#: core/unfold_texts.py
+msgid "Search apps and models..."
+msgstr "جست‌وجوی بخش‌ها..."
+
+#: core/unfold_texts.py
+msgid "Select"
+msgstr "انتخاب"
+
+#: core/unfold_texts.py
+msgid "Select action"
+msgstr "انتخاب کار"
+
+#: core/unfold_texts.py
+msgid "Select action to run"
+msgstr "کاری را انتخاب کنید"
+
+#: core/unfold_texts.py
+msgid "Select currency"
+msgstr "انتخاب واحد پول"
+
+#: core/unfold_texts.py
+msgid "Select record"
+msgstr "انتخاب مورد"
+
+#: core/unfold_texts.py
+msgid "Select value"
+msgstr "انتخاب مقدار"
+
+#: core/unfold_texts.py
+msgid "Submit"
+msgstr "تأیید"
+
+#: core/unfold_texts.py
+msgid "System"
+msgstr "مطابق دستگاه"
+
+#: core/unfold_texts.py
+msgid "This item will be deleted."
+msgstr "این مورد حذف می‌شود."
+
+#: core/unfold_texts.py
+msgid "This page yielded into no results."
+msgstr "در این صفحه چیزی نیست."
+
+#: core/unfold_texts.py
+msgid "Toggle dark/light mode"
+msgstr "تغییر حالت روشن و تیره"
+
+#: core/unfold_texts.py
+msgid "Toggle filter"
+msgstr "باز و بسته کردن فیلتر"
+
+#: core/unfold_texts.py
+msgid "Toggle password visibility"
+msgstr "نمایش یا پنهان کردن گذرواژه"
+
+#: core/unfold_texts.py
+msgid "Toggle sidebar"
+msgstr "باز و بسته کردن منو"
+
+#: core/unfold_texts.py
+msgid "True"
+msgstr "بله"
+
+#: core/unfold_texts.py
+msgid "Type to search"
+msgstr "برای جست‌وجو بنویسید"
+
+#: core/unfold_texts.py
+msgid "Welcome"
+msgstr "خوش آمدید"
+
+#: core/unfold_texts.py
+msgid "Welcome back to"
+msgstr "خوش آمدید به"
+
+#: core/unfold_texts.py
+msgid "You have been successfully logged out from the administration"
+msgstr "از بخش مدیریت خارج شدید."
+
+#: core/unfold_texts.py
+msgid "Please correct the error below."
+msgid_plural "Please correct the errors below."
+msgstr[0] "لطفاً خطای زیر را برطرف کنید."
+msgstr[1] "لطفاً خطاهای زیر را برطرف کنید."
+
+#: core/unfold_texts.py
+msgid "entry"
+msgid_plural "entries"
+msgstr[0] "مورد"
+msgstr[1] "مورد"
+
+#: core/unfold_texts.py
+#, python-format
+msgid ""
+"\n"
+"            Found <span class=\"font-medium text-important\">%(counter)s</"
+"span> result in %(time)s seconds\n"
+"        "
+msgid_plural ""
+"\n"
+"            Found <span class=\"font-medium text-important\">%(counter)s</"
+"span> results in %(time)s seconds\n"
+"        "
+msgstr[0] ""
+"\n"
+"            <span class=\"font-medium text-important\">%(counter)s</span> "
+"نتیجه در %(time)s ثانیه پیدا شد\n"
+"        "
+msgstr[1] ""
+"\n"
+"            <span class=\"font-medium text-important\">%(counter)s</span> "
+"نتیجه در %(time)s ثانیه پیدا شد\n"
+"        "
+
+#: core/wikilinks.py
+#, python-brace-format
+msgid ""
+"“{title}” is the title of {items}. The link goes to the first one. To choose "
+"another one, write its address, such as [[{address}|{title}]]."
+msgstr ""
+"«{title}» عنوان این مطالب است: {items}. لینک به اولی می‌رود. برای انتخاب مطلب "
+"دیگر، نشانی آن را بنویسید، مثل [[{address}|{title}]]."
+
+#: journal/apps.py
+msgid "Linguistics Journal"
+msgstr "نشریهٔ زبان‌شناسی"
+
+#: templates/404.html
+msgid "Page not found"
+msgstr "صفحه پیدا نشد"
+
+#: templates/404.html
+msgid "This page was <em>not found</em>."
+msgstr "این صفحه <em>پیدا</em> نشد."
+
+#: templates/404.html
+msgid "The address may have changed or been typed wrong."
+msgstr "شاید نشانی عوض شده یا اشتباه نوشته شده باشد."
+
+#: templates/404.html
+msgid "Continue from the homepage, or see the lessons."
+msgstr "از صفحهٔ اول ادامه دهید یا مطالب آموزشی را ببینید."
+
+#: templates/404.html
+msgid "Continue from the homepage."
+msgstr "از صفحهٔ اول ادامه دهید."
+
+#: templates/404.html templates/500.html
+msgid "Back to the homepage"
+msgstr "بازگشت به صفحهٔ اول"
+
+#: templates/404.html
+msgid "Lessons"
+msgstr "مطالب آموزشی"
+
+#: templates/500.html
+msgid "Something went wrong"
+msgstr "مشکلی پیش آمد"
+
+#: templates/500.html
+msgid "The problem is on our side. Please try again in a few minutes."
+msgstr "مشکل از سایت است. لطفاً چند دقیقهٔ دیگر دوباره تلاش کنید."
+
+#: templates/components/contact_icons.html
+msgid "Email"
+msgstr "ایمیل"
+
+#: templates/components/contact_icons.html
+msgid "Phone"
+msgstr "تلفن"
+
+#: templates/components/content_assets.html
+msgid "Table, can be scrolled"
+msgstr "جدول، قابل پیمایش"
+
+#: templates/components/content_assets.html
+msgid "Code, can be scrolled"
+msgstr "کد، قابل پیمایش"
+
+#: templates/components/content_assets.html
+msgid "Formula, can be scrolled"
+msgstr "فرمول، قابل پیمایش"
+
+#: templates/components/content_assets.html
+msgid "Diagram, can be scrolled"
+msgstr "نمودار، قابل پیمایش"
+
+#: templates/components/language_switch.html
+msgid "Language"
+msgstr "زبان"
+
+#: templates/components/language_switch.html
+msgctxt "short name of a language"
+msgid "FA"
+msgstr "فا"
+
+#: templates/components/not_found_drawing.html
+msgctxt "lost branch of the tree"
+msgid "?"
+msgstr "؟"
+
+#: templates/components/site_footer.html
+msgid "Footer menu"
+msgstr "منوی فوتر"
+
+#: templates/components/site_footer.html
+#, python-format
+msgid "© %(year)s %(name)s. All rights reserved."
+msgstr "© %(year)s %(name)s. تمامی حقوق محفوظ است."
+
+#: templates/components/site_footer.html
+msgid "Designed and built by <strong>Mohammad Moghaddamnezhad</strong>"
+msgstr "طراحی و ساخت: <strong>محمد مقدم‌نژاد</strong>"
+
+#: templates/components/site_header.html
+msgid "Open the menu"
+msgstr "باز کردن منو"
+
+#: templates/components/site_header.html
+msgid "Close the menu"
+msgstr "بستن منو"
+
+#: templates/components/site_header.html
+msgid "Main menu"
+msgstr "منوی اصلی"
+
+#: templates/core/section_placeholder.html
+msgid "This section is being prepared."
+msgstr "این بخش در حال آماده‌سازی است."
+
+#: templates/core/styleguide.html
+msgid "Styleguide"
+msgstr "راهنمای ظاهر متن"
+
+#: templates/core/styleguide.html
+msgid "Shared components"
+msgstr "اجزای مشترک"
+
+#: templates/core/styleguide.html
+msgid "Palette"
+msgstr "پالت رنگ"
+
+#: templates/core/styleguide.html
+msgid "Titles"
+msgstr "تیترها"
+
+#: templates/core/styleguide.html
+msgid "Title of a page"
+msgstr "تیتر یک صفحه"
+
+#: templates/core/styleguide.html
+msgid "Title of a section"
+msgstr "تیتر یک بخش"
+
+#: templates/core/styleguide.html
+msgid "Buttons and labels"
+msgstr "دکمه‌ها و برچسب‌ها"
+
+#: templates/core/styleguide.html
+msgid "Main button"
+msgstr "دکمهٔ اصلی"
+
+#: templates/core/styleguide.html
+msgid "Second button"
+msgstr "دکمهٔ دوم"
+
+#: templates/core/styleguide.html
+msgid "Topic"
+msgstr "موضوع"
+
+#: templates/core/styleguide.html
+msgid "Cards"
+msgstr "کارت‌ها"
+
+#: templates/core/styleguide.html
+msgid "Sample text"
+msgstr "متن نمونه"
+
+#: templates/core/styleguide.html
+msgid "words"
+msgstr "واژه"
+
+#: templates/core/styleguide.html
+msgid "Table of contents"
+msgstr "فهرست مطالب"
+
+#: templates/core/styleguide.html
+msgid "Editors with live preview"
+msgstr "ویرایشگرها با پیش‌نمایش زنده"
+
+#: templates/core/styleguide.html
+msgid "Paste a text from Obsidian here. Nothing on this page is saved."
+msgstr "متنی را از Obsidian اینجا بچسبانید. در این صفحه چیزی ذخیره نمی‌شود."
+
+#: templates/core/styleguide.html
+msgid "Log in to the admin to try the editors."
+msgstr "برای امتحان کردن ویرایشگرها وارد بخش مدیریت شوید."

@@ -1,0 +1,23 @@
+{% load i18n static %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ site.display_name }}{% endblock %}</title>
+    {% block meta %}{% endblock %}
+    {% for alternate in language_alternates %}
+      <link rel="alternate" hreflang="{{ alternate.language }}" href="{{ alternate.url }}">
+    {% endfor %}
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <script src="{% static 'js/menu.js' %}" defer></script>
+    {% block assets %}{% endblock %}
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    {% include "components/site_header.html" %}
+    <main class="{% block main_class %}site-container w-full flex-1 pt-9 pb-14 lg:pt-19 lg:pb-23{% endblock %}">{% block content %}{% endblock %}</main>
+    {% include "components/site_footer.html" %}
+  </body>
+</html>

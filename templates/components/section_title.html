@@ -1,0 +1,2 @@
+{% comment %} A title with the short orange line. "level" is 1 or 2, and size="large" is for the title of a page. {% endcomment %}
+{% if level == 1 %}<h1 class="section-title{% if size == 'large' %} section-title-large{% endif %}">{{ title }}</h1>{% else %}<h2 class="section-title{% if size == 'large' %} section-title-large{% endif %}">{{ title }}</h2>{% endif %}

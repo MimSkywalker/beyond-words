@@ -1,0 +1,24 @@
+{% load i18n formatting %}
+<footer class="bg-gray">
+  <div class="site-container pt-9 pb-6 lg:pt-9.5 lg:pb-7.5">
+    <div class="lg:flex lg:items-center lg:justify-between lg:gap-6">
+      <div>
+        {% include "components/wordmark.html" with classes="text-[21px] en:text-[24px] lg:text-[26px] lg:en:text-[30px]" %}
+        {% if site.tagline %}<p class="mt-1.5 text-[15px] text-text/90 en:text-[17px] lg:text-[17px] lg:en:text-[19px]">{{ site.tagline }}</p>{% endif %}
+      </div>
+      <nav class="mt-7 lg:mt-0" aria-label="{% translate 'Footer menu' %}">
+        <ul class="grid grid-cols-2 gap-x-4 lg:flex lg:gap-6 xl:gap-8">
+          {% for item in menu %}
+            <li><a href="{{ item.get_absolute_url }}" class="inline-block py-2 text-[16px] leading-7 en:text-[18px] lg:py-0 lg:text-[16px] xl:text-[17px] lg:en:text-[18px] xl:en:text-[19px]">{{ item.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+      <div class="mt-6 flex gap-3.5 lg:mt-0 lg:gap-5 lg:empty:hidden">{% include "components/contact_icons.html" with classes="contact-circle size-11 lg:size-6 lg:rounded-sm lg:border-0" %}</div>
+    </div>
+    <div class="mt-6 border-t border-card/60 pt-3 text-[14px] leading-7 text-text/95 en:text-[15px] lg:mt-7 lg:flex lg:justify-between lg:gap-6 lg:pt-5 lg:text-[15px] lg:en:text-[16px] xl:text-[16px] xl:en:text-[18px]">
+      <p>{% blocktranslate trimmed with year=now|site_year name=site.display_name %}© {{ year }} {{ name }}. All rights reserved.{% endblocktranslate %}</p>
+      <p>{% blocktranslate trimmed %}Designed and built by <strong>Mohammad Moghaddamnezhad</strong>{% endblocktranslate %}</p>
+      {% if site.footer_text %}<p>{{ site.footer_text }}</p>{% endif %}
+    </div>
+  </div>
+</footer>

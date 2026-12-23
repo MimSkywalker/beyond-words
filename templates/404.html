@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load formatting i18n %}
+
+{% block title %}{% translate "Page not found" %} | {{ site.display_name }}{% endblock %}
+
+{% block main_class %}relative flex-1 overflow-hidden bg-gray/45{% endblock %}
+
+{% block content %}
+  <div class="site-container relative z-1 flex flex-col pt-12 lg:min-h-160 lg:justify-center lg:py-16">
+    <div class="lg:w-[48%] xl:max-w-134">
+      <p class="inline-block rounded-full bg-peach px-5.5 py-1 text-[22px] leading-8 font-bold lg:px-6.5 lg:py-1.5 lg:text-[30px] lg:leading-10.5">{{ 404|site_digits }}</p>
+      <h1 class="mt-4 [&_em]:text-orange [&_em]:not-italic text-[36px] leading-normal font-bold lg:mt-3 lg:text-[48px] xl:text-[60px] en:text-[40px] en:leading-tight en:lg:mt-5 en:lg:text-[50px] en:xl:text-[60px]">{% blocktranslate trimmed %}This page was <em>not found</em>.{% endblocktranslate %}</h1>
+      <p class="mt-3 text-pretty text-[18px] leading-9 lg:text-[22px] lg:leading-10.5 en:mt-4 en:text-[22px] en:leading-8.5 en:lg:text-[25px] en:lg:leading-9.5">
+        {% translate "The address may have changed or been typed wrong." %}
+        {% if site.show_school %}{% translate "Continue from the homepage, or see the lessons." %}{% else %}{% translate "Continue from the homepage." %}{% endif %}
+      </p>
+      <div class="mt-6 h-[3px] w-16 rounded-xs bg-orange lg:mt-7 lg:h-1 lg:w-22"></div>
+      <div class="mt-8 flex flex-wrap gap-3 lg:mt-9 lg:gap-4">
+        {% url "core:home" as home_url %}
+        {% translate "Back to the homepage" as home_text %}
+        {% include "components/button.html" with url=home_url text=home_text style="primary" only %}
+        {% if site.show_school %}
+          {% url "school:index" as school_url %}
+          {% translate "Lessons" as school_text %}
+          {% include "components/button.html" with url=school_url text=school_text only %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="mt-24 w-full max-w-140 ms-auto lg:absolute lg:end-0 lg:bottom-0 lg:mt-0 lg:w-[48.6%] lg:max-w-175">{% include "components/not_found_drawing.html" only %}</div>
+{% endblock %}

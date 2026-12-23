@@ -1,0 +1,20 @@
+from django import template
+
+from core import formatting
+
+register = template.Library()
+
+
+def skip_empty(function):
+    """Show nothing for a missing value, such as a draft without a date."""
+
+    def wrapper(value):
+        return "" if value in (None, "") else function(value)
+
+    return wrapper
+
+
+register.filter("site_date", skip_empty(formatting.format_date))
+register.filter("site_year", skip_empty(formatting.format_year))
+register.filter("site_digits", skip_empty(formatting.format_digits))
+register.filter("reading_time", skip_empty(formatting.format_reading_time))

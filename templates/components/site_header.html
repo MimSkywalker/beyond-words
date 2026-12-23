@@ -1,0 +1,31 @@
+{% load i18n icons %}
+{% comment %}
+  One menu for every screen. From "lg" it is a part of the header line.
+  Below that it covers the screen while static/js/menu.js sets data-menu-open.
+{% endcomment %}
+<header class="group/header site-header bg-bg" data-site-header>
+  <div class="site-container flex h-[63px] items-center justify-between gap-6 lg:h-[104px]">
+    {% include "components/wordmark.html" with classes="text-[19px] en:text-[22px] lg:text-[26px] xl:text-[28px] lg:en:text-[29px] xl:en:text-[32px]" %}
+    <button type="button" class="-me-2.5 flex size-11 cursor-pointer items-center justify-center rounded-lg lg:hidden" aria-controls="site-menu" aria-expanded="false" aria-label="{% translate 'Open the menu' %}" data-open="{% translate 'Open the menu' %}" data-close="{% translate 'Close the menu' %}" data-menu-button hidden>
+      {% icon "menu" "size-6 group-data-menu-open/header:hidden" %}{% icon "x" "hidden size-6 group-data-menu-open/header:block" %}
+    </button>
+    <div id="site-menu" class="site-menu lg:contents">
+      <div class="relative flex min-h-full flex-col max-lg:overflow-hidden lg:contents">
+        <nav aria-label="{% translate 'Main menu' %}">
+          <ul class="lg:flex lg:gap-6 xl:gap-10">
+            {% for item in menu %}
+              <li class="max-lg:not-last:border-b max-lg:not-last:border-border"><a href="{{ item.get_absolute_url }}"{% if item.key == section.key %} aria-current="page"{% endif %} class="menu-link">{{ item.label }}</a></li>
+            {% endfor %}
+          </ul>
+        </nav>
+        {% include "components/language_switch.html" %}
+        <div class="relative z-1 mt-auto flex gap-4 px-5 pt-28 pb-9 lg:hidden">{% include "components/contact_icons.html" with classes="contact-circle size-12" %}</div>
+        <svg class="absolute end-0 bottom-0 h-[198px] w-[198px] rtl:-scale-x-100 lg:hidden" viewBox="0 0 198 198" aria-hidden="true">
+          <circle cx="198" cy="198" r="150" class="fill-peach" />
+          <circle cx="198" cy="198" r="92" class="fill-gray" />
+          <circle cx="198" cy="198" r="196" class="fill-none stroke-orange" stroke-width="1.5" />
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>

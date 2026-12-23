@@ -2,7 +2,25 @@
 
 A bilingual (Persian and English) linguistics website, built with Django and PostgreSQL.
 
-The project is at an early stage: for now it has the base setup and one test page.
+The shared core and the page shell are ready. The sections themselves (résumé, publications,
+linguistics school, journal and contact) are placeholder pages for now.
+
+## Features
+
+- **Bilingual site:** Persian (right to left) under `/fa/` and English (left to right) under
+  `/en/`, with Jalali dates and Persian digits on the Persian pages. An item without an English
+  translation is not listed in English, and its English address leads to the Persian page.
+- **Markdown engine:** tables, task lists, footnotes, formulas and diagrams, together with
+  features of Obsidian: callouts, `[[wikilinks]]`, `![[image.jpg|300]]`, highlights, tags and
+  comments. Phonetic text and sound rules get their own font and keep their order in Persian
+  text. The HTML is cleaned before it is stored.
+- **Live editor:** a Markdown editor for each language, with a preview made by the same engine
+  as the site.
+- **Image library:** photos are made smaller on upload, lose their private metadata, and are
+  used in a text by their name.
+- **Admin:** in Persian, with the colors of the site, and with switches that show or hide each
+  section.
+- **No outside requests:** fonts, icons and scripts are all served by the site itself.
 
 ## Requirements
 
@@ -47,6 +65,9 @@ Run every command from the project folder.
    .venv/bin/python manage.py runserver 8001
    ```
 
+   To see the real error pages instead of Django's debug pages, put `DJANGO_DEBUG=off`
+   before the command.
+
 ## Tests
 
 ```bash
@@ -54,6 +75,14 @@ Run every command from the project folder.
 .venv/bin/pytest -m "not e2e" --cov    # fast tests with coverage
 .venv/bin/pytest -m e2e                # browser tests
 .venv/bin/pytest                       # all tests
+```
+
+Some browser tests compare the pages with the reference images in `tests/e2e/snapshots/`.
+The difference is saved in `test-results/snapshots/`. After a planned change of the look, save new
+reference images and check them before you commit:
+
+```bash
+UPDATE_SNAPSHOTS=1 .venv/bin/pytest -m e2e tests/e2e/test_snapshots.py
 ```
 
 The browser tests need Chromium. Install it once:
@@ -95,6 +124,33 @@ and commit the result together with the change:
 
 Add `--watch` to rebuild automatically while you work.
 
+## Translations
+
+Text in the code is English. The Persian translation is in `locale/fa` and needs `gettext`:
+
+```bash
+.venv/bin/python manage.py makemessages -l fa --ignore tests --add-location file
+.venv/bin/python manage.py compilemessages -l fa --ignore .venv
+```
+
+Commit the `.po` and `.mo` files together.
+
+## Rendered texts
+
+Texts are written in Markdown and stored as ready HTML. The links and images in them are updated
+after every change in the admin. To update everything by hand, for example after a scheduled item
+is published:
+
+```bash
+.venv/bin/python manage.py render_content
+```
+
+## Styleguide
+
+`/fa/dev/styleguide/` and `/en/dev/styleguide/` show a sample text with every feature of the
+Markdown engine, and both editors with their live preview. Run `seed_demo` first for the images,
+and log in to the admin for the editors. The page exists only in development, never in production.
+
 ## Demo data
 
 ```bash
@@ -102,10 +158,39 @@ Add `--watch` to rebuild automatically while you work.
 ```
 
 Use `--only <app>` for one app, and `--reset` to delete the demo data and create it again.
+It makes the site settings and three sample images. Images with the same names are kept.
+Site settings that are already filled in are kept, but `--reset` replaces them with the demo values.
 The command refuses to run when `DEBUG` is off, unless `--allow-staging` is given.
 Never use that option on the live site.
 
-## Font license
+## Vendor files
 
-The Shabnam font is licensed under the SIL Open Font License 1.1.
-See `static/fonts/shabnam/LICENSE.txt`.
+`static/vendor/` holds libraries from npm. They are part of the repository, so the site needs
+no other server. Each folder has its license.
+
+| Library | Version | Used for | Changes |
+| --- | --- | --- | --- |
+| [EasyMDE](https://www.npmjs.com/package/easymde/v/2.21.0) | 2.21.0 | The Markdown editor of the admin | None. These are the two files of `dist/` |
+| [KaTeX](https://www.npmjs.com/package/katex/v/0.19.1) | 0.19.1 | Formulas | Only the WOFF2 fonts are kept, and `katex.min.css` names no other format |
+| [Lucide](https://www.npmjs.com/package/lucide-static/v/1.95.0) | 1.95.0 | Icons | None. Only the icons that the site uses are kept, from `icons/` |
+| [Mermaid](https://www.npmjs.com/package/mermaid/v/12.4.1) | 12.4.1 | Diagrams | None. These are `mermaid.esm.min.mjs` and its folder in `chunks/`, without the source maps |
+
+A page downloads KaTeX or Mermaid only if its text has a formula or a diagram.
+
+To remove the other font formats from a new version of KaTeX:
+
+```bash
+sed -E -i 's/,url\([^)]*\.woff\) format\("woff"\),url\([^)]*\.ttf\) format\("truetype"\)//g' static/vendor/katex/katex.min.css
+```
+
+Files over 500 KB cannot be committed. Two files of Mermaid are exempt by name in
+`.pre-commit-config.yaml`; update those names together with Mermaid.
+
+## Font licenses
+
+Both fonts are licensed under the SIL Open Font License 1.1.
+
+- Shabnam: see `static/fonts/shabnam/LICENSE.txt`.
+- EB Garamond: see `static/fonts/eb-garamond/OFL.txt`. The files are the variable fonts from
+  [google/fonts](https://github.com/google/fonts/tree/f8c1d3d6cc75e30d77130bdcbfbff27e3b6233fe/ofl/ebgaramond),
+  converted to WOFF2 with every glyph kept.

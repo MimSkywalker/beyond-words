@@ -7,7 +7,7 @@ from django.core.management import call_command
 PALETTE = {
     "gray": "#bec5ca",
     "peach": "#f6d9c8",
-    "orange": "#e99b70",
+    "orange": "#f0803c",
     "bg": "#f8f7f4",
     "text": "#444441",
     "card": "#ffffff",
@@ -34,8 +34,14 @@ def test_site_css_defines_only_the_palette_colors():
 def test_site_css_loads_nothing_from_other_sites():
     css = read_site_css()
     urls = [url.strip("\"'") for url in re.findall(r"url\(([^)]+)\)", css)]
-    assert len(urls) == 4
-    assert all(url.startswith("../fonts/shabnam/") for url in urls)
+    fonts = [url for url in urls if url.startswith(("../fonts/shabnam/", "../fonts/eb-garamond/"))]
+    # Two Shabnam files, two files in two parts of EB Garamond, and Shabnam again for code.
+    assert len(fonts) == 7
+    icons = set(urls) - set(fonts)
+    assert icons
+    for icon in icons:
+        assert re.fullmatch(r"\.\./vendor/lucide/[a-z-]+\.svg", icon)
+        assert (settings.BASE_DIR / "static/css" / icon).is_file()
     assert "@import" not in css
 
 
@@ -51,4 +57,38 @@ def test_collectstatic_works_with_the_production_storage(settings, tmp_path):
     assert re.fullmatch(r"static/css/site\.\w+\.css", staticfiles_storage.url("css/site.css")[1:])
     collected_css = next((tmp_path / "css").glob("site.*.css")).read_text(encoding="utf-8")
     assert re.search(r"Shabnam-Regular\.\w{12}\.woff2", collected_css)
+    assert re.search(r"EBGaramond\.\w{12}\.woff2", collected_css)
+    assert re.search(r"EBGaramond-Italic\.\w{12}\.woff2", collected_css)
     assert (tmp_path / "fonts/shabnam/LICENSE.txt").exists()
+    assert (tmp_path / "fonts/eb-garamond/OFL.txt").exists()
+
+
+def test_only_two_vendor_files_are_over_the_commit_limit():
+    vendor = settings.BASE_DIR / "static/vendor"
+    large = {
+        str(path.relative_to(settings.BASE_DIR))
+        for path in vendor.rglob("*")
+        if path.is_file() and path.stat().st_size > 500 * 1024
+    }
+    config = (settings.BASE_DIR / ".pre-commit-config.yaml").read_text(encoding="utf-8")
+    exempt = re.compile(re.search(r"exclude: >-\s+(\^static/\S+)", config)[1])
+    chunks = "static/vendor/mermaid/chunks/mermaid.esm.min"
+    assert large == {f"{chunks}/chunk-MWUZ53VY.mjs", f"{chunks}/elk-QQWTBHY4.mjs"}
+    assert all(exempt.match(path) for path in large)
+    assert not exempt.match(f"{chunks}/other.mjs")
+    assert not exempt.match("core/elk-QQWTBHY4.mjs")
+
+
+def test_katex_css_uses_only_its_own_woff2_fonts():
+    folder = settings.BASE_DIR / "static/vendor/katex"
+    urls = re.findall(r"url\(([^)]+)\)", (folder / "katex.min.css").read_text(encoding="utf-8"))
+    assert {folder / url for url in urls} == set((folder / "fonts").glob("*.woff2"))
+
+
+def test_hand_written_css_uses_only_the_palette():
+    for name in ["admin.css", "markdown-editor.css"]:
+        css = (settings.BASE_DIR / "static/css" / name).read_text(encoding="utf-8")
+        colors = {expand_hex(color) for color in re.findall(r"#[0-9a-fA-F]{3,8}\b", css)}
+        assert colors <= set(PALETTE.values())
+        assert not re.search(r"\b(rgba?|hsla?|oklch)\(", css)
+        assert "http" not in css
