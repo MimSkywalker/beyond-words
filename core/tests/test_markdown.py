@@ -244,8 +244,8 @@ def test_callouts_can_be_nested():
         ("![[صرف]]", "صرف"),
         ("![[صرف#تیتر|متن]]", "متن"),
         ("[[#تیتر]]", "تیتر"),
-        ("[[a [b]]]", "a [b]"),
-        ("[[a [b] c]] [[a]b]]", "a [b] c a]b"),
+        ("[[a [B]]]", "a [B]"),
+        ("[[a [B] c]] [[a]b]]", "a [B] c a]b"),
         ("[[<b>x]]", "&lt;b&gt;x"),
         ("a [[ ]][[]] b", "a  b"),
         # A link cannot be inside a link. In Markdown the inner one wins.
@@ -360,8 +360,6 @@ def test_phonetic_text(text):
 @pytest.mark.parametrize(
     "text",
     [
-        "/t/",
-        "[abc]",
         "[café]",
         "[cafe\u0301]",
         "[مثل ʰ]",

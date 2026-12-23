@@ -32,10 +32,16 @@ ATTRIBUTES = {
 }
 CLASSES = {
     "span": {"tag", "ipa", "math-inline", "math-block"},
-    "div": {"math-block", "callout-body", "callout", *(f"callout-{kind}" for kind in KINDS)},
+    "div": {
+        "table-box",
+        "math-block",
+        "callout-body",
+        "callout",
+        *(f"callout-{kind}" for kind in KINDS),
+    },
     "details": {"callout", *(f"callout-{kind}" for kind in KINDS)},
     "summary": {"callout-title"},
-    "p": {"callout-title"},
+    "p": {"callout-title", "quote-source"},
     "pre": {"mermaid"},
     "ul": {"contains-task-list"},
     "ol": {"contains-task-list", "footnotes-list"},

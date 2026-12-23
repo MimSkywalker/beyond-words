@@ -73,6 +73,8 @@ mermaid.initialize({
   theme: "base",
   look: "classic",
   fontFamily,
+  // Short labels get small boxes, so that a row of five fits in the width of a text.
+  flowchart: { minNodeWidth: 56, wrappingWidth: 200, rankSpacing: 44, diagramPadding: 1 },
   themeVariables: { ...themeVariables, fontFamily },
 });
 
@@ -96,7 +98,18 @@ async function draw() {
       diagram.className = "mermaid-diagram";
       diagram.dir = "ltr";
       diagram.innerHTML = svg;
+      // Mermaid shrinks a wide diagram until nobody can read it. Here it may shrink only a
+      // little, and then the box around it scrolls.
+      const drawing = diagram.querySelector("svg");
+      const { width } = drawing.viewBox.baseVal;
+      drawing.style.width = `${width}px`;
+      drawing.style.minWidth = `${width * 0.85}px`;
+      drawing.style.maxWidth = "100%";
       source.replaceWith(diagram);
+      // A diagram that goes from right to left also starts at its right side.
+      if (/^\s*(?:flowchart|graph)\s+RL\b/m.test(source.textContent)) {
+        diagram.scrollLeft = diagram.scrollWidth;
+      }
     } catch (error) {
       // The source stays visible, so that Fateme can find the mistake.
       source.classList.add("mermaid-error");

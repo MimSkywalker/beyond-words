@@ -101,14 +101,14 @@ def test_english_pages_have_no_persian_text_when_optional_fields_are_empty(clien
     persian_page = client.get("/fa/articles/syntax/").content.decode()
     assert "<title>عنوان سئو | " in persian_page
     assert '<meta name="description" content="توضیح سئو">' in persian_page
-    assert "<p>خلاصهٔ فارسی</p>" in persian_page
+    assert ">خلاصهٔ فارسی</p>" in persian_page
 
 
 def test_english_summary_is_used_as_the_description(client):
     ArticleFactory(slug="syntax", translated=True, summary_en="About syntax", summary_fa="خلاصه")
     page = client.get("/en/articles/syntax/").content.decode()
     assert '<meta name="description" content="About syntax">' in page
-    assert "<p>About syntax</p>" in page
+    assert ">About syntax</p>" in page
     assert "December 9, 2026" in page
     assert "1 min read" in page
     assert "About syntax</p>" in client.get("/en/articles/").content.decode()

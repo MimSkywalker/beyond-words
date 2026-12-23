@@ -20,8 +20,10 @@ from .highlight import highlight_plugin
 from .indentation import indentation_plugin
 from .ipa import ipa_plugin
 from .links import links_plugin
+from .quotes import quotes_plugin
 from .references import NoReferences
 from .sanitize import sanitize
+from .sound_rules import sound_rules_plugin
 from .tags import tags_plugin
 
 WORDS_PER_MINUTE = 200
@@ -45,7 +47,12 @@ def render_markdown(text, language, references=None):
     """Turn Markdown into safe HTML for a page in the given language."""
     if not (text or "").strip():
         return RenderedText()
-    env = {"finder": references or NoReferences(), "warnings": [], "toc": []}
+    env = {
+        "finder": references or NoReferences(),
+        "language": language,
+        "warnings": [],
+        "toc": [],
+    }
     # Callout titles and footnote numbers are written in the language of the page.
     with translation.override(language):
         tokens = MARKDOWN.parse(text, env)
@@ -148,9 +155,11 @@ def build_parser():
         indentation_plugin,
         comments_plugin,
         callouts_plugin,
+        quotes_plugin,
         highlight_plugin,
         tags_plugin,
         links_plugin,
+        sound_rules_plugin,
         ipa_plugin,
         headings_plugin,
     ]:
@@ -160,6 +169,9 @@ def build_parser():
     md.add_render_rule("code_inline", render_inline_code)
     for name in MATH_TYPES:
         md.add_render_rule(name, render_math)
+    # A wide table scrolls inside this box, and not the whole page.
+    md.add_render_rule("table_open", lambda *args: '<div class="table-box"><table>\n')
+    md.add_render_rule("table_close", lambda *args: "</table></div>\n")
     md.add_render_rule("footnote_caption", render_footnote_number)
     md.add_render_rule("footnote_anchor", render_footnote_back_link)
     return md

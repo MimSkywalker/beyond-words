@@ -4,7 +4,7 @@ from playwright.sync_api import expect
 
 from .helpers import settle
 
-pytestmark = pytest.mark.e2e
+pytestmark = [pytest.mark.e2e, pytest.mark.usefixtures("uploaded_files")]
 
 
 @pytest.fixture(autouse=True)
@@ -13,19 +13,6 @@ def demo_images(db, settings):
     call_command("seed_demo", "--only=core", verbosity=0)
     # The server of the tests shows the pages of the live site.
     settings.DEBUG = False
-
-
-@pytest.fixture(autouse=True)
-def uploaded_files(page, settings):
-    """Serve the uploaded files, which the test server does only when DEBUG is on."""
-
-    def answer(route):
-        name = route.request.url.rpartition("/media/")[2]
-        from urllib.parse import unquote
-
-        route.fulfill(path=settings.MEDIA_ROOT / unquote(name))
-
-    page.route("**/media/**", answer)
 
 
 @pytest.mark.parametrize("language", ["fa", "en"])

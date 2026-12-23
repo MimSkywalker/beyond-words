@@ -1,5 +1,5 @@
 import os
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 import pytest
 from django.conf import settings
@@ -64,6 +64,17 @@ def admin_page(watched_page, log_in):
 def width(request, page):
     page.set_viewport_size({"width": request.param, "height": 900})
     return request.param
+
+
+@pytest.fixture
+def uploaded_files(page, settings):
+    """Serve the uploaded files, which the test server does only when DEBUG is on."""
+
+    def answer(route):
+        name = unquote(route.request.url.rpartition("/media/")[2])
+        route.fulfill(path=settings.MEDIA_ROOT / name)
+
+    page.route("**/media/**", answer)
 
 
 # Colors whose strongest part is green, by a margin that leaves the palette alone.

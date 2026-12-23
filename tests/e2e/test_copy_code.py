@@ -6,9 +6,9 @@ from playwright.sync_api import expect
 from core.models import MediaImage
 from tests.utils import fa
 
-from .test_styleguide import demo_images, uploaded_files  # noqa: F401
+from .test_styleguide import demo_images  # noqa: F401
 
-pytestmark = [pytest.mark.e2e, pytest.mark.usefixtures("demo_images")]
+pytestmark = [pytest.mark.e2e, pytest.mark.usefixtures("demo_images", "uploaded_files")]
 
 NAME = "demo-vowels.png"
 CODE = f"![[{NAME}]]"

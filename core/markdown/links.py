@@ -5,7 +5,7 @@ import re
 from django.utils.text import format_lazy
 from django.utils.translation import gettext_lazy as _
 
-from .ipa import text_with_ipa_html
+from .sound_rules import text_with_ipa_html
 
 IMAGE_NAME = re.compile(r"\.(?:jpe?g|png|gif|webp|svg|avif|bmp|tiff?|heic)$", re.IGNORECASE)
 SIZE = re.compile(r"(\d{1,4})(?:x(\d{1,4}))?")
@@ -151,5 +151,9 @@ def render_embed(self, tokens, index, options, env):
 
 def render_figure(self, tokens, index, options, env):
     caption = tokens[index].meta["caption"]
-    caption = f"<figcaption>{text_with_ipa_html(caption)}</figcaption>" if caption else ""
+    caption = (
+        f"<figcaption>{text_with_ipa_html(caption, env['language'])}</figcaption>"
+        if caption
+        else ""
+    )
     return f"<figure>{render_embed(self, tokens, index, options, env)}{caption}</figure>\n"

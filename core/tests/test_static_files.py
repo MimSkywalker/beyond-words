@@ -34,8 +34,14 @@ def test_site_css_defines_only_the_palette_colors():
 def test_site_css_loads_nothing_from_other_sites():
     css = read_site_css()
     urls = [url.strip("\"'") for url in re.findall(r"url\(([^)]+)\)", css)]
-    assert len(urls) == 6
-    assert all(url.startswith(("../fonts/shabnam/", "../fonts/eb-garamond/")) for url in urls)
+    fonts = [url for url in urls if url.startswith(("../fonts/shabnam/", "../fonts/eb-garamond/"))]
+    # Two Shabnam files, two files in two parts of EB Garamond, and Shabnam again for code.
+    assert len(fonts) == 7
+    icons = set(urls) - set(fonts)
+    assert icons
+    for icon in icons:
+        assert re.fullmatch(r"\.\./vendor/lucide/[a-z-]+\.svg", icon)
+        assert (settings.BASE_DIR / "static/css" / icon).is_file()
     assert "@import" not in css
 
 

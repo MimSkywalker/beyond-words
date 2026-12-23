@@ -40,6 +40,20 @@
   font-display: swap;
 }
 
+/*
+ * Persian letters inside code. The monospace font of a computer often has them, but does not
+ * join them. This name is only for the Arabic script and the half-space, so that everything
+ * else in the code keeps the monospace font.
+ */
+@font-face {
+  font-family: "Shabnam Code";
+  src: url("../fonts/shabnam/Shabnam-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}
+
 /* Variable fonts: one file holds every weight from 400 to 800. */
 @font-face {
   font-family: "EB Garamond";
@@ -77,6 +91,7 @@
   --font-sans: "Shabnam", "EB Garamond", Tahoma, sans-serif;
   /* Also used for IPA, always upright: the italic file has almost no IPA characters. */
   --font-serif: "EB Garamond", "Shabnam", "Times New Roman", serif;
+  --font-mono: "Shabnam Code", ui-monospace, "DejaVu Sans Mono", Consolas, Menlo, monospace;
 }
 
 @layer base {
@@ -355,7 +370,7 @@
 
     &::after {
       height: 3px;
-      margin-block-start: 1rem;
+      margin-block-start: 0.8125rem;
       width: 64px;
     }
 
@@ -364,7 +379,7 @@
 
       &::after {
         height: 4px;
-        margin-block-start: 1.25rem;
+        margin-block-start: 1rem;
         width: 88px;
       }
     }
@@ -422,9 +437,15 @@
     background-color: var(--color-peach);
     border-radius: 9999px;
     display: inline-block;
-    font-size: 1rem;
-    line-height: 1.5rem;
-    padding: 0.28125rem 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.375rem;
+    padding: 0.21875rem 0.9375rem;
+
+    @variant lg {
+      font-size: 1rem;
+      line-height: 1.5rem;
+      padding: 0.28125rem 1rem;
+    }
 
     @variant en {
       font-size: 1.125rem;
@@ -448,46 +469,753 @@
 }
 
 /*
- * The parts of a rendered text that need a rule to work at all.
- * The real typography comes with the design of the text page.
+ * A text that comes from Markdown. The live preview in the admin uses the same rules.
+ * The icons are masks, because the text itself can hold no SVG.
  */
 @layer components {
   .ipa {
     font-family: var(--font-serif);
+    font-size: 1.1em;
     font-style: normal;
+    /* The other font must not make its line taller. */
+    line-height: 1;
+
+    @variant en {
+      font-size: inherit;
+    }
   }
 
-  /* Browsers show these in yellow and blue. */
-  mark {
-    background-color: var(--color-peach);
-    color: inherit;
+  .lead {
+    font-size: 1.1875rem;
+    line-height: 1.9;
+
+    @variant lg {
+      font-size: 1.375rem;
+      line-height: 1.91;
+    }
+
+    @variant en {
+      font-size: 1.375rem;
+      line-height: 1.6;
+
+      @variant lg {
+        font-size: 1.5625rem;
+      }
+    }
   }
 
-  input[type="checkbox"] {
-    accent-color: var(--color-orange);
+  .prose {
+    --code: color-mix(in srgb, var(--color-gray) 24%, var(--color-bg));
+    --gap: 1.5rem;
+    --muted: color-mix(in srgb, var(--color-text) 80%, transparent);
+
+    font-size: 1.0625rem;
+    line-height: 1.95;
+    overflow-wrap: anywhere;
+
+    @variant lg {
+      --gap: 2rem;
+
+      font-size: 1.1875rem;
+      line-height: 2;
+    }
+
+    @variant en {
+      font-size: 1.25rem;
+      line-height: 1.6;
+    }
+
+    /* The labels of a diagram are paragraphs too, and Mermaid has already measured them. */
+    :where(p, ul, ol, dl):where(:not(.mermaid-diagram *)) {
+      margin-block: 0.75rem;
+    }
+
+    > :first-child,
+    .callout-body > :first-child,
+    blockquote > :first-child,
+    li > :first-child {
+      margin-block-start: 0;
+    }
+
+    > :last-child,
+    .callout-body > :last-child,
+    blockquote > :last-child,
+    li > :last-child {
+      margin-block-end: 0;
+    }
+
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-weight: 700;
+      line-height: 1.6;
+      margin-block: 1.75rem 0.5rem;
+      scroll-margin-block-start: 1.5rem;
+
+      @variant en {
+        font-weight: 600;
+        line-height: 1.35;
+      }
+    }
+
+    h2 {
+      font-size: 1.5625rem;
+      margin-block: 2.125rem 0.4375rem;
+
+      @variant lg {
+        font-size: 2rem;
+        margin-block: 2.8125rem 0.6875rem;
+      }
+
+      @variant en {
+        font-size: 1.75rem;
+
+        @variant lg {
+          font-size: 2.25rem;
+        }
+      }
+    }
+
+    h3 {
+      font-size: 1.3125rem;
+      margin-block-end: 0.25rem;
+
+      @variant lg {
+        font-size: 1.5625rem;
+        margin-block: 2.25rem 0.5rem;
+      }
+
+      @variant en {
+        font-size: 1.5rem;
+
+        @variant lg {
+          font-size: 1.75rem;
+        }
+      }
+    }
+
+    h4 {
+      font-size: 1.125em;
+    }
+
+    a {
+      text-decoration: underline;
+      text-decoration-color: var(--color-orange);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.35em;
+
+      &:hover {
+        background-color: color-mix(in srgb, var(--color-peach) 60%, transparent);
+      }
+    }
+
+    :is(s, del) {
+      color: var(--muted);
+    }
+
+    /* Browsers show this in yellow. */
+    mark {
+      background-color: var(--color-peach);
+      border-radius: 4px;
+      color: inherit;
+      padding: 0.1em 0.3em;
+    }
+
+    hr {
+      border: 0;
+      border-block-start: 1px solid var(--color-border);
+      margin-block: 2rem;
+    }
+
+    .tag {
+      border: 1px solid var(--color-text);
+      border-radius: 9999px;
+      display: inline-block;
+      font-size: 0.875rem;
+      line-height: 1.5rem;
+      margin-inline-end: 0.25rem;
+      padding: 0.1875rem 0.9375rem;
+
+      @variant en {
+        font-size: 1.0625rem;
+      }
+    }
+
+    blockquote {
+      border-inline-start: 4px solid var(--color-orange);
+      font-size: 1.125em;
+      line-height: 1.8;
+      margin-block: var(--gap);
+      padding-block: 0.375rem;
+      padding-inline-start: 1.125rem;
+
+      @variant lg {
+        font-size: 1.16em;
+        padding-block: 0.5rem;
+        padding-inline-start: 1.5rem;
+      }
+
+      @variant en {
+        line-height: 1.55;
+      }
+
+      blockquote {
+        font-size: 1em;
+      }
+    }
+
+    /* The source stands right under the last line of the quote. */
+    p:has(+ .quote-source) {
+      margin-block-end: 0;
+    }
+
+    .quote-source {
+      color: var(--muted);
+      font-size: 0.9375rem;
+      margin-block: 0;
+
+      @variant lg {
+        font-size: 1rem;
+      }
+
+      @variant en {
+        font-size: 1.125rem;
+      }
+    }
+
+    /* A list has more room around it than a paragraph, but follows its own title or sentence. */
+    :is(ul, ol):not(li *) {
+      margin-block: 1.375rem;
+
+      @variant lg {
+        margin-block: 1.75rem;
+      }
+
+      :is(p, h2, h3, h4, h5, h6) + & {
+        margin-block-start: 0.75rem;
+      }
+    }
+
+    /* Lists: orange dots, bold numbers at the edge, and boxes that nobody can change. */
+    :is(ul, ol) {
+      list-style: none;
+
+      > li {
+        margin-block: 0.5rem;
+        padding-inline-start: 1.25rem;
+        position: relative;
+
+        @variant lg {
+          margin-block: 0.625rem;
+          padding-inline-start: 1.375rem;
+        }
+      }
+    }
+
+    ul > li::before {
+      background-color: var(--color-orange);
+      border-radius: 50%;
+      content: "";
+      height: 0.4em;
+      inset-block-start: calc(0.5lh - 0.2em);
+      inset-inline-start: 0;
+      position: absolute;
+      width: 0.4em;
+    }
+
+    ol > li {
+      padding-inline-start: 1.875rem;
+
+      @variant lg {
+        padding-inline-start: 2.125rem;
+      }
+
+      &::before {
+        content: counter(list-item) ".";
+        font-weight: 700;
+        inset-inline-start: 0;
+        position: absolute;
+      }
+
+      &:lang(fa)::before {
+        content: counter(list-item, persian) ".";
+      }
+    }
+
+    /* The numbers of a long list need more room. */
+    ol:has(> li:nth-child(10)) > li {
+      padding-inline-start: 2.5rem;
+    }
+
+    :is(ul, ol) > .task-list-item {
+      margin-block: 0.625rem;
+      padding-inline-start: 2rem;
+
+      @variant lg {
+        margin-block: 0.75rem;
+        padding-inline-start: 2.25rem;
+      }
+
+      &::before {
+        content: none;
+      }
+    }
+
+    input[type="checkbox"] {
+      appearance: none;
+      background-color: var(--color-card);
+      border: 1px solid var(--color-text);
+      border-radius: 5px;
+      height: 1.25rem;
+      inset-block-start: calc(0.5lh - 0.625rem);
+      inset-inline-start: 0;
+      position: absolute;
+      width: 1.25rem;
+
+      @variant lg {
+        height: 1.375rem;
+        inset-block-start: calc(0.5lh - 0.6875rem);
+        width: 1.375rem;
+      }
+
+      &:checked {
+        background-color: var(--color-orange);
+        border-color: var(--color-orange);
+      }
+
+      &:checked::before {
+        background-color: var(--color-text);
+        content: "";
+        inset: 1px;
+        mask: url("../vendor/lucide/check.svg") center / contain no-repeat;
+        position: absolute;
+      }
+    }
+
+    .table-box {
+      background-color: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      margin-block: var(--gap);
+      overflow-x: auto;
+    }
+
+    table {
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.96875rem;
+      line-height: 1.5556;
+      min-width: 100%;
+      overflow-wrap: normal;
+
+      @variant lg {
+        font-size: 1.125rem;
+      }
+
+      @variant en {
+        font-size: 1.125rem;
+      }
+    }
+
+    :is(th, td) {
+      border-color: var(--color-border);
+      border-style: solid;
+      border-width: 0;
+      min-width: 5rem;
+      padding: 0.625rem 0.6875rem;
+      text-align: start;
+
+      @variant lg {
+        padding: 1.125rem 1.25rem;
+      }
+
+      &:not(:last-child) {
+        border-inline-end-width: 1px;
+      }
+    }
+
+    th {
+      background-color: color-mix(in srgb, var(--color-gray) 45%, var(--color-bg));
+      font-weight: 700;
+    }
+
+    tbody tr:not(:last-child) > * {
+      border-block-end-width: 1px;
+    }
+
+    figure {
+      margin-block: var(--gap);
+      text-align: center;
+    }
+
+    img {
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      display: inline-block;
+      height: auto;
+      max-width: 100%;
+    }
+
+    figcaption {
+      color: var(--muted);
+      font-size: 0.9375rem;
+      margin-block-start: 0.5rem;
+
+      @variant lg {
+        font-size: 1rem;
+      }
+
+      @variant en {
+        font-size: 1.125rem;
+      }
+    }
+
+    :is(code, kbd, pre) {
+      background-color: var(--code);
+      font-family: var(--font-mono);
+      font-size: 0.9375em;
+    }
+
+    :is(code, kbd) {
+      border-radius: 5px;
+      padding: 0.15em 0.35em;
+    }
+
+    pre {
+      border-radius: 10px;
+      line-height: 1.7;
+      margin-block: var(--gap);
+      overflow-wrap: normal;
+      overflow-x: auto;
+      padding: 0.875rem 1.125rem;
+
+      @variant lg {
+        padding: 1.25rem 1.5rem;
+      }
+
+      @variant en {
+        font-size: 1.0625rem;
+      }
+
+      code {
+        background: none;
+        font-size: inherit;
+        padding: 0;
+      }
+    }
+
+    .math-block {
+      display: block;
+      margin-block: 1rem;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-block: 0.25rem;
+
+      @variant lg {
+        margin-block: 1.375rem;
+      }
+    }
+
+    .katex-display {
+      margin: 0;
+
+      @variant lg {
+        font-size: 1.19em;
+      }
+    }
+
+    .math-wide {
+      display: inline-block;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      vertical-align: middle;
+    }
+
+    .mermaid-diagram {
+      margin-block: var(--gap);
+    }
+
+    /* Footnotes: the number in the text, and the notes at the end. */
+    .footnote-ref {
+      font-size: 0.75em;
+      line-height: 0;
+      margin-inline: 0.15em;
+
+      a {
+        padding-inline: 0.2em;
+        text-underline-offset: 0.25em;
+      }
+    }
+
+    .footnotes {
+      color: color-mix(in srgb, var(--color-text) 90%, transparent);
+      font-size: 0.9375rem;
+
+      @variant lg {
+        font-size: 1rem;
+      }
+
+      @variant en {
+        font-size: 1.125rem;
+      }
+    }
+
+    .footnotes-list > li {
+      padding-inline-start: 0;
+
+      &::before {
+        font-weight: 400;
+        margin-inline-end: 0.25rem;
+        position: static;
+      }
+
+      /* On the same line as its number. */
+      > p:first-child {
+        display: inline;
+      }
+
+      &:target {
+        background-color: color-mix(in srgb, var(--color-peach) 60%, transparent);
+      }
+    }
+
+    .footnote-backref {
+      display: inline-block;
+      /* The sign is in the text for people without CSS. Here an icon takes its place. */
+      font-size: 0;
+      padding: 0.25rem;
+      vertical-align: middle;
+
+      &::before {
+        background-color: var(--color-text);
+        content: "";
+        display: block;
+        height: 0.8125rem;
+        mask: url("../vendor/lucide/corner-down-left.svg") center / contain no-repeat;
+        width: 0.8125rem;
+      }
+    }
+
+    /*
+     * Callouts. Three looks: gray for notes, peach for tips, and an orange line for warnings.
+     * An example is white and has no icon.
+     */
+    .callout {
+      /* The gray of code cannot be seen on a gray or peach box. */
+      --code: color-mix(in srgb, var(--color-card) 65%, transparent);
+      --icon: url("../vendor/lucide/info.svg");
+
+      background-color: color-mix(in srgb, var(--color-gray) 36%, var(--color-bg));
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-size: 1rem;
+      line-height: 1.875;
+      margin-block: var(--gap);
+      padding: 0.8125rem 1.125rem 1rem 1.125rem;
+      padding-inline-start: 3.125rem;
+      position: relative;
+
+      @variant lg {
+        font-size: 1.125rem;
+        padding: 1.3125rem 1.5rem 1.5rem;
+        padding-inline-start: 4rem;
+      }
+
+      @variant en {
+        font-size: 1.1875rem;
+        line-height: 1.55;
+      }
+
+      &:not(details) + .callout:not(details) {
+        margin-block-start: calc(var(--gap) * -1 + 0.875rem);
+
+        @variant lg {
+          margin-block-start: calc(var(--gap) * -1 + 1.125rem);
+        }
+      }
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-block: 0;
+
+      &::before {
+        background-color: var(--color-text);
+        content: "";
+        height: 1.375rem;
+        inset-inline-start: 1.0625rem;
+        margin-block-start: calc(0.5lh - 0.625rem);
+        mask: var(--icon) center / contain no-repeat;
+        position: absolute;
+        width: 1.375rem;
+
+        @variant lg {
+          inset-inline-start: 1.5rem;
+        }
+      }
+    }
+
+    .callout-body {
+      line-height: inherit;
+    }
+
+    .callout-abstract {
+      --icon: url("../vendor/lucide/clipboard-list.svg");
+    }
+
+    .callout-todo {
+      --icon: url("../vendor/lucide/list-todo.svg");
+    }
+
+    .callout-question {
+      --icon: url("../vendor/lucide/circle-question-mark.svg");
+    }
+
+    .callout-quote {
+      --icon: url("../vendor/lucide/quote.svg");
+    }
+
+    :is(.callout-tip, .callout-success) {
+      background-color: color-mix(in srgb, var(--color-peach) 60%, var(--color-bg));
+    }
+
+    .callout-tip {
+      --icon: url("../vendor/lucide/lightbulb.svg");
+    }
+
+    .callout-success {
+      --icon: url("../vendor/lucide/circle-check.svg");
+    }
+
+    :is(.callout-warning, .callout-failure, .callout-danger, .callout-bug) {
+      background-color: var(--color-card);
+      border-color: var(--color-orange);
+    }
+
+    .callout-warning {
+      --icon: url("../vendor/lucide/triangle-alert.svg");
+    }
+
+    .callout-failure {
+      --icon: url("../vendor/lucide/circle-x.svg");
+    }
+
+    .callout-danger {
+      --icon: url("../vendor/lucide/octagon-alert.svg");
+    }
+
+    .callout-bug {
+      --icon: url("../vendor/lucide/bug.svg");
+    }
+
+    :is(.callout-warning, .callout-failure, .callout-danger, .callout-bug, .callout-example) {
+      --code: color-mix(in srgb, var(--color-gray) 24%, var(--color-bg));
+    }
+
+    .callout-example {
+      background-color: var(--color-card);
+      border-color: var(--color-border);
+      padding-inline-start: 1.125rem;
+
+      @variant lg {
+        padding-inline-start: 1.5rem;
+      }
+
+      > .callout-title::before {
+        content: none;
+      }
+    }
+
+    /* A box that opens and closes: all of its title line is the button. */
+    details.callout {
+      padding-block: 0;
+
+      > .callout-title {
+        border-radius: 8px;
+        cursor: pointer;
+        list-style: none;
+        padding-block: 1.0625rem;
+        padding-inline-end: 2rem;
+        position: relative;
+
+        @variant lg {
+          padding-block: 1.25rem;
+        }
+
+        &::-webkit-details-marker {
+          display: none;
+        }
+
+        /* The icon hangs before the line, in the empty edge of the box. */
+        &::before {
+          inset-inline-start: -2.0625rem;
+
+          @variant lg {
+            inset-inline-start: -2.5rem;
+          }
+        }
+
+        &::after {
+          background-color: var(--color-text);
+          content: "";
+          height: 1.125rem;
+          inset-block-start: calc(50% - 0.5625rem);
+          inset-inline-end: 0;
+          mask: url("../vendor/lucide/chevron-down.svg") center / contain no-repeat;
+          position: absolute;
+          width: 1.125rem;
+        }
+      }
+
+      &[open] > .callout-title {
+        padding-block-end: 0.25rem;
+
+        &::after {
+          inset-block-start: calc(1.0625rem + 0.5lh - 0.5625rem);
+          transform: rotate(180deg);
+
+          @variant lg {
+            inset-block-start: calc(1.25rem + 0.5lh - 0.5625rem);
+          }
+        }
+      }
+
+      > .callout-body {
+        padding-block-end: 1rem;
+
+        @variant lg {
+          padding-block-end: 1.5rem;
+        }
+      }
+    }
   }
 
-  pre,
-  .math-block {
-    overflow-x: auto;
-  }
-
-  span.math-block {
-    display: block;
-  }
-
+  /* The size of a diagram comes from its labels, so these also hold while it is measured. */
   .mermaid-diagram {
+    line-height: 1.5;
     overflow-x: auto;
-  }
 
-  .mermaid-diagram svg {
-    height: auto;
-    max-width: 100%;
-  }
+    svg {
+      display: block;
+      height: auto;
+      margin-inline: auto;
+    }
 
-  /* Persian and English labels both follow their own direction. */
-  .mermaid-diagram :is(foreignObject *, text) {
-    unicode-bidi: plaintext;
+    .nodeLabel {
+      font-weight: 700;
+    }
+
+    rect.label-container {
+      rx: 10px;
+    }
+
+    /* Persian and English labels both follow their own direction. */
+    :is(foreignObject *, text) {
+      unicode-bidi: plaintext;
+    }
   }
 
   .mermaid-workbench {
