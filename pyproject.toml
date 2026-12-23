@@ -21,6 +21,11 @@ select = [
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "config.settings.test"
 python_files = ["test_*.py"]
+# The defaults of pytest, and our folder for temporary files.
+norecursedirs = [
+    "*.egg", ".*", "_darcs", "build", "CVS", "dist", "node_modules", "venv", "{arch}",
+    "tmp",
+]
 addopts = "--strict-markers"
 markers = [
     "e2e: browser tests that run with Playwright",

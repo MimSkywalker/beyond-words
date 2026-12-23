@@ -2,8 +2,25 @@
 
 A bilingual (Persian and English) linguistics website, built with Django and PostgreSQL.
 
-The project is at an early stage: for now it has the site settings, both languages,
-the base models for content, and a placeholder page for each section.
+The shared core and the page shell are ready. The sections themselves (résumé, publications,
+linguistics school, journal and contact) are placeholder pages for now.
+
+## Features
+
+- **Bilingual site:** Persian (right to left) under `/fa/` and English (left to right) under
+  `/en/`, with Jalali dates and Persian digits on the Persian pages. An item without an English
+  translation is not listed in English, and its English address leads to the Persian page.
+- **Markdown engine:** tables, task lists, footnotes, formulas and diagrams, together with
+  features of Obsidian: callouts, `[[wikilinks]]`, `![[image.jpg|300]]`, highlights, tags and
+  comments. Phonetic text and sound rules get their own font and keep their order in Persian
+  text. The HTML is cleaned before it is stored.
+- **Live editor:** a Markdown editor for each language, with a preview made by the same engine
+  as the site.
+- **Image library:** photos are made smaller on upload, lose their private metadata, and are
+  used in a text by their name.
+- **Admin:** in Persian, with the colors of the site, and with switches that show or hide each
+  section.
+- **No outside requests:** fonts, icons and scripts are all served by the site itself.
 
 ## Requirements
 
