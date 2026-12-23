@@ -153,7 +153,8 @@ def test_footnotes_use_the_digits_of_the_language():
         ("**a ==b== c**", "<strong>a <mark>b</mark> c</strong>"),
         ("a = b === c", "a = b === c"),
         ("a == b", "a == b"),
-        ("==a", "==a"),
+        # Not closed. The invisible characters keep the signs before the letter.
+        ("==a", "\u2066==a\u2069"),
         ("[==a==](/b)", '<a href="/b"><mark>a</mark></a>'),
     ],
 )

@@ -6,7 +6,7 @@ from django.utils.text import slugify
 
 HALF_SPACE = "\u200c"
 TOC_TAGS = ("h2", "h3")
-TEXT_TYPES = ("text", "code_inline", "math_inline", "ipa", "tag")
+TEXT_TYPES = ("text", "code_inline", "math_inline", "ipa", "latin", "tag")
 
 
 def headings_plugin(md):

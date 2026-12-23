@@ -473,16 +473,21 @@
  * The icons are masks, because the text itself can hold no SVG.
  */
 @layer components {
-  .ipa {
+  /* Phonetic text, and Latin words in Persian text with a letter that Shabnam does not have. */
+  .ipa,
+  .latin {
     font-family: var(--font-serif);
     font-size: 1.1em;
-    font-style: normal;
     /* The other font must not make its line taller. */
     line-height: 1;
 
     @variant en {
       font-size: inherit;
     }
+  }
+
+  .ipa {
+    font-style: normal;
   }
 
   .lead {

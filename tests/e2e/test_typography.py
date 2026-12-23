@@ -98,18 +98,37 @@ def test_wide_diagram_shows_its_first_box(watched_page, live_server, direction, 
     assert distance < 5
 
 
+def used_fonts(page, selector):
+    """Return the fonts that the browser really used for the letters of each element."""
+    session = page.context.new_cdp_session(page)
+    session.send("DOM.enable")
+    session.send("CSS.enable")
+    root = session.send("DOM.getDocument", {"depth": -1, "pierce": True})["root"]
+    frame = find_frame(root)
+    found = session.send(
+        "DOM.querySelectorAll", {"nodeId": (frame or root)["nodeId"], "selector": selector}
+    )
+    return [
+        {
+            font["familyName"]
+            for font in session.send("CSS.getPlatformFontsForNode", {"nodeId": node})["fonts"]
+        }
+        for node in found["nodeIds"]
+    ]
+
+
+def find_frame(node):
+    """Return the document of the live preview, if there is one."""
+    if "contentDocument" in node:
+        return node["contentDocument"]
+    return next(filter(None, map(find_frame, node.get("children", []))), None)
+
+
 @pytest.mark.parametrize("text", ["`واج‌شناسی`", "```\nواج‌شناسی\n```"])
 def test_persian_in_code_is_joined(watched_page, live_server, text):
     page = watched_page
     open_text(page, live_server.url, f"{text}\n\nمتن")
-    # The browser says which font it really used for the letters.
-    session = page.context.new_cdp_session(page)
-    session.send("DOM.enable")
-    session.send("CSS.enable")
-    root = session.send("DOM.getDocument")["root"]["nodeId"]
-    node = session.send("DOM.querySelector", {"nodeId": root, "selector": ".prose code"})
-    fonts = session.send("CSS.getPlatformFontsForNode", {"nodeId": node["nodeId"]})["fonts"]
-    assert {font["familyName"] for font in fonts} == {"Shabnam"}
+    assert used_fonts(page, ".prose code") == [{"Shabnam"}]
     # Joined letters are narrower than the same letters one by one.
     joined, apart = page.evaluate(
         """() => {
@@ -239,18 +258,22 @@ ORDERS = [
         "؛/b/→[p]/__#،/t/→[tʰ]/#__",
     ),
 ]
-IN_ORDER = "\n\n".join(
-    [text for text, _order in ORDERS]
-    + [f"| {text} |\n|---|\n| {text} |" for text, _order in ORDERS]
-)
 
 
-def check_orders(page_or_frame):
+def in_every_place(texts):
+    """Every text in a paragraph, a table head and a table cell."""
+    return "\n\n".join([*texts, *(f"| {text} |\n|---|\n| {text} |" for text in texts)])
+
+
+IN_ORDER = in_every_place([text for text, _order in ORDERS])
+
+
+def check_orders(page_or_frame, orders=ORDERS):
     for selector in [".prose > p", ".prose th", ".prose td"]:
         parts = page_or_frame.locator(selector)
-        expect(parts).to_have_count(len(ORDERS))
+        expect(parts).to_have_count(len(orders))
         shown = [part.evaluate(VISUAL_ORDER) for part in parts.all()]
-        assert shown == [[order] for _text, order in ORDERS]
+        assert shown == [[order] for _text, order in orders]
 
 
 def test_transcriptions_keep_their_order_on_a_persian_page(watched_page, live_server, width):
@@ -273,3 +296,71 @@ def test_transcriptions_keep_their_order_between_persian_words(watched_page, liv
         assert "/t/→[tʰ]" in first
         assert "/t/→" in second
         assert third == "[tʰ]"
+
+
+def in_persian(text, order=None):
+    """Return a text and its order between two Persian words."""
+    return f"هجای {text} است", f"{'است'[::-1]}{order or text}{'هجای'[::-1]}"
+
+
+LATIN_ORDERS = [
+    order
+    for text in [
+        *("(C)V(C)", "CV(CC)", "C1V", "[+voice]", "NP[+wh]", "*goed", "?goed", "+Past"),
+        *("-ed", "un-", "C#", "Chomsky(1957)"),
+    ]
+    for order in [(text, text), in_persian(text)]
+] + [
+    # Brackets that belong to the Persian sentence. The browser mirrors them.
+    in_persian("(syntax)", ")syntax("),
+    in_persian("(*goed)", ")*goed("),
+    in_persian("*the cat [NP sleep]", "*thecat[NPsleep]"),
+    in_persian("**(C)V(C)**", "(C)V(C)"),
+    in_persian("[(C)V(C)](/a)", "(C)V(C)"),
+    in_persian("*ketābs", "*ketābs"),
+    ("(C)V(C).", ".(C)V(C)"),
+    ("CV، CVC، (C)V(C)", "(C)V(C)،CVC،CV"),
+]
+LATIN_WORDS = ["ketāb", "šir", "arkadaşıma", "Jiří", "café", "ʿarabī"]
+PLAIN_TEXTS = ["واژهٔ cat است", "C1V", "(C)V(C)", "verdim"]
+
+
+def check_fonts(page):
+    for place in [".prose > p", ".prose th", ".prose td"]:
+        words = used_fonts(page, f"{place} .latin")
+        assert words == [{"EB Garamond"}] * len(LATIN_WORDS)
+        texts = used_fonts(page, f"{place}:not(:has(.latin))")
+        assert texts == [{"Shabnam"}] * len(PLAIN_TEXTS)
+
+
+def test_latin_expressions_keep_their_order(watched_page, live_server, width):
+    open_text(watched_page, live_server.url, in_every_place([text for text, _ in LATIN_ORDERS]))
+    check_orders(watched_page, LATIN_ORDERS)
+
+
+def test_latin_words_have_one_font(watched_page, live_server):
+    texts = [f"واژهٔ {word} است" for word in LATIN_WORDS] + PLAIN_TEXTS
+    open_text(watched_page, live_server.url, in_every_place(texts))
+    check_fonts(watched_page)
+
+
+def test_latin_text_in_the_live_preview(admin_page, live_server):
+    editor = open_editor(admin_page, live_server, ArticleFactory(body_md_fa=""))
+    write(admin_page, editor, in_every_place([text for text, _ in LATIN_ORDERS]))
+    check_orders(preview(editor), LATIN_ORDERS)
+
+
+def test_latin_fonts_in_the_live_preview(admin_page, live_server):
+    editor = open_editor(admin_page, live_server, ArticleFactory(body_md_fa=""))
+    texts = [f"واژهٔ {word} است" for word in LATIN_WORDS] + PLAIN_TEXTS
+    write(admin_page, editor, in_every_place(texts))
+    expect(preview(editor).locator(".latin")).to_have_count(3 * len(LATIN_WORDS))
+    check_fonts(admin_page)
+
+
+def test_latin_text_on_an_english_page_stays_as_it_was(watched_page, live_server):
+    open_text(watched_page, live_server.url, "(C)V(C) *goed [+voice] ketāb", "en")
+    expect(watched_page.locator(".prose .latin")).to_have_count(0)
+    paragraph = watched_page.locator(".prose > p")
+    assert paragraph.evaluate(VISUAL_ORDER) == ["(C)V(C)*goed[+voice]ketāb"]
+    assert used_fonts(watched_page, ".prose > p") == [{"EB Garamond"}]

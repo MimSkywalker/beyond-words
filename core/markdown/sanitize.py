@@ -31,7 +31,7 @@ ATTRIBUTES = {
     "input": {"checked", "disabled"},
 }
 CLASSES = {
-    "span": {"tag", "ipa", "math-inline", "math-block"},
+    "span": {"tag", "ipa", "latin", "math-inline", "math-block"},
     "div": {
         "table-box",
         "math-block",

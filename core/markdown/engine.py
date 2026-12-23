@@ -19,6 +19,7 @@ from .headings import headings_plugin
 from .highlight import highlight_plugin
 from .indentation import indentation_plugin
 from .ipa import ipa_plugin
+from .latin import latin_plugin
 from .links import links_plugin
 from .quotes import quotes_plugin
 from .references import NoReferences
@@ -84,7 +85,7 @@ def count_words(tokens):
         if block.type != "inline" or not block.meta.get("is_written", True):
             continue
         for token in block.children:
-            if token.type in ("text", "tag", "ipa"):
+            if token.type in ("text", "tag", "ipa", "latin"):
                 pieces.append(token.content)
             elif token.type in ("softbreak", "hardbreak", "html_inline", "code_inline"):
                 pieces.append(" ")
@@ -161,6 +162,7 @@ def build_parser():
         links_plugin,
         sound_rules_plugin,
         ipa_plugin,
+        latin_plugin,
         headings_plugin,
     ]:
         md.use(plugin)

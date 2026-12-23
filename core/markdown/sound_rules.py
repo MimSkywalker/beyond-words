@@ -10,6 +10,7 @@ import re
 from markdown_it.common.utils import escapeHtml
 
 from .ipa import CANDIDATE, PLAIN, ipa_html, ipa_tokens, is_ipa, keep_order, split_ipa
+from .latin import latin_html, mark_latin
 
 PERSIAN = "\u0600-\u06ff\u0750-\u077f\u200c\ufb50-\ufdff\ufe70-\ufeff"
 # On each side of the "/". No real rule is longer, and a very long line must not be slow.
@@ -118,7 +119,6 @@ def text_with_ipa_html(text, language):
             tokens += ipa_tokens([(text[slash:end], True)])
             position = end
     tokens += ipa_tokens(split_ipa(text[position:], language))
-    return "".join(
-        ipa_html(token.content) if token.type == "ipa" else escapeHtml(token.content)
-        for token in keep_order(tokens)
-    )
+    show = {"ipa": ipa_html, "latin": latin_html, "text": escapeHtml}
+    tokens = mark_latin(keep_order(tokens), language)
+    return "".join(show[token.type](token.content) for token in tokens)
