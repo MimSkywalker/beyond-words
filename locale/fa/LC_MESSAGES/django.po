@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 21:25+0330\n"
+"POT-Creation-Date: 2026-12-23 21:30+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -999,7 +999,7 @@ msgstr "نشریهٔ زبان‌شناسی"
 msgid "The English page shows this item when these are filled in: %s"
 msgstr "این مورد وقتی در صفحهٔ انگلیسی می‌آید که این‌ها پر شده باشند: %s"
 
-#: resume/admin.py
+#: resume/admin.py templates/resume/resume.html
 msgid ", "
 msgstr "، "
 
@@ -1486,4 +1486,55 @@ msgstr "برای امتحان کردن ویرایشگرها وارد بخش مد
 msgid ""
 "To change the order, drag a row by the handle at its start, then press "
 "“Save”."
-msgstr "برای تغییر ترتیب، هر ردیف را از دستگیرهٔ ابتدای آن بکشید و جابه‌جا کنید، بعد دکمهٔ «ذخیره» را بزنید."
+msgstr ""
+"برای تغییر ترتیب، هر ردیف را از دستگیرهٔ ابتدای آن بکشید و جابه‌جا کنید، بعد "
+"دکمهٔ «ذخیره» را بزنید."
+
+#: templates/resume/resume.html
+msgid "Download résumé (PDF)"
+msgstr "دانلود رزومه (PDF)"
+
+#: templates/resume/resume.html
+msgid "Download résumé (PDF, in Persian)"
+msgstr "دانلود رزومه (PDF، فارسی)"
+
+#: templates/resume/resume.html
+msgid "Education"
+msgstr "تحصیلات"
+
+#: templates/resume/resume.html
+#, python-format
+msgid "Thesis: %(title)s"
+msgstr "عنوان پایان‌نامه: %(title)s"
+
+#: templates/resume/resume.html
+msgid "Certificates"
+msgstr "مدرک‌ها و گواهی‌ها"
+
+#: templates/resume/resume.html
+msgid "Work and Teaching"
+msgstr "سوابق کاری و تدریس"
+
+#: templates/resume/resume.html
+msgid "Skills and Languages"
+msgstr "مهارت‌ها و زبان‌ها"
+
+#: templates/resume/resume.html
+msgid "Skills"
+msgstr "مهارت‌ها"
+
+#: templates/resume/resume.html
+msgid "Languages"
+msgstr "زبان‌ها"
+
+#: templates/resume/resume.html
+msgid "Awards and Honors"
+msgstr "جایزه‌ها و افتخارها"
+
+#: templates/resume/resume.html
+msgid "Conferences and Talks"
+msgstr "کنفرانس‌ها و سخنرانی‌ها"
+
+#: templates/resume/resume.html
+msgid "View event page"
+msgstr "مشاهدهٔ صفحهٔ رویداد"

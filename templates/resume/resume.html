@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% comment %}
+  Only the structure. The look comes from design/phase-2 in the frontend part.
+  A section with no items to show is not rendered, and neither is its heading.
+{% endcomment %}
+
+{% block title %}{{ section.label }} | {{ site.display_name }}{% endblock %}
+
+{% block content %}
+  {% include "components/section_title.html" with title=section.label level=1 only %}
+  {% if site.photo %}
+    <img src="{{ site.photo.url }}" alt="{{ site.display_name }}" width="{{ site.photo.width }}" height="{{ site.photo.height }}" class="mt-8 h-auto w-60 rounded-xl">
+  {% else %}
+    <p aria-hidden="true" data-initial>{{ site.display_name|first }}</p>
+  {% endif %}
+  {% if profile.intro %}<div data-intro>{{ profile.intro|linebreaks }}</div>{% endif %}
+  {% if pdf_file %}
+    <p>
+      <a href="{{ pdf_file.url }}" hreflang="{{ pdf_language }}" download data-pdf>
+        {% if pdf_language == LANGUAGE_CODE %}{% translate "Download résumé (PDF)" %}{% else %}{% translate "Download résumé (PDF, in Persian)" %}{% endif %}
+      </a>
+    </p>
+  {% endif %}
+
+  {% if education %}
+    <section data-section="education">
+      <h2>{% translate "Education" %}</h2>
+      <ul>
+        {% for item in education %}
+          <li>
+            <h3>{{ item.heading }}</h3>
+            <p>{{ item.date_text }}</p>
+            <p>{{ item.university }}{% if item.faculty %}{% translate ", " %}{{ item.faculty }}{% endif %}</p>
+            {% if item.thesis_title %}<p>{% blocktranslate with title=item.thesis_title %}Thesis: {{ title }}{% endblocktranslate %}</p>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if certificates %}
+    <section data-section="certificates">
+      <h2>{% translate "Certificates" %}</h2>
+      <ul>
+        {% for item in certificates %}
+          <li>
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.institution }}</p>
+            <p>{{ item.date_text }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if experience %}
+    <section data-section="experience">
+      <h2>{% translate "Work and Teaching" %}</h2>
+      <ul>
+        {% for item in experience %}
+          <li>
+            <h3>{{ item.title }}</h3>
+            {% include "components/label.html" with text=item.get_kind_display only %}
+            <p>{{ item.date_text }}</p>
+            <p>{{ item.place }}</p>
+            {% if item.description %}<div>{{ item.description|linebreaks }}</div>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if skills or languages %}
+    <section data-section="skills">
+      <h2>{% translate "Skills and Languages" %}</h2>
+      {% if skills %}
+        <h3>{% translate "Skills" %}</h3>
+        <ul>
+          {% for item in skills %}<li>{{ item.name }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+      {% if languages %}
+        <h3>{% translate "Languages" %}</h3>
+        <ul>
+          {% for item in languages %}
+            <li>{{ item.name }}{% if item.level %} <span>{{ item.get_level_display }}</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  {% if awards %}
+    <section data-section="awards">
+      <h2>{% translate "Awards and Honors" %}</h2>
+      <ul>
+        {% for item in awards %}
+          <li>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.awarding_body }}</p>
+            <p>{{ item.date_text }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if talks %}
+    <section data-section="talks">
+      <h2>{% translate "Conferences and Talks" %}</h2>
+      <ul>
+        {% for item in talks %}
+          <li>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.date_text }}</p>
+            <p>{{ item.event }}{% if item.location %}{% translate ", " %}{{ item.location }}{% endif %}</p>
+            {% if item.url %}<p><a href="{{ item.url }}">{% translate "View event page" %}</a></p>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {# Phase 7: the section "Selected Publications" and its button "All publications" go here. #}
+{% endblock %}

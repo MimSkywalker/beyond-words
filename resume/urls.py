@@ -1,9 +1,9 @@
 from django.urls import path
 
-from core.views import SectionPlaceholderView
+from .views import ResumeView
 
 app_name = "resume"
 
 urlpatterns = [
-    path("", SectionPlaceholderView.as_view(section_key="resume"), name="index"),
+    path("", ResumeView.as_view(), name="index"),
 ]
