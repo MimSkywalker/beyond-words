@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 15:11+0330\n"
+"POT-Creation-Date: 2026-12-23 21:19+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -967,6 +967,19 @@ msgstr[1] ""
 "نتیجه در %(time)s ثانیه پیدا شد\n"
 "        "
 
+#: core/validators.py
+#, python-format
+msgid "The file is too large. The limit is %(limit)s megabytes."
+msgstr "حجم فایل زیاد است. حداکثر %(limit)s مگابایت مجاز است."
+
+#: core/validators.py
+msgid "This is not a PDF file."
+msgstr "این فایل PDF نیست."
+
+#: core/validators.py
+msgid "This PDF file is not complete. Save it again and upload the new file."
+msgstr "این فایل PDF کامل نیست. دوباره آن را ذخیره کنید و فایل تازه را بارگذاری کنید."
+
 #: core/wikilinks.py
 #, python-brace-format
 msgid ""
@@ -979,6 +992,300 @@ msgstr ""
 #: journal/apps.py
 msgid "Linguistics Journal"
 msgstr "نشریهٔ زبان‌شناسی"
+
+#: resume/models.py
+msgid "introduction"
+msgstr "متن معرفی"
+
+#: resume/models.py
+msgid "The text at the top of the résumé page."
+msgstr "متنی که بالای صفحهٔ رزومه می‌آید."
+
+#: resume/models.py
+msgid "PDF file in Persian"
+msgstr "فایل PDF فارسی"
+
+#: resume/models.py
+msgid "PDF file in English"
+msgstr "فایل PDF انگلیسی"
+
+#: resume/models.py
+msgid "If it is empty, the English page offers the Persian file."
+msgstr "اگر خالی باشد، صفحهٔ انگلیسی فایل فارسی را پیشنهاد می‌دهد."
+
+#: resume/models.py
+msgid "introduction and PDF"
+msgstr "معرفی و فایل PDF"
+
+#: resume/models.py
+msgid "Shown"
+msgstr "نمایش داده می‌شود"
+
+#: resume/models.py
+msgid "Shown, but incomplete"
+msgstr "نمایش داده می‌شود، ولی ناقص است"
+
+#: resume/models.py
+msgid "Not shown"
+msgstr "نمایش داده نمی‌شود"
+
+#: resume/models.py
+msgid "order"
+msgstr "ترتیب"
+
+#: resume/models.py
+msgid ""
+"The two years do not match. The Gregorian year is 621 or 622 more than the "
+"Jalali one."
+msgstr "این دو سال با هم نمی‌خوانند. سال میلادی باید ۶۲۱ یا ۶۲۲ سال بیشتر از سال شمسی باشد."
+
+#: resume/models.py
+msgid "Jalali year"
+msgstr "سال شمسی"
+
+#: resume/models.py
+msgid "Gregorian year"
+msgstr "سال میلادی"
+
+#: resume/models.py
+msgid "Jalali start year"
+msgstr "سال شروع (شمسی)"
+
+#: resume/models.py
+msgid "Gregorian start year"
+msgstr "سال شروع (میلادی)"
+
+#: resume/models.py
+msgid "Jalali end year"
+msgstr "سال پایان (شمسی)"
+
+#: resume/models.py
+msgid "Leave both end years empty if it still goes on."
+msgstr "اگر هنوز ادامه دارد، هر دو سال پایان را خالی بگذارید."
+
+#: resume/models.py
+msgid "Gregorian end year"
+msgstr "سال پایان (میلادی)"
+
+#: resume/models.py
+msgid "Fill in the end year in both calendars, or in none."
+msgstr "سال پایان را یا در هر دو تقویم بنویسید یا در هیچ‌کدام."
+
+#: resume/models.py
+msgid "The end cannot be before the start."
+msgstr "پایان نمی‌تواند پیش از شروع باشد."
+
+#: resume/models.py
+#, python-format
+msgid "%(start)s – present"
+msgstr "%(start)s تا اکنون"
+
+#: resume/models.py
+#, python-format
+msgid "%(start)s – %(end)s"
+msgstr "%(start)s تا %(end)s"
+
+#: resume/models.py
+msgid "degree"
+msgstr "مقطع"
+
+#: resume/models.py
+msgid "For example: M.A. or Ph.D."
+msgstr "برای نمونه: کارشناسی ارشد (در انگلیسی: M.A.)"
+
+#: resume/models.py
+msgid "field of study"
+msgstr "رشته"
+
+#: resume/models.py
+msgid "university"
+msgstr "دانشگاه"
+
+#: resume/models.py
+msgid "faculty"
+msgstr "دانشکده"
+
+#: resume/models.py
+msgid "thesis title"
+msgstr "عنوان پایان‌نامه"
+
+#: resume/models.py
+msgid "education item"
+msgstr "سابقهٔ تحصیلی"
+
+#: resume/models.py
+msgid "education"
+msgstr "تحصیلات"
+
+#: resume/models.py
+#, python-format
+msgid "%(degree)s in %(field)s"
+msgstr "%(degree)s %(field)s"
+
+#: resume/models.py
+msgid "certificate name"
+msgstr "نام مدرک"
+
+#: resume/models.py
+msgid "institution"
+msgstr "مؤسسه"
+
+#: resume/models.py
+msgid "certificate"
+msgstr "مدرک"
+
+#: resume/models.py
+msgid "certificates"
+msgstr "مدرک‌ها و گواهی‌ها"
+
+#: resume/models.py
+msgid "Work"
+msgstr "کاری"
+
+#: resume/models.py
+msgid "Teaching"
+msgstr "تدریس"
+
+#: resume/models.py
+msgid "type"
+msgstr "نوع"
+
+#: resume/models.py
+msgid "job title"
+msgstr "عنوان شغل"
+
+#: resume/models.py
+msgid "workplace"
+msgstr "محل کار"
+
+#: resume/models.py
+msgid "short description"
+msgstr "توضیح کوتاه"
+
+#: resume/models.py
+msgid "work or teaching item"
+msgstr "سابقهٔ کاری یا تدریس"
+
+#: resume/models.py
+msgid "work and teaching"
+msgstr "سوابق کاری و تدریس"
+
+#: resume/models.py
+msgid "Skill"
+msgstr "مهارت"
+
+#: resume/models.py templates/components/language_switch.html
+msgid "Language"
+msgstr "زبان"
+
+#: resume/models.py
+msgid "Reading knowledge"
+msgstr "توانایی خواندن متن"
+
+#: resume/models.py
+msgid "Basic"
+msgstr "مقدماتی"
+
+#: resume/models.py
+msgid "Intermediate"
+msgstr "متوسط"
+
+#: resume/models.py
+msgid "Advanced"
+msgstr "پیشرفته"
+
+#: resume/models.py
+msgid "Native"
+msgstr "زبان مادری"
+
+#: resume/models.py
+msgid "skill or language"
+msgstr "مهارت یا زبان"
+
+#: resume/models.py
+msgid "Write a name such as Praat in both languages, even if it is the same."
+msgstr "نامی مثل Praat را در هر دو زبان بنویسید، حتی اگر یکسان است."
+
+#: resume/models.py
+msgid "level"
+msgstr "سطح"
+
+#: resume/models.py
+msgid "Only for languages. You can leave it empty."
+msgstr "فقط برای زبان‌هاست و می‌تواند خالی بماند."
+
+#: resume/models.py
+msgid "skills and languages"
+msgstr "مهارت‌ها و زبان‌ها"
+
+#: resume/models.py
+msgid "Only a language has a level. Leave this empty for a skill."
+msgstr "فقط زبان‌ها سطح دارند. برای مهارت، این را خالی بگذارید."
+
+#: resume/models.py
+msgid "award title"
+msgstr "عنوان جایزه"
+
+#: resume/models.py
+msgid "awarding body"
+msgstr "اهداکننده"
+
+#: resume/models.py
+msgid "award"
+msgstr "جایزه"
+
+#: resume/models.py
+msgid "awards"
+msgstr "جایزه‌ها و افتخارها"
+
+#: resume/models.py
+msgid "talk title"
+msgstr "عنوان سخنرانی"
+
+#: resume/models.py
+msgid "event or conference"
+msgstr "رویداد یا کنفرانس"
+
+#: resume/models.py
+msgid "location"
+msgstr "محل برگزاری"
+
+#: resume/models.py
+msgid "For example the city."
+msgstr "برای نمونه، نام شهر."
+
+#: resume/models.py
+msgid "Jalali month"
+msgstr "ماه شمسی"
+
+#: resume/models.py
+msgid "Leave both months empty to show only the year."
+msgstr "اگر هر دو ماه خالی باشند، فقط سال نمایش داده می‌شود."
+
+#: resume/models.py
+msgid "Gregorian month"
+msgstr "ماه میلادی"
+
+#: resume/models.py
+msgid "link of the event"
+msgstr "پیوند صفحهٔ رویداد"
+
+#: resume/models.py
+msgid "talk"
+msgstr "سخنرانی"
+
+#: resume/models.py
+msgid "conferences and talks"
+msgstr "کنفرانس‌ها و سخنرانی‌ها"
+
+#: resume/models.py
+msgid "Choose the month in both calendars, or in none."
+msgstr "ماه را یا در هر دو تقویم انتخاب کنید یا در هیچ‌کدام."
+
+#: resume/models.py
+msgid ""
+"The two months do not match. Check the month and the year in both calendars."
+msgstr "این دو ماه با هم نمی‌خوانند. ماه و سال را در هر دو تقویم بررسی کنید."
 
 #: templates/404.html
 msgid "Page not found"
@@ -1039,10 +1346,6 @@ msgstr "فرمول، قابل پیمایش"
 #: templates/components/content_assets.html
 msgid "Diagram, can be scrolled"
 msgstr "نمودار، قابل پیمایش"
-
-#: templates/components/language_switch.html
-msgid "Language"
-msgstr "زبان"
 
 #: templates/components/language_switch.html
 msgctxt "short name of a language"
