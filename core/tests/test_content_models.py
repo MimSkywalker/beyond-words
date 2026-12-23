@@ -222,3 +222,16 @@ def test_admin_warns_when_a_published_address_changes(fateme, status, slug, warn
     assert (warning in page) is warned
     article.refresh_from_db()
     assert article.slug == slug
+
+
+@pytest.mark.parametrize("language", ["fa", "en"])
+def test_scroll_boxes_have_a_name_in_the_language_of_the_page(language):
+    with translation.override(language):
+        page = render_to_string("components/content_assets.html", {})
+    for key, name in [
+        ("table", "Table, can be scrolled"),
+        ("code", "Code, can be scrolled"),
+        ("formula", "Formula, can be scrolled"),
+        ("diagram", "Diagram, can be scrolled"),
+    ]:
+        assert f'data-{key}="{fa(name) if language == "fa" else name}"' in page

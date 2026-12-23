@@ -1,13 +1,14 @@
 {% comment %}
-  The scripts that draw formulas and diagrams. Give it has_math and has_mermaid,
-  so that a page without them downloads nothing.
+  The scripts of a text: its scroll boxes, formulas and diagrams. Give it has_math and
+  has_mermaid, so that a page without them does not download the last two.
 {% endcomment %}
-{% load content static %}
+{% load content i18n static %}
 {% if has_math %}
   <link rel="stylesheet" href="{% static 'vendor/katex/katex.min.css' %}">
   <script src="{% static 'vendor/katex/katex.min.js' %}" defer></script>
   <script src="{% static 'js/content-math.js' %}" defer></script>
 {% endif %}
+<script src="{% static 'js/scroll-boxes.js' %}" data-table="{% translate 'Table, can be scrolled' %}" data-code="{% translate 'Code, can be scrolled' %}" data-formula="{% translate 'Formula, can be scrolled' %}" data-diagram="{% translate 'Diagram, can be scrolled' %}" defer></script>
 {% if has_mermaid %}
   {# A diagram can name a picture or a style on another site. The browser must not load it. #}
   {% media_source as media %}

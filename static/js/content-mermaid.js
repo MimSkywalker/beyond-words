@@ -112,12 +112,16 @@ async function draw() {
       }
     } catch (error) {
       // The source stays visible, so that Fateme can find the mistake.
+      const code = document.createElement("code");
+      code.textContent = source.textContent;
+      source.replaceChildren(code);
       source.classList.add("mermaid-error");
       console.warn(error);
     }
   }
   workbench.remove();
   document.documentElement.dataset.diagrams = "ready";
+  document.dispatchEvent(new Event("diagrams-ready"));
 }
 
 draw();

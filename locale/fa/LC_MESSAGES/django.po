@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 12:14+0330\n"
+"POT-Creation-Date: 2026-12-23 15:11+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1023,6 +1023,22 @@ msgstr "ایمیل"
 #: templates/components/contact_icons.html
 msgid "Phone"
 msgstr "تلفن"
+
+#: templates/components/content_assets.html
+msgid "Table, can be scrolled"
+msgstr "جدول، قابل پیمایش"
+
+#: templates/components/content_assets.html
+msgid "Code, can be scrolled"
+msgstr "کد، قابل پیمایش"
+
+#: templates/components/content_assets.html
+msgid "Formula, can be scrolled"
+msgstr "فرمول، قابل پیمایش"
+
+#: templates/components/content_assets.html
+msgid "Diagram, can be scrolled"
+msgstr "نمودار، قابل پیمایش"
 
 #: templates/components/language_switch.html
 msgid "Language"
