@@ -104,5 +104,7 @@ def test_text(watched_page, live_server, monkeypatch, width, language, label):
     image = page.locator("figure img")
     image.scroll_into_view_if_needed()
     expect(image).to_have_js_property("naturalWidth", 800)
+    # The file can be right while its place on the page is tiny.
+    assert image.bounding_box()["width"] == page.locator("figure").bounding_box()["width"]
     expect(page.locator(".katex-display")).to_have_count(1)
     check_snapshot(page.locator("main > article"), f"text-{language}-{width}")

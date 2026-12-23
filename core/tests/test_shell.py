@@ -164,14 +164,16 @@ def test_buttons():
 
 
 @pytest.mark.django_db
-def test_card_of_an_item():
+def test_card_of_an_item(monkeypatch):
     article = ArticleFactory(translated=True, summary_en="Short", title_en="Syntax")
     with translation.override("en"):
         article.refresh_from_db()
         article.get_absolute_url = lambda: "/en/syntax/"
         plain = render_to_string("components/content_card.html", {"item": article})
         article.cover = "covers/a.png"
-        type(article.cover).width = type(article.cover).height = 10
+        # The file does not exist, so its size cannot be read. The class is shared by all images.
+        for side in ("width", "height"):
+            monkeypatch.setattr(type(article.cover), side, 10)
         full = render_to_string("components/content_card.html", {"item": article, "label": "Sound"})
     assert get_text(plain) == "Syntax Short December 9, 2026 1 min read"
     assert "<img" not in plain

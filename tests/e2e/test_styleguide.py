@@ -24,10 +24,13 @@ def test_sample_page(watched_page, live_server, width, language, assert_no_green
     expect(article.locator(".math-block .katex")).to_have_count(1)
     images = article.locator("figure img")
     expect(images).to_have_count(3)
-    for image in images.all():
+    column = article.locator("figure").first.bounding_box()["width"]
+    # Two images have a width in the text, such as ![[name|420]]. The last one has its own width.
+    for image, wanted in zip(images.all(), [420, 360, 800], strict=True):
         image.scroll_into_view_if_needed()
         expect(image).to_have_js_property("complete", True)
         assert image.evaluate("image => image.naturalWidth") == 800
+        assert image.bounding_box()["width"] == min(wanted, column)
     assert_no_green(page)
     # The components: every color of the palette is really there.
     swatches = page.locator("[data-components] li > span")
