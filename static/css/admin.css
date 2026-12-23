@@ -126,3 +126,11 @@ nav > a.active {
 .copy-code button:focus-visible {
   border-color: var(--color-primary-600);
 }
+
+/*
+ * The hidden numbers behind the drag handles of a list. Unfold hides their heading
+ * only when the columns of the list can be sorted.
+ */
+[data-ordering-field="order"] th.column-order {
+  display: none;
+}

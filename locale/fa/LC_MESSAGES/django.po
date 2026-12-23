@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 21:19+0330\n"
+"POT-Creation-Date: 2026-12-23 21:25+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -13,12 +13,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: config/settings/base.py templates/components/language_switch.html
-#: templates/core/styleguide.html
+#: config/settings/base.py resume/admin.py
+#: templates/components/language_switch.html templates/core/styleguide.html
 msgid "Persian"
 msgstr "فارسی"
 
-#: config/settings/base.py templates/core/styleguide.html
+#: config/settings/base.py resume/admin.py templates/core/styleguide.html
 msgid "English"
 msgstr "انگلیسی"
 
@@ -978,7 +978,8 @@ msgstr "این فایل PDF نیست."
 
 #: core/validators.py
 msgid "This PDF file is not complete. Save it again and upload the new file."
-msgstr "این فایل PDF کامل نیست. دوباره آن را ذخیره کنید و فایل تازه را بارگذاری کنید."
+msgstr ""
+"این فایل PDF کامل نیست. دوباره آن را ذخیره کنید و فایل تازه را بارگذاری کنید."
 
 #: core/wikilinks.py
 #, python-brace-format
@@ -992,6 +993,31 @@ msgstr ""
 #: journal/apps.py
 msgid "Linguistics Journal"
 msgstr "نشریهٔ زبان‌شناسی"
+
+#: resume/admin.py
+#, python-format
+msgid "The English page shows this item when these are filled in: %s"
+msgstr "این مورد وقتی در صفحهٔ انگلیسی می‌آید که این‌ها پر شده باشند: %s"
+
+#: resume/admin.py
+msgid ", "
+msgstr "، "
+
+#: resume/admin.py
+msgid "Details"
+msgstr "جزئیات"
+
+#: resume/admin.py
+msgid "in the English section"
+msgstr "در بخش انگلیسی"
+
+#: resume/admin.py
+msgid "date"
+msgstr "تاریخ"
+
+#: resume/admin.py
+msgid "degree and field of study"
+msgstr "مقطع و رشته"
 
 #: resume/models.py
 msgid "introduction"
@@ -1037,7 +1063,9 @@ msgstr "ترتیب"
 msgid ""
 "The two years do not match. The Gregorian year is 621 or 622 more than the "
 "Jalali one."
-msgstr "این دو سال با هم نمی‌خوانند. سال میلادی باید ۶۲۱ یا ۶۲۲ سال بیشتر از سال شمسی باشد."
+msgstr ""
+"این دو سال با هم نمی‌خوانند. سال میلادی باید ۶۲۱ یا ۶۲۲ سال بیشتر از سال شمسی "
+"باشد."
 
 #: resume/models.py
 msgid "Jalali year"
@@ -1453,3 +1481,9 @@ msgstr "متنی را از Obsidian اینجا بچسبانید. در این ص�
 #: templates/core/styleguide.html
 msgid "Log in to the admin to try the editors."
 msgstr "برای امتحان کردن ویرایشگرها وارد بخش مدیریت شوید."
+
+#: templates/resume/admin_order_hint.html
+msgid ""
+"To change the order, drag a row by the handle at its start, then press "
+"“Save”."
+msgstr "برای تغییر ترتیب، هر ردیف را از دستگیرهٔ ابتدای آن بکشید و جابه‌جا کنید، بعد دکمهٔ «ذخیره» را بزنید."

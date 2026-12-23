@@ -93,8 +93,27 @@ class UpdateLinksMixin:
         return HttpResponse(headers={"HX-Redirect": url})
 
 
+class SingleRowMixin:
+    """For a model with only one row: no list, no second row, and no deleting."""
+
+    def has_add_permission(self, request):
+        return super().has_add_permission(request) and not self.model.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def changelist_view(self, request, extra_context=None):
+        """Open the form directly, because a list with one row is useless."""
+        name = f"admin:{self.opts.app_label}_{self.opts.model_name}"
+        if self.model.objects.exists():
+            return redirect(f"{name}_change", 1)
+        return redirect(f"{name}_add")
+
+
 @admin.register(SiteSettings)
-class SiteSettingsAdmin(UpdateLinksMixin, LanguageLabelsMixin, ModelAdmin, TranslationAdmin):
+class SiteSettingsAdmin(
+    SingleRowMixin, UpdateLinksMixin, LanguageLabelsMixin, ModelAdmin, TranslationAdmin
+):
     menu_icon = "tune"
     link_fields = [section.flag for section in SECTIONS if section.flag]
     # A link typed without "https://" gets it, instead of the old "http://".
@@ -129,18 +148,6 @@ class SiteSettingsAdmin(UpdateLinksMixin, LanguageLabelsMixin, ModelAdmin, Trans
             },
         ),
     ]
-
-    def has_add_permission(self, request):
-        return super().has_add_permission(request) and not SiteSettings.objects.exists()
-
-    def has_delete_permission(self, request, obj=None):
-        return False
-
-    def changelist_view(self, request, extra_context=None):
-        """Open the form directly, because a list with one row is useless."""
-        if SiteSettings.objects.exists():
-            return redirect("admin:core_sitesettings_change", 1)
-        return redirect("admin:core_sitesettings_add")
 
 
 class MediaImageForm(forms.ModelForm):
