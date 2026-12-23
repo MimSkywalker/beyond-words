@@ -1,0 +1,37 @@
+{% load i18n %}
+{% comment %}
+  A syntax tree with one lost branch, on the outer side of the page. English shows it mirrored,
+  and only the question mark is turned back. The big circle may leave the drawing.
+{% endcomment %}
+<svg viewBox="0 0 700 640" fill="none" stroke-width="2" class="block w-full overflow-visible ltr:-scale-x-100" aria-hidden="true" data-drawing>
+  <path d="M120 640V328.5a177.5 177.5 0 0 1 355 0V640Z" class="fill-bg" />
+  <path d="M0 359a281 281 0 0 1 281 281H0Z" class="fill-peach" />
+  <path d="M0 456a184.5 184.5 0 0 1 184.5 184A184.5 184.5 0 0 1 0 456Z" class="fill-gray" />
+  <g class="stroke-orange">
+    <path d="M0 299a341 341 0 0 1 341 341" opacity=".7" />
+    <g opacity=".6">
+      <circle cx="113" cy="227" r="36" />
+      <circle cx="113" cy="227" r="50.5" />
+      <circle cx="113" cy="227" r="65" />
+    </g>
+    <circle cx="296" cy="292" r="395" stroke-width="2.5" />
+  </g>
+  <path d="M331 213 209 330 139 453 98.5 544M139 453 177.5 544M209 330 273.5 453 235 544M273.5 453 314.5 544M331 213 453.5 330 391 453 355 544M391 453 430 544" class="stroke-text" />
+  <path d="M453.5 330 505 418" stroke-dasharray="8 5" class="stroke-orange" />
+  <g class="fill-bg stroke-text">
+    <circle cx="331" cy="213" r="13" />
+    <circle cx="209" cy="330" r="13" />
+    <circle cx="453.5" cy="330" r="13" />
+    <circle cx="139" cy="453" r="11" />
+    <circle cx="273.5" cy="453" r="11" />
+    <circle cx="391" cy="453" r="11" />
+    <circle cx="98.5" cy="544" r="7.25" />
+    <circle cx="177.5" cy="544" r="7.25" />
+    <circle cx="235" cy="544" r="7.25" />
+    <circle cx="314.5" cy="544" r="7.25" />
+    <circle cx="355" cy="544" r="7.25" />
+    <circle cx="430" cy="544" r="7.25" />
+  </g>
+  <circle cx="523" cy="453" r="36.25" stroke-width="2.5" stroke-dasharray="8.4 5" class="fill-bg stroke-orange" />
+  <text x="523" y="464" text-anchor="middle" font-size="33" font-weight="700" class="origin-center fill-text [transform-box:fill-box] ltr:-scale-x-100">{% translate "?" context "lost branch of the tree" %}</text>
+</svg>

@@ -1,7 +1,9 @@
 """Demo data of the core app. The contact details are fake, because this repository is public."""
 
 import math
+from datetime import UTC, datetime
 from io import BytesIO
+from types import SimpleNamespace
 
 from django.core.files.base import ContentFile
 from PIL import Image, ImageDraw
@@ -65,6 +67,38 @@ IMAGES = {
         "alt_fa": "شکل موج صوتی با دو بخش بلندتر",
     },
 }
+
+
+# For the styleguide only. These are not saved anywhere.
+CARDS = {
+    "fa": [
+        ("آواشناسی", "واکه‌های فارسی", "شش واکهٔ فارسی و جای هر کدام در دهان، با چند نمونه."),
+        ("نحو", "درخت جمله را چطور بکشیم؟", "از گروه اسمی تا گروه فعلی، قدم به قدم."),
+        ("", "معنا و کاربرد", "یک جمله در دو موقعیت، دو معنای متفاوت دارد."),
+    ],
+    "en": [
+        ("Phonetics", "The vowels of Persian", "Six vowels and the place of each in the mouth."),
+        ("Syntax", "How to draw a tree", "From noun phrase to verb phrase, step by step."),
+        ("", "Meaning and use", "One sentence can mean two things in two situations."),
+    ],
+}
+
+
+def sample_cards(language):
+    """Return three cards. The first two have a picture if the demo images are there."""
+    covers = [MediaImage.objects.with_name(name) for name in list(IMAGES)[:2]]
+    return [
+        SimpleNamespace(
+            label=label,
+            title=title,
+            summary=summary,
+            cover=cover and cover.image,
+            published_at=datetime(2026, 12, 9, 12, tzinfo=UTC),
+            reading_time=8,
+            get_absolute_url="#",
+        )
+        for (label, title, summary), cover in zip(CARDS[language], [*covers, None], strict=True)
+    ]
 
 
 def draw_vowels(draw):

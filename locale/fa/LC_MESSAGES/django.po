@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 21:53+0330\n"
+"POT-Creation-Date: 2026-12-23 12:14+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -985,16 +985,28 @@ msgid "Page not found"
 msgstr "صفحه پیدا نشد"
 
 #: templates/404.html
-msgid "This page was not found."
-msgstr "این صفحه پیدا نشد."
+msgid "This page was <em>not found</em>."
+msgstr "این صفحه <em>پیدا</em> نشد."
 
 #: templates/404.html
 msgid "The address may have changed or been typed wrong."
 msgstr "شاید نشانی عوض شده یا اشتباه نوشته شده باشد."
 
+#: templates/404.html
+msgid "Continue from the homepage, or see the lessons."
+msgstr "از صفحهٔ اول ادامه دهید یا مطالب آموزشی را ببینید."
+
+#: templates/404.html
+msgid "Continue from the homepage."
+msgstr "از صفحهٔ اول ادامه دهید."
+
 #: templates/404.html templates/500.html
 msgid "Back to the homepage"
 msgstr "بازگشت به صفحهٔ اول"
+
+#: templates/404.html
+msgid "Lessons"
+msgstr "مطالب آموزشی"
 
 #: templates/500.html
 msgid "Something went wrong"
@@ -1020,6 +1032,11 @@ msgstr "زبان"
 msgctxt "short name of a language"
 msgid "FA"
 msgstr "فا"
+
+#: templates/components/not_found_drawing.html
+msgctxt "lost branch of the tree"
+msgid "?"
+msgstr "؟"
 
 #: templates/components/site_footer.html
 msgid "Footer menu"
@@ -1053,6 +1070,50 @@ msgstr "این بخش در حال آماده‌سازی است."
 #: templates/core/styleguide.html
 msgid "Styleguide"
 msgstr "راهنمای ظاهر متن"
+
+#: templates/core/styleguide.html
+msgid "Shared components"
+msgstr "اجزای مشترک"
+
+#: templates/core/styleguide.html
+msgid "Palette"
+msgstr "پالت رنگ"
+
+#: templates/core/styleguide.html
+msgid "Titles"
+msgstr "تیترها"
+
+#: templates/core/styleguide.html
+msgid "Title of a page"
+msgstr "تیتر یک صفحه"
+
+#: templates/core/styleguide.html
+msgid "Title of a section"
+msgstr "تیتر یک بخش"
+
+#: templates/core/styleguide.html
+msgid "Buttons and labels"
+msgstr "دکمه‌ها و برچسب‌ها"
+
+#: templates/core/styleguide.html
+msgid "Main button"
+msgstr "دکمهٔ اصلی"
+
+#: templates/core/styleguide.html
+msgid "Second button"
+msgstr "دکمهٔ دوم"
+
+#: templates/core/styleguide.html
+msgid "Topic"
+msgstr "موضوع"
+
+#: templates/core/styleguide.html
+msgid "Cards"
+msgstr "کارت‌ها"
+
+#: templates/core/styleguide.html
+msgid "Sample text"
+msgstr "متن نمونه"
 
 #: templates/core/styleguide.html
 msgid "words"

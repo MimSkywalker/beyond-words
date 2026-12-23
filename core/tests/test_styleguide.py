@@ -2,7 +2,7 @@ import pytest
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
 
-from core.styleguide import read_sample
+from core.styleguide import PALETTE, read_sample
 from tests.utils import fa
 
 pytestmark = pytest.mark.django_db
@@ -50,11 +50,32 @@ def test_sample_shows_every_feature_without_warnings(client, demo_images, langua
         'href="https://example.com"',
         'content="noindex"',
         "data-level=",
+        'class="quote-source"',
+        "\u2066",
     ]:
         assert piece in html, piece
     # Hidden parts, and signs that must never reach the visitor.
     for piece in ["%%", "[[", "note: this part", "<h5>"]:
         assert piece not in html, piece
+
+
+@pytest.mark.parametrize("language", ["fa", "en"])
+def test_page_shows_every_shared_component(client, demo_images, settings, language):
+    html = client.get(URLS[language]).content.decode()
+    components = html[html.index("data-components") : html.index("data-counts")]
+    styles = (settings.BASE_DIR / "static/css/site.css").read_text()
+    for name in PALETTE:
+        assert f"bg-{name}" in components
+        assert f".bg-{name}{{" in styles
+    for piece in ["section-title-large", "button-primary", "button-outline", 'class="label"']:
+        assert piece in components, piece
+    assert components.count('<article class="card') == 3
+    assert components.count("<img") == 2
+
+
+def test_cards_need_no_demo_images(client):
+    html = client.get(URLS["fa"]).content.decode()
+    assert html.count('<article class="card') == 3
 
 
 def test_image_without_english_texts_shows_no_persian_caption(client, demo_images):

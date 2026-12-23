@@ -6,11 +6,13 @@ from django.urls import reverse
 from django.utils.translation import get_language
 from django.views.generic import TemplateView
 
+from .demo import sample_cards
 from .editor import MarkdownEditorWidget
 from .finder import SiteFinder
 from .markdown import render_markdown
 
 SAMPLES = settings.BASE_DIR / "core/demo_data"
+PALETTE = ["gray", "peach", "orange", "bg", "text", "card", "border"]
 
 
 def read_sample(language):
@@ -31,6 +33,8 @@ class StyleguideView(TemplateView):
         language, user = get_language(), self.request.user
         context = super().get_context_data(
             result=render_markdown(read_sample(language), language, SiteFinder()),
+            palette=PALETTE,
+            cards=sample_cards(language),
             login_url=f"{reverse('admin:login')}?next={self.request.path}",
             **kwargs,
         )

@@ -1,10 +1,16 @@
+import re
+
 import pytest
+from django.template.loader import get_template
+from django.utils.translation import override
 from playwright.sync_api import expect
 
 from core.models import SiteSettings
 from tests.utils import fa
 
 pytestmark = pytest.mark.e2e
+
+OUTLINE = "2px solid rgb(68, 68, 65)"
 
 
 def open_menu(page, width):
@@ -55,16 +61,55 @@ def test_home_page_and_language_switch(watched_page, live_server, width):
 
 
 @pytest.mark.parametrize("language", ["fa", "en"])
-def test_not_found_page(page, live_server, width, language):
+def test_not_found_page(page, live_server, width, language, assert_no_green):
+    SiteSettings(show_school=True).save()
     response = page.goto(f"{live_server.url}/{language}/unknown/", wait_until="networkidle")
     assert response.status == 404
-    message = "This page was not found."
-    expect(page.get_by_role("heading", level=1)).to_have_text(
-        fa(message) if language == "fa" else message
-    )
-    assert page.evaluate("document.documentElement.scrollWidth") <= width
+    message = "This page was <em>not found</em>."
+    title = fa(message) if language == "fa" else message
+    expect(page.get_by_role("heading", level=1)).to_have_text(re.sub("<.*?>", "", title))
+    for size in [320, 768, 1024, 1280, 1920, width]:
+        page.set_viewport_size({"width": size, "height": 900})
+        assert page.evaluate("document.documentElement.scrollWidth") <= size
+
+    # The drawing is mirrored in English, but the question mark in it is not.
+    for part in ["[data-drawing]", "[data-drawing] text"]:
+        expect(page.locator(part)).to_have_css("scale", "none" if language == "fa" else "-1 1")
+
+    # The big circle never runs through the buttons, except beside them on a wide screen.
+    page.set_viewport_size({"width": 390, "height": 900})
+    circle = page.locator("[data-drawing] circle[r='395']").bounding_box()
+    button = page.locator("main .button").last.bounding_box()
+    assert circle["y"] > button["y"] + button["height"]
+
+    # Every button can be reached with the keyboard and shows it.
+    page.locator("main .button").first.focus()
+    page.keyboard.press("Shift+Tab")
+    page.keyboard.press("Tab")
+    for button in page.locator("main .button").all():
+        expect(button).to_be_focused()
+        expect(button).to_have_css("outline", OUTLINE)
+        page.keyboard.press("Tab")
+    assert_no_green(page)
 
     home = "Back to the homepage"
     page.get_by_role("link", name=fa(home) if language == "fa" else home).click()
     expect(page).to_have_url(f"{live_server.url}/{language}/")
     page.wait_for_load_state("networkidle")
+
+
+@pytest.mark.parametrize("language", ["fa", "en"])
+def test_server_error_page(page, width, language, assert_no_green):
+    requests = []
+    page.on("request", lambda request: requests.append(request.url))
+    with override(language):
+        page.set_content(get_template("500.html").render())
+    for size in [320, 768, 1024, width]:
+        page.set_viewport_size({"width": size, "height": 900})
+        assert page.evaluate("document.documentElement.scrollWidth") <= size
+    assert_no_green(page)
+    page.keyboard.press("Tab")
+    link = page.get_by_role("link")
+    expect(link).to_be_focused()
+    expect(link).to_have_css("outline", OUTLINE)
+    assert requests == []

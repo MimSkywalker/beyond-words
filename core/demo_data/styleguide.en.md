@@ -7,7 +7,7 @@ This line starts after a single Enter.
 
 ## Phonetics and phonology
 
-The phoneme /tʰ/ is aspirated, and [ˈsɪntæks] is the pronunciation of "syntax". In English, /pʰ/ and /p/ are not two phonemes.[^phoneme] Tags look like this: #phonetics #english
+The phoneme /tʰ/ is aspirated, and [ˈsɪntæks] is the pronunciation of "syntax". In English, /pʰ/ and /p/ are not two phonemes.[^phoneme] The rule /d/ → ∅ / V__V drops a sound between two vowels. Tags look like this: #phonetics #english
 
 [^phoneme]: No pair of words differs only in aspiration.
 
@@ -20,6 +20,13 @@ The phoneme /tʰ/ is aspirated, and [ˈsɪntæks] is the pronunciation of "synta
 | /iː/ | front | see |
 | /ɑː/ | back | father |
 | /æ/ | front | cat |
+
+A wide table moves inside its own box:
+
+| Language | Family | Branch | Word order | Case | Gender | Script | Example |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Persian | Indo-European | Iranian | subject, object, verb | no | no | Persian | ketâb râ xândam |
+| Arabic | Afro-Asiatic | Semitic | verb, subject, object | yes | yes | Arabic | qaraʾtu l-kitāb |
 
 ## Syntax
 
@@ -35,6 +42,7 @@ A sentence is made of phrases:
 - [ ] Draw a tree
 
 > Language is a system of signs that express ideas.
+> -- Ferdinand de Saussure, *Course in General Linguistics*
 
 ```mermaid
 flowchart TD
@@ -74,6 +82,7 @@ $$
 ```python
 words = text.split()
 print(len(words))
+print("واژه")
 ```
 
 ![[demo-waveform.png]]

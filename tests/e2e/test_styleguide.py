@@ -29,8 +29,16 @@ def test_sample_page(watched_page, live_server, width, language, assert_no_green
         expect(image).to_have_js_property("complete", True)
         assert image.evaluate("image => image.naturalWidth") == 800
     assert_no_green(page)
-    # Nothing on the page is wider than the screen.
-    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    # The components: every color of the palette is really there.
+    swatches = page.locator("[data-components] li > span")
+    colors = swatches.evaluate_all("all => all.map(e => getComputedStyle(e).backgroundColor)")
+    assert len(set(colors)) == 7
+    # Nothing on the page is wider than the screen, and the wide table moves in its own box.
+    for size in [320, 768, 1024, width]:
+        page.set_viewport_size({"width": size, "height": 900})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        if size == 320:
+            assert article.locator(".table-box").last.evaluate("e => e.scrollWidth > e.clientWidth")
 
 
 def test_editors_with_live_preview(admin_page, live_server, width, assert_no_green):

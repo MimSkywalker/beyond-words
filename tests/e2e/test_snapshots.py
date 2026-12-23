@@ -54,6 +54,25 @@ def test_open_menu(watched_page, live_server, language):
     check_snapshot(page, f"menu-{language}-390")
 
 
+@pytest.mark.parametrize("language", ["fa", "en"])
+def test_not_found_page(page, live_server, width, language):
+    page.goto(f"{live_server.url}/{language}/unknown/", wait_until="networkidle")
+    check_snapshot(page.locator("main"), f"404-{language}-{width}")
+
+
+@pytest.mark.usefixtures("uploaded_files")
+@pytest.mark.parametrize("language", ["fa", "en"])
+def test_shared_components(watched_page, live_server, width, language):
+    page = watched_page
+    page.goto(f"{live_server.url}/{language}/dev/styleguide/", wait_until="networkidle")
+    page.wait_for_function("document.documentElement.dataset.diagrams === 'ready'")
+    components = page.locator("[data-components]")
+    for image in components.locator("img").all():
+        image.scroll_into_view_if_needed()
+        expect(image).to_have_js_property("naturalWidth", 800)
+    check_snapshot(components, f"components-{language}-{width}")
+
+
 @pytest.mark.urls("tests.testapp.root_urls")
 @pytest.mark.usefixtures("uploaded_files")
 @pytest.mark.parametrize(
