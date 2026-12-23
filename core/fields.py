@@ -6,7 +6,10 @@ from .images import prepare_upload
 
 class PreparedImageFieldFile(ImageFieldFile):
     def save(self, name, content, save=True):
-        super().save(name, prepare_upload(content), save)
+        content = prepare_upload(content)
+        # Without a name, Django does not store the width and height of the image.
+        content.name = content.name or name
+        super().save(name, content, save)
 
 
 class PreparedImageField(models.ImageField):

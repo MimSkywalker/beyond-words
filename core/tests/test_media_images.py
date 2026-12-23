@@ -3,6 +3,7 @@ from io import BytesIO
 import pytest
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
+from django.core.files.base import ContentFile
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import IntegrityError
 from django.urls import reverse
@@ -52,6 +53,36 @@ def test_size_is_the_size_of_the_prepared_file():
     image.save()
     image.refresh_from_db()
     assert (image.width, image.height, image.name) == (2000, 2000, "wave.png")
+
+
+def stored_size(image):
+    """Read the columns themselves. Loading the image fills an empty size again from the file."""
+    return MediaImage.objects.filter(pk=image.pk).values_list("width", "height").get()
+
+
+@pytest.mark.parametrize(
+    ("size", "stored"), [((80, 40), (80, 40)), ((3000, 1500), (2000, 1000))], ids=["small", "large"]
+)
+def test_size_is_stored_in_the_database(size, stored):
+    image = add_image(size=size)
+    assert stored_size(image) == stored
+
+    # Replace it with a large image, then with a small one.
+    image.image = upload(size=(2400, 2400))
+    image.save()
+    assert stored_size(image) == (2000, 2000)
+    image.image = upload(size=(60, 30))
+    image.save()
+    assert stored_size(image) == (60, 30)
+
+
+@pytest.mark.parametrize(
+    ("size", "stored"), [((80, 40), (80, 40)), ((3000, 1500), (2000, 1000))], ids=["small", "large"]
+)
+def test_size_of_a_file_without_a_name_is_stored(size, stored):
+    image = MediaImage(name="wave.png")
+    image.image.save("wave.png", ContentFile(upload(size=size).read()))
+    assert stored_size(image) == stored
 
 
 def test_two_images_cannot_have_the_same_name():
