@@ -1,126 +1,150 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n icons %}
 {% comment %}
-  Only the structure. The look comes from design/phase-2 in the frontend part.
-  A section with no items to show is not rendered, and neither is its heading.
+  A section with no items to show is not rendered, and neither are its title and its line.
+  "wide" is a wide screen or paper: see assets/css/input.css.
 {% endcomment %}
 
 {% block title %}{{ section.label }} | {{ site.display_name }}{% endblock %}
 
+{% block main_class %}flex-1 wrap-anywhere{% endblock %}
+
 {% block content %}
-  {% include "components/section_title.html" with title=section.label level=1 only %}
-  {% if site.photo %}
-    <img src="{{ site.photo.url }}" alt="{{ site.display_name }}" width="{{ site.photo.width }}" height="{{ site.photo.height }}" class="mt-8 h-auto w-60 rounded-xl">
-  {% else %}
-    <p aria-hidden="true" data-initial>{{ site.display_name|first }}</p>
-  {% endif %}
-  {% if profile.intro %}<div data-intro>{{ profile.intro|linebreaks }}</div>{% endif %}
-  {% if pdf_file %}
-    <p>
-      <a href="{{ pdf_file.url }}" hreflang="{{ pdf_language }}" download data-pdf>
-        {% if pdf_language == LANGUAGE_CODE %}{% translate "Download résumé (PDF)" %}{% else %}{% translate "Download résumé (PDF, in Persian)" %}{% endif %}
-      </a>
-    </p>
-  {% endif %}
+  <div class="relative overflow-hidden color-band print:overflow-visible print:bg-transparent" data-band>
+    {% include "resume/portrait.html" %}
+    <div class="site-container relative flex flex-col justify-center pt-[54px] pb-8 lg:min-h-100 lg:py-14 print:min-h-[28mm] print:p-0">
+      <div class="lg:me-105 xl:me-100 print:me-[34mm]">
+        <p class="hidden text-[30px] leading-tight font-bold print:block" data-print-name>{{ site.display_name }}</p>
+        <div class="pe-[132px] lg:pe-0">{% include "components/section_title.html" with title=section.label level=1 size="hero" only %}</div>
+        {% if profile.intro %}<div class="mt-13 max-w-190 space-y-3 text-pretty text-[17px] leading-8 lg:mt-5.5 lg:text-[20px] lg:leading-9.5 en:text-[19px] en:lg:text-[23px] print:mt-2 print:leading-7" data-intro>{{ profile.intro|linebreaks }}</div>{% endif %}
+        {% if pdf_file %}
+          {% if pdf_language == LANGUAGE_CODE %}
+            {% translate "Download résumé (PDF)" as pdf_text %}
+          {% else %}
+            {% translate "Download résumé (PDF, in Persian)" as pdf_text %}
+          {% endif %}
+          <div class="mt-6 flex max-sm:*:w-full {% if not profile.intro %}max-lg:mt-14{% endif %} lg:mt-7.5 print:hidden" data-pdf>{% include "components/button.html" with url=pdf_file.url text=pdf_text style="primary" shape="square" download=pdf_language only %}</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
 
-  {% if education %}
-    <section data-section="education">
-      <h2>{% translate "Education" %}</h2>
-      <ul>
-        {% for item in education %}
-          <li>
-            <h3>{{ item.heading }}</h3>
-            <p>{{ item.date_text }}</p>
-            <p>{{ item.university }}{% if item.faculty %}{% translate ", " %}{{ item.faculty }}{% endif %}</p>
-            {% if item.thesis_title %}<p>{% blocktranslate with title=item.thesis_title %}Thesis: {{ title }}{% endblocktranslate %}</p>{% endif %}
-          </li>
-        {% endfor %}
-      </ul>
-    </section>
-  {% endif %}
-
-  {% if certificates %}
-    <section data-section="certificates">
-      <h2>{% translate "Certificates" %}</h2>
-      <ul>
-        {% for item in certificates %}
-          <li>
-            <h3>{{ item.name }}</h3>
-            <p>{{ item.institution }}</p>
-            <p>{{ item.date_text }}</p>
-          </li>
-        {% endfor %}
-      </ul>
-    </section>
-  {% endif %}
-
-  {% if experience %}
-    <section data-section="experience">
-      <h2>{% translate "Work and Teaching" %}</h2>
-      <ul>
-        {% for item in experience %}
-          <li>
-            <h3>{{ item.title }}</h3>
-            {% include "components/label.html" with text=item.get_kind_display only %}
-            <p>{{ item.date_text }}</p>
-            <p>{{ item.place }}</p>
-            {% if item.description %}<div>{{ item.description|linebreaks }}</div>{% endif %}
-          </li>
-        {% endfor %}
-      </ul>
-    </section>
-  {% endif %}
-
-  {% if skills or languages %}
-    <section data-section="skills">
-      <h2>{% translate "Skills and Languages" %}</h2>
-      {% if skills %}
-        <h3>{% translate "Skills" %}</h3>
-        <ul>
-          {% for item in skills %}<li>{{ item.name }}</li>{% endfor %}
-        </ul>
-      {% endif %}
-      {% if languages %}
-        <h3>{% translate "Languages" %}</h3>
-        <ul>
-          {% for item in languages %}
-            <li>{{ item.name }}{% if item.level %} <span>{{ item.get_level_display }}</span>{% endif %}</li>
+  <div class="site-container py-2 lg:py-6 print:p-0" data-sections>
+    {% if education %}
+      {% translate "Education" as title %}
+      <section class="resume-section" data-section="education">
+        <div class="resume-title">{% include "components/section_title.html" with title=title level=2 only %}</div>
+        <ul class="timeline lg:pt-[3px]">
+          {% for item in education %}
+            <li>
+              {% include "resume/item_head.html" with title=item.heading date=item.date_text only %}
+              <p class="resume-line">{{ item.university }}{% if item.faculty %}{% translate ", " %}{{ item.faculty }}{% endif %}</p>
+              {% if item.thesis_title %}<p class="resume-detail">{% blocktranslate with title=item.thesis_title %}Thesis: {{ title }}{% endblocktranslate %}</p>{% endif %}
+            </li>
           {% endfor %}
         </ul>
-      {% endif %}
-    </section>
-  {% endif %}
+      </section>
+    {% endif %}
 
-  {% if awards %}
-    <section data-section="awards">
-      <h2>{% translate "Awards and Honors" %}</h2>
-      <ul>
-        {% for item in awards %}
-          <li>
-            <h3>{{ item.title }}</h3>
-            <p>{{ item.awarding_body }}</p>
-            <p>{{ item.date_text }}</p>
-          </li>
-        {% endfor %}
-      </ul>
-    </section>
-  {% endif %}
+    {% if certificates %}
+      {% translate "Certificates" as title %}
+      <section class="resume-section" data-section="certificates">
+        <div class="resume-title">{% include "components/section_title.html" with title=title level=2 only %}</div>
+        <ul class="grid gap-3 wide:grid-cols-3 lg:gap-6">
+          {% for item in certificates %}
+            <li class="card flex gap-3.5 p-5 wide:flex-col lg:p-6 print:gap-2 print:px-4 print:py-3">
+              {% icon "award" "size-6" %}
+              <div class="flex min-w-0 flex-1 flex-col">
+                <h3 class="text-balance text-[17px] leading-7 font-bold lg:text-[19px] lg:leading-7.5 en:text-[20px] en:font-semibold en:lg:text-[21px]">{{ item.name }}</h3>
+                <div class="mt-1 flex flex-1 justify-between gap-4 text-[15px] leading-7 text-text/85 wide:flex-col lg:mt-2 lg:text-[16px] en:text-[17px] en:lg:text-[18px] print:text-text">
+                  <p class="min-w-0">{{ item.institution }}</p>
+                  <p class="shrink-0 whitespace-nowrap wide:self-end" data-date>{{ item.date_text }}</p>
+                </div>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
 
-  {% if talks %}
-    <section data-section="talks">
-      <h2>{% translate "Conferences and Talks" %}</h2>
-      <ul>
-        {% for item in talks %}
-          <li>
-            <h3>{{ item.title }}</h3>
-            <p>{{ item.date_text }}</p>
-            <p>{{ item.event }}{% if item.location %}{% translate ", " %}{{ item.location }}{% endif %}</p>
-            {% if item.url %}<p><a href="{{ item.url }}">{% translate "View event page" %}</a></p>{% endif %}
-          </li>
-        {% endfor %}
-      </ul>
-    </section>
-  {% endif %}
+    {% if experience %}
+      {% translate "Work and Teaching" as title %}
+      <section class="resume-section" data-section="experience">
+        <div class="resume-title">{% include "components/section_title.html" with title=title level=2 only %}</div>
+        <ul class="timeline lg:pt-[3px]">
+          {% for item in experience %}
+            <li>
+              {% include "resume/item_head.html" with title=item.title label=item.get_kind_display date=item.date_text only %}
+              <p class="resume-line">{{ item.place }}</p>
+              {% if item.description %}<div class="resume-detail">{{ item.description|linebreaks }}</div>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
 
-  {# Phase 7: the section "Selected Publications" and its button "All publications" go here. #}
+    {% if skills or languages %}
+      {% translate "Skills and Languages" as title %}
+      <section class="resume-section" data-section="skills">
+        <div class="resume-title">{% include "components/section_title.html" with title=title level=2 only %}</div>
+        <div class="space-y-7.5 lg:space-y-8.5 lg:pt-[7px] print:space-y-4">
+          {% if skills %}
+            <div>
+              <h3 class="resume-group">{% translate "Skills" %}</h3>
+              <ul class="flex flex-wrap gap-2.5 lg:gap-3">
+                {% for item in skills %}<li class="flex">{% include "components/label.html" with text=item.name only %}</li>{% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+          {% if languages %}
+            <div>
+              <h3 class="resume-group">{% translate "Languages" %}</h3>
+              <ul class="card divide-y divide-border">
+                {% for item in languages %}
+                  <li class="flex min-h-14 items-center justify-between gap-6 px-5 py-2 text-[16px] print:py-1 lg:min-h-15 lg:px-6 lg:text-[17px] en:text-[18px] en:lg:text-[20px] print:min-h-0"><span class="min-w-0 font-bold lg:text-[18px] en:font-semibold en:lg:text-[20px]">{{ item.name }}</span>{% if item.level %} <span class="shrink-0">{{ item.get_level_display }}</span>{% endif %}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if awards %}
+      {% translate "Awards and Honors" as title %}
+      <section class="resume-section" data-section="awards">
+        <div class="resume-title">{% include "components/section_title.html" with title=title level=2 only %}</div>
+        <ul class="divide-y divide-border">
+          {% for item in awards %}
+            <li class="flex gap-3.5 py-4 first:pt-0 last:pb-0 print:py-2.5 print:first:pt-0 print:last:pb-0 lg:gap-4 lg:py-5 lg:first:pt-1">
+              {% icon "medal" "mt-0.5 size-6 lg:mt-1" %}
+              <div class="grid flex-1 grid-cols-[minmax(0,1fr)_auto] gap-x-4 lg:gap-x-6">
+                <h3 class="col-span-2 text-balance text-[18px] leading-7.5 font-bold wide:col-span-1 lg:text-[20px] lg:leading-8 en:text-[20px] en:font-semibold en:lg:text-[23px]">{{ item.title }}</h3>
+                <p class="mt-0.5 text-[15px] leading-7.5 text-text/85 lg:text-[17px] lg:leading-7 en:text-[18px] en:lg:text-[20px] print:text-text">{{ item.awarding_body }}</p>
+                <p class="mt-0.5 text-[15px] leading-7.5 whitespace-nowrap text-text/85 wide:col-start-2 wide:row-start-1 wide:mt-0 lg:text-[16px] lg:leading-8 en:text-[17px] en:lg:text-[18px] print:text-text" data-date>{{ item.date_text }}</p>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    {% if talks %}
+      {% translate "Conferences and Talks" as title %}
+      <section class="resume-section" data-section="talks">
+        <div class="resume-title">{% include "components/section_title.html" with title=title level=2 only %}</div>
+        <ul class="timeline lg:pt-[3px]">
+          {% for item in talks %}
+            <li>
+              {% include "resume/item_head.html" with title=item.title date=item.date_text only %}
+              <p class="resume-line">{{ item.event }}{% if item.location %}{% translate ", " %}{{ item.location }}{% endif %}</p>
+              {% if item.url %}<p class="print:hidden mt-0.5 text-[16px] leading-8 lg:mt-1.5 lg:text-[17px] en:text-[18px] en:lg:text-[20px]"><a href="{{ item.url }}" class="underlined-link">{% translate "View event page" %}<span class="sr-only">: {{ item.title }}</span></a></p>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    {# Phase 7: the section "Selected Publications" and its button "All publications" go here. #}
+  </div>
 {% endblock %}

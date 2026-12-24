@@ -53,6 +53,14 @@
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-cards>
       {% for card in cards %}{% include "components/content_card.html" with item=card label=card.label only %}{% endfor %}
     </div>
+
+    <h3 class="mt-10 mb-4 font-bold">{% translate "Title and button of a colored band" %}</h3>
+    <div class="flex flex-wrap items-center gap-x-16 gap-y-6 rounded-xl color-band p-6" data-band-parts>
+      {% translate "Title of a page" as hero_title %}
+      {% translate "Main button" as main_text %}
+      {% include "components/section_title.html" with title=hero_title level=2 size="hero" only %}
+      {% include "components/button.html" with url="#" text=main_text style="primary" shape="square" download=LANGUAGE_CODE only %}
+    </div>
   </section>
 
   <section class="mt-16 lg:mt-23">

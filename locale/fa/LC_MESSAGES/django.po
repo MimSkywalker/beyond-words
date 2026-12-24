@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 21:34+0330\n"
+"POT-Creation-Date: 2026-12-24 16:26+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1034,12 +1034,12 @@ msgid "Thesis: %(title)s"
 msgstr "عنوان پایان‌نامه: %(title)s"
 
 #: resume/demo_data/resume_pdf.html templates/resume/resume.html
-msgid "Work and Teaching"
-msgstr "سوابق کاری و تدریس"
-
-#: resume/demo_data/resume_pdf.html templates/resume/resume.html
 msgid "Certificates"
 msgstr "مدرک‌ها و گواهی‌ها"
+
+#: resume/demo_data/resume_pdf.html templates/resume/resume.html
+msgid "Work and Teaching"
+msgstr "سوابق کاری و تدریس"
 
 #: resume/demo_data/resume_pdf.html templates/resume/resume.html
 msgid "Skills and Languages"
@@ -1499,6 +1499,10 @@ msgstr "موضوع"
 #: templates/core/styleguide.html
 msgid "Cards"
 msgstr "کارت‌ها"
+
+#: templates/core/styleguide.html
+msgid "Title and button of a colored band"
+msgstr "عنوان و دکمهٔ نوار رنگی"
 
 #: templates/core/styleguide.html
 msgid "Sample text"

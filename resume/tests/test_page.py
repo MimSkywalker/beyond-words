@@ -55,11 +55,15 @@ def get_text(html):
 
 
 def section_names(html):
-    return re.findall(r'<section data-section="(\w+)"', html)
+    return re.findall(r'<section [^>]*data-section="(\w+)"', html)
 
 
 def headings(html):
     return [get_text(text) for text in re.findall(r"<h[1-3].*?</h[1-3]>", html, re.DOTALL)]
+
+
+def section_titles(html):
+    return [get_text(text) for text in re.findall(r"<h2.*?</h2>", html, re.DOTALL)]
 
 
 def translate(text, language):
@@ -73,8 +77,9 @@ def test_all_sections_are_in_the_order_of_the_design(get_main, language):
         factory()
     page = get_main(language)
     assert section_names(page) == list(SECTIONS)
-    titles = re.findall(r"<h2>(.*?)</h2>", page)
-    assert titles == [translate(title, language) for title, _factory in SECTIONS.values()]
+    assert section_titles(page) == [
+        translate(title, language) for title, _factory in SECTIONS.values()
+    ]
     # The publications come in phase 7.
     assert "Selected" not in page
     assert "Phase 7" not in page
@@ -96,7 +101,7 @@ def test_only_a_section_with_items_is_rendered(get_main, name, language):
     factory()
     page = get_main(language)
     assert section_names(page) == [name]
-    assert re.findall(r"<h2>(.*?)</h2>", page) == [translate(title, language)]
+    assert section_titles(page) == [translate(title, language)]
 
 
 @pytest.mark.parametrize("name", SECTIONS)
@@ -120,7 +125,10 @@ def test_skills_and_languages_are_separate_groups(get_main):
     assert "Sample Language Advanced" in get_text(get_main("en"))
     assert "زبان نمونه پیشرفته" in get_text(get_main("fa"))
     Skill.objects.update(level="")
-    assert re.search(r"<li>Sample Language</li>", get_main("en"))
+    # Without a level, the name is alone in its row.
+    row = re.search(r"<li [^>]*>(?:(?!</li>).)*Sample Language.*?</li>", get_main("en"), re.DOTALL)
+    assert get_text(row[0]) == "Sample Language"
+    assert row[0].count("<span") == 1
 
 
 def test_items_are_in_the_chosen_order(get_main):
@@ -171,11 +179,11 @@ def test_missing_optional_english_leaves_no_trace(get_main):
     assert "data-intro" not in page
     assert "None" not in page
     # A talk without a month has only its year, and without a link it has none.
-    assert "<p>2025</p>" in page
+    assert re.search(r"<p [^>]*>2025</p>", page)
     assert "View event page" not in page
     # The same page in Persian has all of them.
     assert "معرفی" in get_main("fa")
-    assert "<p>۱۴۰۴</p>" in get_main("fa")
+    assert re.search(r"<p [^>]*>۱۴۰۴</p>", get_main("fa"))
 
 
 def test_texts_are_escaped(get_main):
@@ -193,7 +201,7 @@ def pdf_links(page):
     return [
         (href, language, get_text(text))
         for href, language, text in re.findall(
-            r'<a href="([^"]+)" hreflang="(\w+)" download data-pdf>(.*?)</a>', page, re.DOTALL
+            r'<a href="([^"]+)" hreflang="(\w+)" download class="[^"]+">(.*?)</a>', page, re.DOTALL
         )
     ]
 

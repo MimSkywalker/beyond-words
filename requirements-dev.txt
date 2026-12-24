@@ -3,6 +3,7 @@
 # Tests
 factory_boy==3.3.3
 playwright==1.66.0
+pypdfium2==5.16.0
 pytest==9.2.0
 pytest-cov==7.1.0
 pytest-django==4.14.0

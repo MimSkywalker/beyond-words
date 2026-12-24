@@ -2,9 +2,8 @@
 
 A bilingual (Persian and English) linguistics website, built with Django and PostgreSQL.
 
-The shared core and the page shell are ready. The résumé has its content, its admin and a plain
-page without its final look. The other sections (publications, linguistics school, journal and
-contact) are placeholder pages for now.
+The shared core, the page shell and the résumé are ready. The other sections (publications,
+linguistics school, journal and contact) are placeholder pages for now.
 
 ## Features
 
@@ -21,7 +20,7 @@ contact) are placeholder pages for now.
   used in a text by their name.
 - **Résumé:** education, certificates, work, skills, awards and talks, ordered by dragging, with
   a PDF file for each language. Years are typed in both calendars. An item is in the English
-  résumé when its main texts are translated.
+  résumé when its main texts are translated. The page also has a layout for printing on A4.
 - **Admin:** in Persian, with the colors of the site, and with switches that show or hide each
   section.
 - **No outside requests:** fonts, icons and scripts are all served by the site itself.

@@ -1,3 +1,6 @@
 {% load icons %}
-{% comment %} A link that looks like a button. style="primary" is orange, and arrow=True adds an arrow. {% endcomment %}
-<a href="{{ url }}" class="button {% if style == 'primary' %}button-primary{% else %}button-outline{% endif %}">{{ text }}{% if arrow %}{% icon "arrow-right" "size-[18px] rtl:-scale-x-100" %}{% endif %}</a>
+{% comment %}
+  A link that looks like a button. style="primary" is orange, arrow=True adds an arrow, and
+  shape="square" has small corners. "download" is the language of a file to download.
+{% endcomment %}
+<a href="{{ url }}"{% if download %} hreflang="{{ download }}" download{% endif %} class="button {% if style == 'primary' %}button-primary{% else %}button-outline{% endif %}{% if shape == 'square' %} button-square{% endif %}">{% if download %}{% icon "download" "size-5" %}{% endif %}{{ text }}{% if arrow %}{% icon "arrow-right" "size-[18px] rtl:-scale-x-100" %}{% endif %}</a>

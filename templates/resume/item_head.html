@@ -1,0 +1,11 @@
+{% comment %}
+  The first lines of an item: its title, its date, and perhaps a label. On a small screen the date
+  and the label are under the title. On a wide one the date is at the end of the line.
+{% endcomment %}
+<div class="flex flex-wrap items-center gap-x-3 wide:flex-nowrap wide:items-start wide:justify-between wide:gap-x-6">
+  <div class="contents wide:flex wide:min-w-0 wide:flex-wrap wide:items-center wide:gap-x-3">
+    <h3 class="w-full text-balance text-[19px] leading-7.5 font-bold wide:w-auto lg:text-[22px] lg:leading-9 en:text-[22px] en:font-semibold en:lg:text-[25px] en:lg:leading-9.5">{{ title }}</h3>
+    {% if label %}<div class="order-1 my-1 flex wide:order-none wide:my-0">{% include "components/label.html" with text=label only %}</div>{% endif %}
+  </div>
+  <p class="shrink-0 text-[15px] leading-7.5 whitespace-nowrap text-text/85 lg:text-[16px] lg:leading-9 en:text-[17px] en:lg:text-[18px] en:lg:leading-9.5 print:text-text" data-date>{{ date }}</p>
+</div>
