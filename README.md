@@ -77,8 +77,13 @@ Run every command from the project folder.
 .venv/bin/pytest -m "not e2e"          # fast tests
 .venv/bin/pytest -m "not e2e" --cov    # fast tests with coverage
 .venv/bin/pytest -m e2e                # browser tests
-.venv/bin/pytest                       # all tests
+.venv/bin/pytest                       # all tests, one after another
+.venv/bin/python scripts/run_tests.py  # all tests in five parallel parts, two to three times faster
 ```
+
+The parallel run needs about 2 GB of free memory. Each part has its own test database, which is
+deleted at the end, also after a failure or Ctrl+C. The output of the parts is in
+`test-results/parallel/`.
 
 Some browser tests compare the pages with the reference images in `tests/e2e/snapshots/`.
 The difference is saved in `test-results/snapshots/`. After a planned change of the look, save new
