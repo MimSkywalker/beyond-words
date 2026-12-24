@@ -1,0 +1,178 @@
+{% load i18n %}
+{% comment %} The sample PDF of the demo data (resume/demo_pdf.py). It loads nothing from outside. {% endcomment %}
+<!doctype html>
+<html lang="{{ language }}" dir="{% if language == 'fa' %}rtl{% else %}ltr{% endif %}">
+<head>
+<meta charset="utf-8">
+<title>{% translate "Résumé" %} - {{ name }} ({% translate "Sample" %})</title>
+<style>
+  @font-face { font-family: "Shabnam"; font-weight: 400; src: url("data:font/woff2;base64,{{ fonts.shabnam }}"); }
+  @font-face { font-family: "Shabnam"; font-weight: 700; src: url("data:font/woff2;base64,{{ fonts.shabnam_bold }}"); }
+  @font-face { font-family: "EB Garamond"; font-weight: 400 800; src: url("data:font/woff2;base64,{{ fonts.garamond }}"); }
+
+  :root {
+    --gray: #BEC5CA; --peach: #F6D9C8; --orange: #F0803C; --bg: #F8F7F4;
+    --text: #444441; --card: #FFFFFF; --border: #E4E5E2;
+    --font: {% if language == "fa" %}"Shabnam", "EB Garamond"{% else %}"EB Garamond"{% endif %};
+    --side: 16mm;
+  }
+
+  /* The label is in the margin of the page, so that it is on every one. */
+  @page {
+    size: A4; margin: 15mm 0 17mm;
+    @bottom-center {
+      content: "{% translate 'Sample' %}";
+      font: 700 9pt var(--font); color: #444441; background: #F6D9C8;
+      width: 24mm; height: 6mm; margin-block: auto; border-radius: 3mm; text-align: center; vertical-align: middle;
+    }
+  }
+  @page :first { margin-top: 0; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font: 400 {% if language == "fa" %}9.6pt/1.75{% else %}11.5pt/1.4{% endif %} var(--font);
+    color: var(--text); background: var(--card);
+    print-color-adjust: exact;
+  }
+  h1, h2, h3, h4 { font-weight: 700; line-height: 1.35; }
+  ul { list-style: none; }
+
+  header {
+    position: relative; overflow: hidden; height: 62mm;
+    display: flex; align-items: center; padding-inline: var(--side);
+    background: color-mix(in srgb, var(--gray) 50%, var(--card));
+  }
+  header > div { width: 112mm; }
+  header p { text-wrap: balance; }
+  h1 { font-size: {% if language == "fa" %}22pt{% else %}27pt{% endif %}; }
+  h1::after, h2::after { content: ""; display: block; height: .8mm; border-radius: .4mm; background: var(--orange); }
+  h1::after { width: 20mm; margin-block: 2.5mm 3.5mm; }
+  header svg { position: absolute; inset-block: 0; inset-inline-end: 0; height: 100%; }
+  [dir="rtl"] header svg { transform: scaleX(-1); }
+
+  section {
+    display: grid; grid-template-columns: 40mm 1fr; column-gap: 8mm;
+    margin-inline: var(--side); padding-block: 6.5mm;
+    break-inside: avoid;
+  }
+  section + section { border-top: .3mm solid var(--border); }
+  h2 { font-size: {% if language == "fa" %}13pt{% else %}15.5pt{% endif %}; text-wrap: balance; }
+  h2::after { width: 11mm; margin-top: 2mm; }
+  h3 { font-size: {% if language == "fa" %}10.6pt{% else %}12.5pt{% endif %}; }
+  h4 { font-size: {% if language == "fa" %}9.8pt{% else %}11.8pt{% endif %}; margin-bottom: 1.5mm; }
+
+  .dotted li { position: relative; padding-inline-start: 6mm; }
+  .dotted li + li { margin-top: 3.8mm; }
+  .dotted li::before {
+    content: ""; position: absolute; inset-inline-start: 0; top: {% if language == "fa" %}1.75mm{% else %}1.9mm{% endif %};
+    width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--orange);
+  }
+  .line { display: flex; justify-content: space-between; gap: 6mm; align-items: baseline; }
+  .date { flex: none; }
+  .tag {
+    display: inline-block; padding: 0 2.6mm; border-radius: 4mm; background: var(--peach);
+    font-weight: 400; {% if language == "fa" %}font-size: 8.8pt; line-height: 1.7;{% else %}font-size: 10.4pt; line-height: 1.35;{% endif %}
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 2mm; margin-bottom: 5mm; }
+  .tags .tag { padding-block: .4mm; }
+  .table { border: .3mm solid var(--border); border-radius: 2mm; }
+  .table li { display: flex; justify-content: space-between; padding: 1.4mm 4mm; }
+  .table li + li { border-top: .3mm solid var(--border); }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>{{ name }}</h1>
+      <p>{{ intro }}</p>
+    </div>
+    {# An invented figure without a face, with an open book. #}
+    <svg viewBox="0 0 80 62" aria-hidden="true">
+      <circle cx="80" cy="62" r="42" fill="#BEC5CA"/>
+      <circle cx="80" cy="62" r="51" fill="none" stroke="#F0803C" stroke-width=".5"/>
+      <circle cx="42" cy="31" r="26" fill="none" stroke="#F0803C" stroke-width=".5"/>
+      <clipPath id="round"><circle cx="42" cy="31" r="21"/></clipPath>
+      <g clip-path="url(#round)">
+        <rect x="20" y="9" width="44" height="44" fill="#F6D9C8"/>
+        <path d="M24 56c0-12 7-17 18-17s18 5 18 17z" fill="#444441"/>
+        <path d="M31.500 28c0-8 4.500-12.500 10.500-12.500S52.500 20 52.500 28c0 5 1 8 2.500 11-3 3.500-8 5-13 5s-10-1.500-13-5c1.500-3 2.500-6 2.500-11z" fill="#BEC5CA"/>
+        <ellipse cx="42" cy="28" rx="6.200" ry="7.600" fill="#F8F7F4"/>
+        <path d="M42 43c-3-1.800-7-2.200-10.500-1.500v6.500c3.500-.7 7.500-.3 10.500 1.500 3-1.800 7-2.200 10.500-1.500v-6.500c-3.500-.7-7.500-.3-10.500 1.500z" fill="#FFFFFF" stroke="#F0803C" stroke-width=".5" stroke-linejoin="round"/>
+        <path d="M42 43v6.500" stroke="#F0803C" stroke-width=".5"/>
+      </g>
+    </svg>
+  </header>
+
+  <section>
+    <h2>{% translate "Education" %}</h2>
+    <ul class="dotted">
+      {% for item in education %}
+        <li>
+          <div class="line"><h3>{{ item.heading }}</h3><span class="date">{{ item.date_text }}</span></div>
+          <p>{{ item.university }}{% if item.faculty %}{% translate ", " %}{{ item.faculty }}{% endif %}</p>
+          {% if item.thesis_title %}<p>{% blocktranslate with title=item.thesis_title %}Thesis: {{ title }}{% endblocktranslate %}</p>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h2>{% translate "Certificates" %}</h2>
+    <ul class="dotted">
+      {% for item in certificate %}
+        <li>
+          <div class="line"><h3>{{ item.name }}</h3><span class="date">{{ item.date_text }}</span></div>
+          <p>{{ item.institution }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h2>{% translate "Work and Teaching" %}</h2>
+    <ul class="dotted">
+      {% for item in experience %}
+        <li>
+          <div class="line"><h3>{{ item.title }} <span class="tag">{{ item.get_kind_display }}</span></h3><span class="date">{{ item.date_text }}</span></div>
+          <p>{{ item.place }}</p>
+          {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h2>{% translate "Skills and Languages" %}</h2>
+    <div>
+      <h4>{% translate "Skills" %}</h4>
+      <ul class="tags">{% for item in skills %}<li class="tag">{{ item.name }}</li>{% endfor %}</ul>
+      <h4>{% translate "Languages" %}</h4>
+      <ul class="table">{% for item in languages %}<li><b>{{ item.name }}</b><span>{{ item.get_level_display }}</span></li>{% endfor %}</ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>{% translate "Awards and Honors" %}</h2>
+    <ul class="dotted">
+      {% for item in award %}
+        <li>
+          <div class="line"><h3>{{ item.title }}</h3><span class="date">{{ item.date_text }}</span></div>
+          <p>{{ item.awarding_body }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h2>{% translate "Conferences and Talks" %}</h2>
+    <ul class="dotted">
+      {% for item in talk %}
+        <li>
+          <div class="line"><h3>{{ item.title }}</h3><span class="date">{{ item.date_text }}</span></div>
+          <p>{{ item.event }}{% if item.location %}{% translate ", " %}{{ item.location }}{% endif %}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+</body>
+</html>

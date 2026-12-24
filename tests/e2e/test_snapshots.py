@@ -8,6 +8,9 @@ from django.core.management import call_command
 from PIL import Image
 from playwright.sync_api import expect
 
+from core.models import SiteSettings
+from resume.models import ResumeProfile
+from resume.tests.factories import pdf_file
 from tests.testapp.factories import ArticleFactory
 from tests.testapp.urls import ArticleDetailView
 
@@ -71,6 +74,54 @@ def test_shared_components(watched_page, live_server, width, language):
         image.scroll_into_view_if_needed()
         expect(image).to_have_js_property("naturalWidth", 800)
     check_snapshot(components, f"components-{language}-{width}")
+
+
+@pytest.fixture
+def demo_resume(settings, monkeypatch, uploaded_files):
+    """The demo items. The look does not depend on what is in the files, so none is printed."""
+    pdfs = {"fa": pdf_file(), "en": pdf_file()}
+    monkeypatch.setattr("resume.demo.make_pdfs", lambda get_context: pdfs)
+    settings.DEBUG = True
+    call_command("seed_demo", "--only=resume", verbosity=0)
+    settings.DEBUG = False
+
+
+def remove_photo():
+    site = SiteSettings.objects.get()
+    site.photo = ""
+    site.save()
+
+
+@pytest.mark.usefixtures("demo_resume")
+@pytest.mark.parametrize("language", ["fa", "en"])
+def test_resume(watched_page, live_server, width, language):
+    page = watched_page
+    page.goto(f"{live_server.url}/{language}/resume/", wait_until="networkidle")
+    expect(page.locator("[data-portrait] img")).to_have_js_property("naturalWidth", 800)
+    check_snapshot(page.locator("[data-band]"), f"resume-photo-{language}-{width}")
+    remove_photo()
+    page.reload(wait_until="networkidle")
+    check_snapshot(page.locator("main"), f"resume-{language}-{width}")
+
+
+@pytest.mark.usefixtures("demo_resume")
+def test_resume_with_only_the_persian_file(watched_page, live_server, width):
+    remove_photo()
+    ResumeProfile.objects.update(pdf_en="")
+    page = watched_page
+    page.goto(f"{live_server.url}/en/resume/", wait_until="networkidle")
+    check_snapshot(page.locator("[data-band]"), f"resume-persian-file-en-{width}")
+
+
+@pytest.mark.usefixtures("demo_resume")
+@pytest.mark.parametrize("language", ["fa", "en"])
+def test_resume_on_paper(watched_page, live_server, language):
+    page = watched_page
+    # The width of A4 without its margins.
+    page.set_viewport_size({"width": 673, "height": 1009})
+    page.emulate_media(media="print")
+    page.goto(f"{live_server.url}/{language}/resume/", wait_until="networkidle")
+    check_snapshot(page.locator("main"), f"resume-print-{language}")
 
 
 @pytest.mark.urls("tests.testapp.root_urls")

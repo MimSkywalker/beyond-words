@@ -1,6 +1,6 @@
 """Dates and numbers as visitors read them: Jalali and Persian digits, or Gregorian."""
 
-from datetime import datetime
+from datetime import date, datetime
 
 import jdatetime
 from django.utils import timezone
@@ -53,6 +53,18 @@ def format_year(value):
     if get_language() != "fa":
         return str(day.year)
     return format_digits(jdatetime.date.fromgregorian(date=day).year)
+
+
+def format_month(year, month=None):
+    """Write a month and its year in the current language, or only the year without a month.
+
+    Both are already in the calendar of the language: nothing is converted here.
+    """
+    if month is None:
+        return format_digits(year)
+    if get_language() != "fa":
+        return date_format(date(year, month, 1), "M Y")
+    return format_digits(f"{JALALI_MONTHS[month - 1]} {year}")
 
 
 def format_reading_time(minutes):

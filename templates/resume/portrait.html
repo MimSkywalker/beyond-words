@@ -1,0 +1,23 @@
+{% comment %}
+  The round portrait with the circles behind it. Without a photo, it is the first letter of the name.
+  The drawings are for a left-to-right page, and Persian mirrors them.
+{% endcomment %}
+<div class="absolute end-0 top-0 h-[190px] w-[172px] lg:top-auto lg:bottom-0 lg:h-[400px] lg:w-[460px] print:end-0 print:size-[28mm]{% if not site.photo %} print:hidden{% endif %}" data-portrait>
+  <svg class="size-full rtl:-scale-x-100 lg:hidden print:hidden" viewBox="0 0 172 190" aria-hidden="true">
+    <circle cx="158" cy="122" r="58" class="fill-gray" />
+    <circle cx="172" cy="0" r="128" class="fill-none stroke-orange" stroke-width="1.5" />
+    <circle cx="80" cy="92" r="78" class="fill-none stroke-orange" stroke-width="1.5" />
+  </svg>
+  <svg class="hidden size-full rtl:-scale-x-100 lg:block print:hidden" viewBox="0 0 460 400" aria-hidden="true">
+    <circle cx="460" cy="400" r="270" class="fill-gray" />
+    <circle cx="460" cy="400" r="330" class="fill-none stroke-orange" stroke-width="2" />
+    <circle cx="170" cy="200" r="168" class="fill-none stroke-orange" stroke-width="2" />
+  </svg>
+  <div class="absolute end-9 top-9 size-28 overflow-hidden rounded-full bg-peach lg:end-[170px] lg:top-20 lg:size-60 print:inset-0 print:size-full">
+    {% if site.photo %}
+      <img src="{{ site.photo.url }}" alt="{{ site.display_name }}" width="{{ site.photo.width }}" height="{{ site.photo.height }}" class="size-full object-cover">
+    {% else %}
+      <p class="flex size-full items-center justify-center text-[44px] leading-none font-bold lg:text-[96px] en:text-[50px] en:font-semibold en:lg:text-[108px]" aria-hidden="true" data-initial>{{ site.display_name|first }}</p>
+    {% endif %}
+  </div>
+</div>

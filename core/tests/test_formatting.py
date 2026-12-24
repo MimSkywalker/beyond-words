@@ -4,6 +4,8 @@ import pytest
 from django.template import Context, Template
 from django.utils import translation
 
+from core.formatting import format_month
+
 DAY = date(2026, 12, 9)
 
 
@@ -52,3 +54,18 @@ def test_month_names_are_translated():
     months = [render("site_date", date(2026, month, 25), "fa").split()[1] for month in range(1, 13)]
     assert len(set(months)) == 12
     assert not any(name.isascii() for name in months)
+
+
+@pytest.mark.parametrize(
+    ("language", "values", "text"),
+    [
+        ("fa", (1405, 8), "آبان ۱۴۰۵"),
+        ("fa", (1405, None), "۱۴۰۵"),
+        ("fa", (1405,), "۱۴۰۵"),
+        ("en", (2026, 11), "Nov 2026"),
+        ("en", (2026, None), "2026"),
+    ],
+)
+def test_month_and_year_without_converting(language, values, text):
+    with translation.override(language):
+        assert format_month(*values) == text

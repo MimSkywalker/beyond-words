@@ -54,7 +54,7 @@ def test_menu_has_the_order_of_the_site_and_no_groups(fateme):
     first, *middle, last = menu(response)
     assert first == (fa("Shared settings and content"), CORE_ITEMS)
     # The test app is not a section of the site, so it comes after the sections.
-    assert middle == [("Testapp", ["Articles"])]
+    assert [title for title, _items in middle] == [fa("Résumé"), "Testapp"]
     assert last[0] == fa("User account")
     assert len(last[1]) == 1
     # The start page has the same order.

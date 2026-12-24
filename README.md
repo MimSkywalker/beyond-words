@@ -2,7 +2,7 @@
 
 A bilingual (Persian and English) linguistics website, built with Django and PostgreSQL.
 
-The shared core and the page shell are ready. The sections themselves (résumé, publications,
+The shared core, the page shell and the résumé are ready. The other sections (publications,
 linguistics school, journal and contact) are placeholder pages for now.
 
 ## Features
@@ -18,6 +18,9 @@ linguistics school, journal and contact) are placeholder pages for now.
   as the site.
 - **Image library:** photos are made smaller on upload, lose their private metadata, and are
   used in a text by their name.
+- **Résumé:** education, certificates, work, skills, awards and talks, ordered by dragging, with
+  a PDF file for each language. Years are typed in both calendars. An item is in the English
+  résumé when its main texts are translated. The page also has a layout for printing on A4.
 - **Admin:** in Persian, with the colors of the site, and with switches that show or hide each
   section.
 - **No outside requests:** fonts, icons and scripts are all served by the site itself.
@@ -160,6 +163,14 @@ and log in to the admin for the editors. The page exists only in development, ne
 Use `--only <app>` for one app, and `--reset` to delete the demo data and create it again.
 It makes the site settings and three sample images. Images with the same names are kept.
 Site settings that are already filled in are kept, but `--reset` replaces them with the demo values.
+
+For the résumé it makes invented items and one sample PDF file for each language, printed by the
+Chromium of the browser tests. If that browser is missing or fails, a note shows the error,
+everything else is made, and sample PDF files that are already there are kept.
+The files show the site name of the moment they were printed: `--reset` prints them again.
+`--only resume --reset` deletes only items that are exactly as they were made and PDF files that
+hold a hidden demo mark, so edited items and uploaded files are kept.
+
 The command refuses to run when `DEBUG` is off, unless `--allow-staging` is given.
 Never use that option on the live site.
 

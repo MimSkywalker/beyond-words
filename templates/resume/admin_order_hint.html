@@ -1,0 +1,5 @@
+{% load i18n %}
+{% if cl.result_count > 1 %}
+  {% translate "To change the order, drag a row by the handle at its start, then press “Save”." as message %}
+  {% include "unfold/helpers/messages/info.html" with message=message only %}
+{% endif %}
