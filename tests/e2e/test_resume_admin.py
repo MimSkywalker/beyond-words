@@ -24,7 +24,14 @@ def test_dragging_a_row_and_saving_changes_the_order(admin_page, live_server, as
     links = page.locator("#result_list th a")
     # Over the second row first, and then over the first one, as a hand does it.
     for height, names in [(1.2, ["یک", "سه", "دو"]), (0.2, ["سه", "یک", "دو"])]:
-        page.mouse.move(end["x"] + end["width"] / 2, end["y"] + end["height"] * height, steps=8)
+        x, y = end["x"] + end["width"] / 2, end["y"] + end["height"] * height
+        page.mouse.move(x, y, steps=8)
+        # A row that still slides to its new place ignores the mouse, so the hand keeps moving.
+        for step in range(50):
+            if links.all_inner_texts() == names:
+                break
+            page.mouse.move(x + step % 2, y)
+            page.wait_for_timeout(100)
         expect(links).to_have_text(names)
     page.mouse.up()
     expect(links).to_have_text(["سه", "یک", "دو"])
