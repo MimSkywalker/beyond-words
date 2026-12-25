@@ -159,6 +159,17 @@ is published:
 Markdown engine, and both editors with their live preview. Run `seed_demo` first for the images,
 and log in to the admin for the editors. The page exists only in development, never in production.
 
+## Contact form
+
+Messages are saved in the database. One visitor can send 5 messages in an hour: the site counts
+the saved ones with the same code, which is made from the address of the visitor and
+`DJANGO_SECRET_KEY`. The address itself is never saved or logged.
+
+By default the address is the one that connects to the server, and `X-Forwarded-For` is ignored,
+because a visitor can write anything in it. If the site runs behind proxies of its own, set
+`TRUSTED_PROXY_COUNT` in `.env` to their number. The wrong number puts all visitors under one limit,
+or lets them avoid it, so check it on every new server.
+
 ## Demo data
 
 ```bash

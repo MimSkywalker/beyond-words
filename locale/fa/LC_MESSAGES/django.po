@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 08:56+0330\n"
+"POT-Creation-Date: 2026-12-25 09:18+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -33,6 +33,63 @@ msgstr "مدیریت سایت"
 #: contact/apps.py core/sections.py
 msgid "Contact"
 msgstr "ارتباط با من"
+
+#: contact/forms.py
+msgid "Subject"
+msgstr "موضوع پیام"
+
+#: contact/forms.py
+msgid "Please select a subject."
+msgstr "موضوع پیام را انتخاب کنید."
+
+#: contact/forms.py
+msgid "Leave this field empty"
+msgstr "این فیلد را خالی بگذارید"
+
+#: contact/forms.py
+msgid "Full name"
+msgstr "نام و نام خانوادگی"
+
+#: contact/forms.py
+msgid "Email address"
+msgstr "نشانی ایمیل"
+
+#: contact/forms.py
+msgid "Phone number"
+msgstr "شمارهٔ تلفن"
+
+#: contact/forms.py
+msgid "Message"
+msgstr "متن پیام"
+
+#: contact/forms.py
+msgid "Please enter your name."
+msgstr "نام خود را بنویسید."
+
+#: contact/forms.py
+msgid "Please enter your email address."
+msgstr "نشانی ایمیل خود را بنویسید."
+
+#: contact/forms.py
+msgid "This email address is not valid. Please check it."
+msgstr "نشانی ایمیل درست نیست؛ آن را بررسی کنید."
+
+#: contact/forms.py
+msgid "Please write your message."
+msgstr "متن پیام را بنویسید."
+
+#: contact/forms.py
+msgid "Please select"
+msgstr "انتخاب کنید"
+
+#: contact/forms.py
+msgid "Other subject"
+msgstr "موضوع دیگر"
+
+#: contact/forms.py
+#, python-format
+msgid "This text is too long. The limit is %(limit)s characters."
+msgstr "متن بیش از حد بلند است. حداکثر %(limit)s نویسه مجاز است."
 
 #: contact/models.py
 msgid "People"
@@ -637,7 +694,9 @@ msgstr "ایمیل نمایشی"
 #: core/models.py
 msgid ""
 "Visitors see this address on the site. If it is empty, no email is shown."
-msgstr "بازدیدکننده‌ها این نشانی را در سایت می‌بینند. اگر خالی باشد، ایمیلی نمایش داده نمی‌شود."
+msgstr ""
+"بازدیدکننده‌ها این نشانی را در سایت می‌بینند. اگر خالی باشد، ایمیلی نمایش داده "
+"نمی‌شود."
 
 #: core/models.py
 msgid "email for receiving messages"
@@ -648,7 +707,10 @@ msgid ""
 "Messages of the contact form are sent to this address. Visitors do not see "
 "it. If it is empty, they are sent to the public email. If both are empty, "
 "messages are only in this panel."
-msgstr "پیام‌های فرم تماس به این نشانی فرستاده می‌شود و بازدیدکننده‌ها آن را نمی‌بینند. اگر خالی باشد، پیام‌ها به ایمیل نمایشی می‌رود. اگر هر دو خالی باشند، پیام‌ها فقط در همین پنل می‌ماند."
+msgstr ""
+"پیام‌های فرم تماس به این نشانی فرستاده می‌شود و بازدیدکننده‌ها آن را نمی‌بینند. "
+"اگر خالی باشد، پیام‌ها به ایمیل نمایشی می‌رود. اگر هر دو خالی باشند، پیام‌ها "
+"فقط در همین پنل می‌ماند."
 
 #: core/models.py
 msgid "phone"
@@ -1536,11 +1598,11 @@ msgstr "مشکلی پیش آمد"
 msgid "The problem is on our side. Please try again in a few minutes."
 msgstr "مشکل از سایت است. لطفاً چند دقیقهٔ دیگر دوباره تلاش کنید."
 
-#: templates/components/contact_icons.html
+#: templates/components/contact_icons.html templates/contact/contact.html
 msgid "Email"
 msgstr "ایمیل"
 
-#: templates/components/contact_icons.html
+#: templates/components/contact_icons.html templates/contact/contact.html
 msgid "Phone"
 msgstr "تلفن"
 
@@ -1594,6 +1656,55 @@ msgstr "بستن منو"
 #: templates/components/site_header.html
 msgid "Main menu"
 msgstr "منوی اصلی"
+
+#: templates/contact/contact.html
+msgid "For collaboration or any question, please use the form on this page."
+msgstr "برای همکاری یا طرح پرسش، می‌توانید از فرم همین صفحه استفاده کنید."
+
+#: templates/contact/contact.html
+msgid "Services"
+msgstr "خدمات"
+
+#: templates/contact/contact.html
+msgid "Send a Message"
+msgstr "ارسال پیام"
+
+#: templates/contact/contact.html
+msgid "Your message has been sent"
+msgstr "پیام شما ارسال شد"
+
+#: templates/contact/contact.html
+msgid ""
+"Thank you for your message. I will reply to the email address you provided."
+msgstr "از پیام شما سپاسگزارم. پاسخ را به نشانی ایمیلی که نوشته‌اید می‌فرستم."
+
+#: templates/contact/contact.html
+msgid "Send another message"
+msgstr "ارسال پیام دیگر"
+
+#: templates/contact/contact.html
+msgid "Too many messages. Please try again in an hour."
+msgstr "تعداد پیام‌ها بیش از حد مجاز است. لطفاً یک ساعت دیگر دوباره تلاش کنید."
+
+#: templates/contact/contact.html
+msgid "Your message was not sent. Please correct the marked fields."
+msgstr "پیام ارسال نشد. لطفاً موارد مشخص‌شده را اصلاح کنید."
+
+#: templates/contact/contact.html
+msgid "Send message"
+msgstr "ارسال پیام"
+
+#: templates/contact/contact.html
+msgid "Contact Details"
+msgstr "راه‌های ارتباطی"
+
+#: templates/contact/contact.html
+msgid "For direct contact"
+msgstr "برای تماس مستقیم"
+
+#: templates/contact/field.html
+msgid "(optional)"
+msgstr "(اختیاری)"
 
 #: templates/core/admin_order_hint.html
 msgid ""

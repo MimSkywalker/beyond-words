@@ -1,0 +1,7 @@
+{% load i18n %}
+{% comment %} One field of the contact form with its label and its error. Django connects the error to the field. {% endcomment %}
+<div class="mb-6 [&_:is(input,select,textarea)]:block [&_:is(input,select,textarea)]:w-full [&_:is(input,select,textarea)]:rounded-lg [&_:is(input,select,textarea)]:border [&_:is(input,select,textarea)]:border-gray [&_:is(input,select,textarea)]:p-3">
+  <label for="{{ field.id_for_label }}" class="mb-2 block"><span class="font-bold">{{ field.label }}</span>{% if optional %} {% translate "(optional)" %}{% endif %}</label>
+  {{ field }}
+  {% if field.errors %}<p id="{{ field.auto_id }}_error" class="mt-2">{{ field.errors.0 }}</p>{% endif %}
+</div>
