@@ -39,6 +39,18 @@ class LanguageLabelsMixin:
         return field
 
 
+class LeftToRightMixin:
+    """Write addresses and phone numbers from left to right, also in the Persian panel."""
+
+    left_to_right_fields = []
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if field and db_field.name in self.left_to_right_fields:
+            field.widget.attrs["dir"] = "ltr"
+        return field
+
+
 class UpdateLinksMixin:
     """After a change that other texts can show, update the links and images in those texts."""
 
@@ -112,9 +124,15 @@ class SingleRowMixin:
 
 @admin.register(SiteSettings)
 class SiteSettingsAdmin(
-    SingleRowMixin, UpdateLinksMixin, LanguageLabelsMixin, ModelAdmin, TranslationAdmin
+    SingleRowMixin,
+    UpdateLinksMixin,
+    LeftToRightMixin,
+    LanguageLabelsMixin,
+    ModelAdmin,
+    TranslationAdmin,
 ):
     menu_icon = "tune"
+    left_to_right_fields = ["email", "message_email", "phone"]
     link_fields = [section.flag for section in SECTIONS if section.flag]
     # A link typed without "https://" gets it, instead of the old "http://".
     formfield_overrides = {models.URLField: {"assume_scheme": "https"}}
@@ -332,8 +350,9 @@ admin.site.unregister(User)
 
 
 @admin.register(User)
-class UserAdmin(BaseUserAdmin, ModelAdmin):
+class UserAdmin(LeftToRightMixin, BaseUserAdmin, ModelAdmin):
     menu_icon = "person"
+    left_to_right_fields = ["email"]
     form = UserChangeForm
     add_form = UserCreationForm
     change_password_form = AdminPasswordChangeForm

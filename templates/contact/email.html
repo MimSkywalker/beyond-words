@@ -6,7 +6,7 @@
     <p>{% translate "A new message has arrived from the contact form of the site." %}</p>
     <p>
       {% translate "sender name" %}: <strong dir="auto">{{ name }}</strong><br>
-      {% translate "sender email" %}: <a href="mailto:{{ message.email }}" dir="ltr" style="color: #444441;">{{ message.email }}</a><br>
+      {% translate "sender email" %}: <a href="{{ email_link }}" dir="ltr" style="color: #444441;">{{ message.email }}</a><br>
       {% if phone %}{% translate "sender phone" %}: <span dir="ltr">{{ phone }}</span><br>{% endif %}
       {% translate "message subject" %}: {{ subject }}<br>
       {% translate "page language" %}: {{ message.get_language_display }}<br>

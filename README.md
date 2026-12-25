@@ -21,6 +21,8 @@ linguistics school, journal and contact) are placeholder pages for now.
 - **Résumé:** education, certificates, work, skills, awards and talks, ordered by dragging, with
   a PDF file for each language. Years are typed in both calendars. An item is in the English
   résumé when its main texts are translated. The page also has a layout for printing on A4.
+- **Contact:** the services, a contact form, and the messages in the admin with the number of
+  unread ones. New messages also arrive by email.
 - **Admin:** in Persian, with the colors of the site, and with switches that show or hide each
   section.
 - **No outside requests:** fonts, icons and scripts are all served by the site itself.

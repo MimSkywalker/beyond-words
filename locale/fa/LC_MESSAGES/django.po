@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 10:09+0330\n"
+"POT-Creation-Date: 2026-12-25 11:30+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -29,6 +29,50 @@ msgstr "فاطمه ابراهیمی‌پور"
 #: config/settings/unfold.py
 msgid "Site management"
 msgstr "مدیریت سایت"
+
+#: contact/admin.py
+msgid "Mark as unread"
+msgstr "علامت‌گذاری به‌عنوان خوانده‌نشده"
+
+#: contact/admin.py
+#, python-format
+msgid "%(count)s message is marked as unread."
+msgid_plural "%(count)s messages are marked as unread."
+msgstr[0] "%(count)s پیام خوانده‌نشده شد."
+msgstr[1] "%(count)s پیام خوانده‌نشده شد."
+
+#: contact/admin.py contact/models.py templates/contact/email.html
+#: templates/contact/email.txt
+msgid "sender name"
+msgstr "نام فرستنده"
+
+#: contact/admin.py contact/models.py templates/contact/email.html
+#: templates/contact/email.txt
+msgid "sender email"
+msgstr "ایمیل فرستنده"
+
+#: contact/admin.py contact/models.py templates/contact/email.html
+#: templates/contact/email.txt
+msgid "sender phone"
+msgstr "تلفن فرستنده"
+
+#: contact/admin.py contact/models.py templates/contact/email.html
+#: templates/contact/email.txt
+msgid "received at"
+msgstr "زمان دریافت"
+
+#: contact/admin.py contact/models.py core/models.py
+msgid "status"
+msgstr "وضعیت"
+
+#: contact/admin.py contact/models.py templates/contact/email.html
+#: templates/contact/email.txt
+msgid "message text"
+msgstr "متن پیام"
+
+#: contact/admin.py contact/models.py
+msgid "icon"
+msgstr "آیکون"
 
 #: contact/apps.py core/sections.py
 msgid "Contact"
@@ -164,10 +208,6 @@ msgid "One short sentence under the title. You can leave it empty."
 msgstr "یک جملهٔ کوتاه که زیر عنوان می‌آید و می‌تواند خالی بماند."
 
 #: contact/models.py
-msgid "icon"
-msgstr "آیکون"
-
-#: contact/models.py
 msgid "service"
 msgstr "خدمت"
 
@@ -176,36 +216,12 @@ msgid "services"
 msgstr "خدمات"
 
 #: contact/models.py templates/contact/email.html templates/contact/email.txt
-msgid "sender name"
-msgstr "نام فرستنده"
-
-#: contact/models.py templates/contact/email.html templates/contact/email.txt
-msgid "sender email"
-msgstr "ایمیل فرستنده"
-
-#: contact/models.py templates/contact/email.html templates/contact/email.txt
-msgid "sender phone"
-msgstr "تلفن فرستنده"
-
-#: contact/models.py templates/contact/email.html templates/contact/email.txt
 msgid "message subject"
 msgstr "موضوع پیام"
 
 #: contact/models.py templates/contact/email.html templates/contact/email.txt
-msgid "message text"
-msgstr "متن پیام"
-
-#: contact/models.py templates/contact/email.html templates/contact/email.txt
 msgid "page language"
 msgstr "زبان صفحه"
-
-#: contact/models.py templates/contact/email.html templates/contact/email.txt
-msgid "received at"
-msgstr "زمان دریافت"
-
-#: contact/models.py core/models.py
-msgid "status"
-msgstr "وضعیت"
 
 #: contact/models.py
 msgid "Unread"

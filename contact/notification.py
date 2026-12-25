@@ -8,6 +8,8 @@ from django.utils.translation import gettext, override
 
 from core.models import SiteSettings
 
+from .models import mailto
+
 logger = logging.getLogger(__name__)
 
 
@@ -24,6 +26,7 @@ def build_email(message, recipient, panel_url):
             "message": message,
             "name": name,
             "subject": subject,
+            "email_link": mailto(message.email),
             "phone": one_line(message.phone),
             "panel_url": panel_url,
         }

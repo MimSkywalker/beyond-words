@@ -1,9 +1,20 @@
+from urllib.parse import quote
+
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from core.models import OrderedItem
+
+
+def mailto(address):
+    """Return a link for an address that a visitor wrote.
+
+    A correct address can hold signs such as "?" and "&", and in a link those could add
+    more people or a text to the answer.
+    """
+    return f"mailto:{quote(address, safe='@')}"
 
 
 class Service(OrderedItem):  # noqa: DJ008 (`OrderedItem` defines `__str__`)

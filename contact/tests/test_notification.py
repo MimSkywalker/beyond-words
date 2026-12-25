@@ -133,6 +133,15 @@ def test_html_of_the_visitor_is_only_text(send, mailoutbox):
     assert "<b>Name</b>" in sent.body
 
 
+def test_email_and_phone_are_left_to_right_and_the_address_is_only_an_address(send, mailoutbox):
+    send(email="a?bcc=b&c@example.com")
+    (sent,) = mailoutbox
+    assert sent.reply_to == ["a?bcc=b&c@example.com"]
+    html = get_html(sent)
+    assert '<a href="mailto:a%3Fbcc%3Db%26c@example.com" dir="ltr"' in html
+    assert f'<span dir="ltr">{VALID["phone"]}</span>' in html
+
+
 def test_refused_form_and_hidden_field_send_nothing(client, mailoutbox):
     client.post("/fa/contact/", VALID | {"email": "wrong"})
     client.post("/fa/contact/", VALID | {"more_info": "x"})

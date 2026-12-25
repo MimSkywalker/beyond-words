@@ -134,3 +134,44 @@ nav > a.active {
 [data-ordering-field="order"] th.column-order {
   display: none;
 }
+
+/* The icons of the site, in the list and the form of the services. */
+.icon {
+  fill: none;
+  flex-shrink: 0;
+  height: 1.5rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+  width: 1.5rem;
+}
+
+#id_icon {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#id_icon label {
+  border: 1px solid var(--color-base-200);
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+}
+
+#id_icon label:has(:checked) {
+  background-color: var(--color-primary-50);
+  border-color: var(--color-primary-600);
+}
+
+#id_icon .truncate {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* What a visitor wrote, with its line breaks, and never wider than the page. */
+.visitor-text {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

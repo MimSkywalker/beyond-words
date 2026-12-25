@@ -55,7 +55,8 @@ class ContactView(SectionMixin, FormView):
             context = self.get_context_data(form=form, is_limited=True)
             return self.render_to_response(context, status=429)
         # The message is saved and the lock is free, so a slow mail server holds up nobody else.
-        send_notification(message, self.request.build_absolute_uri(reverse("admin:index")))
+        panel_url = reverse("admin:contact_contactmessage_change", args=[message.pk])
+        send_notification(message, self.request.build_absolute_uri(panel_url))
         return super().form_valid(form)
 
     def form_invalid(self, form):
