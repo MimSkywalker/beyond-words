@@ -103,8 +103,14 @@ def test_unknown_media_storage_stops_the_site_with_a_clear_message():
     assert "MEDIA_STORAGE is 'cloud', but it must be one of: local." in result.stderr
 
 
-def run_with_settings(name, **changes):
-    """Load the settings in a new process, whatever the real .env has, and print the email ones."""
+PRINT_EMAIL_SETTINGS = """
+from django.conf import settings
+print(settings.EMAIL_BACKEND.split(".")[-2], settings.EMAIL_TIMEOUT)
+"""
+
+
+def run_with_settings(name, code=PRINT_EMAIL_SETTINGS, **changes):
+    """Run some code with these settings in a new process, whatever the real .env has."""
     empty = dict.fromkeys(["EMAIL_HOST", "DEFAULT_FROM_EMAIL", "EMAIL_HOST_USER"], "")
     env = {
         **os.environ,
@@ -116,14 +122,8 @@ def run_with_settings(name, **changes):
         **empty,
         **changes,
     }
-    code = """
-import django
-django.setup()
-from django.conf import settings
-print(settings.EMAIL_BACKEND.split(".")[-2], settings.EMAIL_TIMEOUT)
-"""
     return subprocess.run(  # noqa: S603
-        [sys.executable, "-c", code],
+        [sys.executable, "-c", f"import django\ndjango.setup()\n{code}"],
         cwd=settings.BASE_DIR,
         env=env,
         capture_output=True,
@@ -156,3 +156,22 @@ def test_two_kinds_of_encryption_stop_the_site_with_a_clear_message():
 
 def test_database_connection_gives_up_quickly():
     assert connection.get_connection_params()["connect_timeout"] <= 10
+
+
+@pytest.mark.parametrize(
+    ("name", "expected"), [("dev", []), ("prod", []), ("test", ["tests.testapp", "article"])]
+)
+def test_the_app_for_tests_is_never_in_the_real_site(name, expected):
+    """Its section in the menu of the panel exists only while the tests run."""
+    code = """
+from django.apps import apps
+from django.contrib import admin
+import config.urls
+print(*[app.name for app in apps.get_app_configs() if app.name.startswith("tests")])
+print(*[model._meta.model_name for model in admin.site._registry
+        if model.__module__.startswith("tests")])
+"""
+    mail = {"EMAIL_HOST": "mail.example.com", "DEFAULT_FROM_EMAIL": "website@example.com"}
+    result = run_with_settings(name, code, **mail)
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.split() == expected
