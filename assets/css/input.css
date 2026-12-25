@@ -652,6 +652,67 @@
     }
   }
 
+  /* A label with an input, a select or a textarea. */
+  .field {
+    /* Paler than the text, and still easy to read: 5.2 to 1 on white. */
+    --pale: color-mix(in srgb, var(--color-text) 78%, var(--color-card));
+
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    /* A select is as wide as its longest option, unless something stops it. */
+    min-width: 0;
+
+    @variant en {
+      font-size: 1.25rem;
+    }
+
+    :is(input, select, textarea) {
+      appearance: none;
+      background-color: var(--color-card);
+      border: 1px solid var(--color-gray);
+      border-radius: 8px;
+      display: block;
+      height: 56px;
+      padding-inline: 18px;
+      width: 100%;
+    }
+
+    ::placeholder {
+      color: var(--pale);
+      opacity: 1;
+    }
+
+    select {
+      padding-inline-end: 48px;
+      text-overflow: ellipsis;
+
+      /* Nothing is chosen yet. */
+      &:has(option[value=""]:checked) {
+        color: var(--pale);
+      }
+    }
+
+    option {
+      color: var(--color-text);
+    }
+
+    textarea {
+      height: 160px;
+      min-height: 56px;
+      padding-block: 14px;
+      resize: vertical;
+
+      @variant lg {
+        height: 180px;
+      }
+    }
+
+    /* An address or a number is written from left to right, but starts where the label does. */
+    [dir="rtl"] & [dir="ltr"] {
+      text-align: end;
+    }
+  }
+
   /* The colored band at the top of a page. On white, not on the background of the page. */
   .color-band {
     background-color: color-mix(in srgb, var(--color-gray) 50%, var(--color-card));
