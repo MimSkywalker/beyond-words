@@ -1,7 +1,9 @@
 """The look of the contact page, also with content that the designs do not show."""
 
+import re
 from io import BytesIO
 
+import pypdfium2
 import pytest
 from django.urls import reverse
 from django.utils.translation import gettext, override
@@ -11,6 +13,7 @@ from playwright.sync_api import expect
 from contact.models import ContactMessage, Service
 from contact.tests.factories import ContactMessageFactory, ServiceFactory
 from contact.tests.utils import restore_default_services
+from core.formatting import format_digits
 from core.models import SiteSettings
 
 pytestmark = pytest.mark.e2e
@@ -281,3 +284,88 @@ def test_success_replaces_the_form_in_the_same_card(show, language, width, asser
         assert part_box["x"] + part_box["width"] / 2 == pytest.approx(middle, abs=1)
     assert_fits(page)
     assert_no_green(page)
+
+
+# Paper
+
+
+def make_pdf(page):
+    return pypdfium2.PdfDocument(page.pdf(prefer_css_page_size=True))
+
+
+def print_page(page):
+    """Return the text of every sheet, without spaces, because a PDF has its own."""
+    pdf = make_pdf(page)
+    assert {tuple(round(side) for side in sheet.get_size()) for sheet in pdf} == {(595, 842)}
+    return [squeeze(sheet.get_textpage().get_text_range()) for sheet in pdf]
+
+
+def squeeze(text):
+    return re.sub(r"\s", "", text)
+
+
+def test_paper_shows_the_content_and_the_contact_details(show, language):
+    page = show(1440)
+    sheets = print_page(page)
+    assert len(sheets) == 2
+    page.emulate_media(media="print")
+    for hidden in ["header", "body > footer", "[data-bubbles]", "main button"]:
+        expect(page.locator(hidden).first).to_be_hidden()
+    for shown in ["[data-print-name]", "#id_name", "#id_body", "[data-section=details]"]:
+        expect(page.locator(shown)).to_be_visible()
+    # The address and the number are on the paper itself, next to each other.
+    details = page.locator("[data-section=details]")
+    expect(details.get_by_text(EMAIL)).to_be_visible()
+    expect(details.get_by_text(format_digits(PHONE))).to_be_visible()
+    assert squeeze(EMAIL) in sheets[1]
+    assert re.sub(r"\D", "", sheets[1]).endswith(re.sub(r"\D", "", format_digits(PHONE)))
+
+
+def test_no_card_is_split_on_paper(show):
+    with override("en"):
+        for number in range(12):
+            ServiceFactory(
+                title_en=f"Start{number}.", description_en="Text " * 40 + f"end{number}."
+            )
+        sheets = print_page(show(1440))
+    assert len(sheets) > 2
+    for number in range(12):
+        (sheet,) = [sheet for sheet in sheets if f"Start{number}." in sheet]
+        assert f"end{number}." in sheet
+
+
+@pytest.mark.parametrize("words", [30, 300, 360, 400, 600])
+def test_long_message_is_complete_on_paper_and_the_title_is_never_alone(show, words):
+    with override("en"):
+        page = show(1440)
+        page.locator("#id_body").fill("word " * words)
+        sheets = print_page(page)
+    assert "".join(sheets).count("word") == words
+    (sheet,) = [sheet for sheet in sheets if "SendaMessage" in sheet]
+    assert "Fullname" in sheet
+
+
+def count_ink(page, name):
+    """Count the pixels of a field on paper that are not white, without its line and its arrow."""
+    # Only this field is left, at the top of the first sheet.
+    page.evaluate(
+        """(name) => {
+            const field = document.getElementById(`id_${name}`);
+            field.style.border = "0";
+            document.body.replaceChildren(field.closest(".field"));
+            document.querySelectorAll("label, svg").forEach((part) => part.remove());
+        }""",
+        name,
+    )
+    image = make_pdf(page)[0].render(scale=2).to_pil().convert("L")
+    return sum(image.histogram()[:250])
+
+
+@pytest.mark.parametrize("name", ["email", "subject"])
+def test_examples_in_empty_fields_are_not_printed(show, language, name):
+    page = show(1440)
+    assert count_ink(page, name) == 0
+    page = show(1440)
+    page.locator("#id_email").fill("visitor@example.com")
+    page.locator("#id_subject").select_option("other")
+    assert count_ink(page, name) > 100

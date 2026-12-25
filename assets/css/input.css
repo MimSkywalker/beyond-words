@@ -852,6 +852,26 @@
     padding-block-end: 14px;
   }
 
+  /* On paper nobody can scroll, so a long message needs its full height. */
+  .field textarea {
+    field-sizing: content;
+    height: auto;
+    min-height: 160px;
+    resize: none;
+  }
+
+  /* The examples in an empty field would look like an answer. */
+  .field ::placeholder,
+  .field select:has(option[value=""]:checked) {
+    color: transparent;
+  }
+
+  /* The place of the keyboard means nothing on paper. */
+  .field :focus-visible,
+  .notice:has(:focus-visible) {
+    outline: none;
+  }
+
   .resume-line,
   .resume-detail {
     line-height: 26px;
