@@ -9,6 +9,8 @@
 /* The panel has the styles of Unfold, and these are changed parts of it. */
 @source not "../../templates/admin";
 @source not "../../templates/unfold";
+/* An email has its styles on its own elements. */
+@source not "../../templates/contact/email.html";
 
 /* The font paths are relative to static/css/site.css. */
 @font-face {

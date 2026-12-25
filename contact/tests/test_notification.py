@@ -142,6 +142,54 @@ def test_email_and_phone_are_left_to_right_and_the_address_is_only_an_address(se
     assert f'<span dir="ltr">{VALID["phone"]}</span>' in html
 
 
+@pytest.mark.parametrize(
+    ("body", "direction", "side"),
+    [
+        ("سلام، یک پرسش دارم.", "rtl", "right"),
+        ("IPA چیست و چگونه خوانده می‌شود؟", "rtl", "right"),
+        ("Hello, I have a question.", "ltr", "left"),
+    ],
+)
+def test_message_has_the_direction_of_its_language(send, mailoutbox, body, direction, side):
+    send(body=body)
+    html = get_html(mailoutbox[0])
+    cell = re.search(rf"<td ([^>]*)>{re.escape(body)}</td>", html)[1]
+    assert f'dir="{direction}" align="{side}"' in cell
+    assert f"text-align: {side};" in cell
+    # The email itself is Persian, and an English name keeps its own order.
+    assert '<html lang="fa" dir="rtl">' in html
+    assert f'<strong dir="ltr">{VALID["name"]}</strong>' in html
+
+
+def test_without_a_phone_number_there_is_no_empty_row(send, mailoutbox):
+    send()
+    send(phone="")
+    rows = [get_html(email).count('<th scope="row"') for email in mailoutbox]
+    assert rows == [4, 3]
+
+
+def test_email_needs_nothing_from_another_place(send, mailoutbox):
+    send()
+    html = get_html(mailoutbox[0])
+    assert not re.search(r"<(?:img|link|script|style|svg|iframe)|url\(|src=|@import|class=", html)
+    colors = {color.upper() for color in re.findall(r"#[0-9a-fA-F]{3,8}\b", html)}
+    assert colors <= {"#F0803C", "#F8F7F4", "#444441", "#FFFFFF", "#E4E5E2"}
+    assert not re.search(r"rgb|hsl", html)
+
+
+def test_link_to_the_panel_is_on_the_button_and_in_the_text(send, mailoutbox):
+    send()
+    (email,) = mailoutbox
+    url = (
+        f"http://testserver/admin/contact/contactmessage/{ContactMessage.objects.get().pk}/change/"
+    )
+    html = get_html(email)
+    button = re.search(rf'<a href="{url}" style="([^"]*)" data-button>', html)[1]
+    assert "color: #444441;" in button
+    assert f">{url}</a>" in html
+    assert url in email.body
+
+
 def test_refused_form_and_hidden_field_send_nothing(client, mailoutbox):
     client.post("/fa/contact/", VALID | {"email": "wrong"})
     client.post("/fa/contact/", VALID | {"more_info": "x"})

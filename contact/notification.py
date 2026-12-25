@@ -6,6 +6,7 @@ from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
 from django.utils.translation import gettext, override
 
+from core.formatting import get_direction
 from core.models import SiteSettings
 
 from .models import mailto
@@ -22,9 +23,14 @@ def build_email(message, recipient, panel_url):
     # Always Persian, also for a message from the English page.
     with override("fa"):
         name, subject = one_line(message.name), one_line(message.subject)
+        body_direction = get_direction(message.body)
         context = {
             "message": message,
             "name": name,
+            "name_direction": get_direction(name),
+            "body_direction": body_direction,
+            # Some mail programs do not know the word "start".
+            "body_side": "left" if body_direction == "ltr" else "right",
             "subject": subject,
             "email_link": mailto(message.email),
             "phone": one_line(message.phone),
