@@ -385,3 +385,61 @@ class ContentModel(TimeStampedModel, PublishableModel, EnglishVisibilityMixin):
     @property
     def meta_description(self):
         return self.seo_description.strip() or self.summary.strip()
+
+
+def has_text(value):
+    return bool((value or "").strip())
+
+
+class OrderedItemQuerySet(models.QuerySet):
+    def visible_in(self, language):
+        """Everything is visible in Persian, and only the translated items in English."""
+        if language != "en":
+            return self
+        return self.filter(
+            **{f"{name}_en__regex": r"\S" for name in self.model.required_texts},
+        )
+
+
+class OrderedItem(models.Model):
+    """Base of short items in an order set by hand, such as those of the résumé.
+
+    An item needs no switch for English: it is there when all its required texts are translated.
+    """
+
+    class EnglishStatus(models.TextChoices):
+        SHOWN = "shown", _("Shown")
+        INCOMPLETE = "incomplete", _("Shown, but incomplete")
+        HIDDEN = "hidden", _("Not shown")
+
+    # The translated fields. Persian needs the required ones, and so does the English page.
+    required_texts = ()
+    optional_texts = ()
+
+    # Set by dragging in the admin. A new item goes to the end.
+    order = models.PositiveIntegerField(_("order"))
+
+    objects = OrderedItemQuerySet.as_manager()
+
+    class Meta:
+        abstract = True
+        ordering = ["order", "pk"]
+
+    def __str__(self):
+        return getattr(self, self.required_texts[0])
+
+    def save(self, *args, **kwargs):
+        if self.order is None:
+            last = type(self).objects.aggregate(last=models.Max("order"))["last"]
+            self.order = 0 if last is None else last + 1
+        super().save(*args, **kwargs)
+
+    @property
+    def english_status(self):
+        if not all(has_text(getattr(self, f"{name}_en")) for name in self.required_texts):
+            return self.EnglishStatus.HIDDEN
+        is_missing = any(
+            has_text(getattr(self, f"{name}_fa")) and not has_text(getattr(self, f"{name}_en"))
+            for name in self.optional_texts
+        )
+        return self.EnglishStatus.INCOMPLETE if is_missing else self.EnglishStatus.SHOWN

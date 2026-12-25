@@ -5,7 +5,7 @@ from modeltranslation.admin import TranslationAdmin
 from unfold.admin import ModelAdmin
 from unfold.widgets import UnfoldAdminTextInputWidget
 
-from core.admin import LanguageLabelsMixin, SingleRowMixin
+from core.admin import LanguageLabelsMixin, OrderedItemAdmin, SingleRowMixin
 
 from .models import Award, Certificate, Education, Experience, ResumeProfile, Skill, Talk
 
@@ -16,25 +16,8 @@ class ResumeProfileAdmin(SingleRowMixin, LanguageLabelsMixin, ModelAdmin, Transl
     fields = ["intro", "pdf_fa", "pdf_en"]
 
 
-class ResumeItemAdmin(LanguageLabelsMixin, ModelAdmin, TranslationAdmin):
-    """Base of the admin pages of every `ResumeItem`.
-
-    A subclass sets `list_texts`, the columns of the list, and `detail_fields`,
-    the fields without a translation.
-    """
-
-    list_texts = []
-    detail_fields = []
-    show_language_in_labels = False
-
-    # Dragging a row only fills in the hidden numbers of the rows that are on the page, and the
-    # "Save" button stores them. So the list is always complete and in its real order:
-    # there are no filters, no search, no sorting by a column and no second page.
-    ordering_field = "order"
-    hide_ordering_field = True
-    list_before_template = "resume/admin_order_hint.html"
-    list_per_page = 1000
-    sortable_by = []
+class ResumeItemAdmin(OrderedItemAdmin):
+    """Base of the admin pages of every list of the résumé."""
 
     formfield_overrides = {
         # A number input of the browser can refuse the Persian digits of a Persian keyboard.
@@ -43,28 +26,6 @@ class ResumeItemAdmin(LanguageLabelsMixin, ModelAdmin, TranslationAdmin):
         },
         models.URLField: {"assume_scheme": "https"},
     }
-
-    def get_list_display(self, request):
-        return [*self.list_texts, "english_status_text", self.ordering_field]
-
-    def get_fieldsets(self, request, obj=None):
-        texts = [*self.model.required_texts, *self.model.optional_texts]
-        required = [self.model._meta.get_field(name) for name in self.model.required_texts]
-        english_note = _("The English page shows this item when these are filled in: %s") % (
-            _(", ").join(str(field.verbose_name) for field in required)
-        )
-        return [
-            (_("Persian"), {"fields": [f"{name}_fa" for name in texts]}),
-            (
-                _("English"),
-                {"fields": [f"{name}_en" for name in texts], "description": english_note},
-            ),
-            (_("Details"), {"fields": self.detail_fields}),
-        ]
-
-    @admin.display(description=_("in the English section"))
-    def english_status_text(self, obj):
-        return obj.english_status.label
 
     @admin.display(description=_("date"))
     def date_text(self, obj):

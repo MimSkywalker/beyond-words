@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 16:26+0330\n"
+"POT-Creation-Date: 2026-12-24 22:33+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -13,12 +13,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: config/settings/base.py resume/admin.py
+#: config/settings/base.py core/admin.py
 #: templates/components/language_switch.html templates/core/styleguide.html
 msgid "Persian"
 msgstr "فارسی"
 
-#: config/settings/base.py resume/admin.py templates/core/styleguide.html
+#: config/settings/base.py core/admin.py templates/core/styleguide.html
 msgid "English"
 msgstr "انگلیسی"
 
@@ -120,6 +120,23 @@ msgstr "آخرین تغییر"
 msgid ""
 "The address of a published item changed. Old links to it no longer work."
 msgstr "نشانی یک مطلب منتشرشده عوض شد. لینک‌های قبلی آن دیگر کار نمی‌کنند."
+
+#: core/admin.py
+#, python-format
+msgid "The English page shows this item when these are filled in: %s"
+msgstr "این مورد وقتی در صفحهٔ انگلیسی می‌آید که این‌ها پر شده باشند: %s"
+
+#: core/admin.py resume/demo_data/resume_pdf.html templates/resume/resume.html
+msgid ", "
+msgstr "، "
+
+#: core/admin.py
+msgid "Details"
+msgstr "جزئیات"
+
+#: core/admin.py
+msgid "in the English section"
+msgstr "در بخش انگلیسی"
 
 #: core/admin.py
 msgid "Name and email"
@@ -663,6 +680,22 @@ msgstr "اگر خالی باشد، خلاصه به کار می‌رود."
 msgid "The English title needs Latin letters."
 msgstr "عنوان انگلیسی باید حروف لاتین داشته باشد."
 
+#: core/models.py
+msgid "Shown"
+msgstr "نمایش داده می‌شود"
+
+#: core/models.py
+msgid "Shown, but incomplete"
+msgstr "نمایش داده می‌شود، ولی ناقص است"
+
+#: core/models.py
+msgid "Not shown"
+msgstr "نمایش داده نمی‌شود"
+
+#: core/models.py
+msgid "order"
+msgstr "ترتیب"
+
 #: core/rerender.py
 msgid ""
 "Your change is saved, but the links in the other texts could not be updated."
@@ -995,24 +1028,6 @@ msgid "Linguistics Journal"
 msgstr "نشریهٔ زبان‌شناسی"
 
 #: resume/admin.py
-#, python-format
-msgid "The English page shows this item when these are filled in: %s"
-msgstr "این مورد وقتی در صفحهٔ انگلیسی می‌آید که این‌ها پر شده باشند: %s"
-
-#: resume/admin.py resume/demo_data/resume_pdf.html
-#: templates/resume/resume.html
-msgid ", "
-msgstr "، "
-
-#: resume/admin.py
-msgid "Details"
-msgstr "جزئیات"
-
-#: resume/admin.py
-msgid "in the English section"
-msgstr "در بخش انگلیسی"
-
-#: resume/admin.py
 msgid "date"
 msgstr "تاریخ"
 
@@ -1084,22 +1099,6 @@ msgstr "اگر خالی باشد، صفحهٔ انگلیسی فایل فارسی
 #: resume/models.py
 msgid "introduction and PDF"
 msgstr "معرفی و فایل PDF"
-
-#: resume/models.py
-msgid "Shown"
-msgstr "نمایش داده می‌شود"
-
-#: resume/models.py
-msgid "Shown, but incomplete"
-msgstr "نمایش داده می‌شود، ولی ناقص است"
-
-#: resume/models.py
-msgid "Not shown"
-msgstr "نمایش داده نمی‌شود"
-
-#: resume/models.py
-msgid "order"
-msgstr "ترتیب"
 
 #: resume/models.py
 msgid ""
@@ -1452,6 +1451,14 @@ msgstr "بستن منو"
 msgid "Main menu"
 msgstr "منوی اصلی"
 
+#: templates/core/admin_order_hint.html
+msgid ""
+"To change the order, drag a row by the handle at its start, then press "
+"“Save”."
+msgstr ""
+"برای تغییر ترتیب، هر ردیف را از دستگیرهٔ ابتدای آن بکشید و جابه‌جا کنید، بعد "
+"دکمهٔ «ذخیره» را بزنید."
+
 #: templates/core/section_placeholder.html
 msgid "This section is being prepared."
 msgstr "این بخش در حال آماده‌سازی است."
@@ -1527,14 +1534,6 @@ msgstr "متنی را از Obsidian اینجا بچسبانید. در این ص�
 #: templates/core/styleguide.html
 msgid "Log in to the admin to try the editors."
 msgstr "برای امتحان کردن ویرایشگرها وارد بخش مدیریت شوید."
-
-#: templates/resume/admin_order_hint.html
-msgid ""
-"To change the order, drag a row by the handle at its start, then press "
-"“Save”."
-msgstr ""
-"برای تغییر ترتیب، هر ردیف را از دستگیرهٔ ابتدای آن بکشید و جابه‌جا کنید، بعد "
-"دکمهٔ «ذخیره» را بزنید."
 
 #: templates/resume/resume.html
 msgid "Download résumé (PDF)"
