@@ -246,6 +246,20 @@ def test_addresses_and_phones_are_left_to_right(fateme):
         assert 'dir="ltr"' in re.search(rf'<input[^>]* name="{name}"[^>]*>', page)[0]
 
 
+@pytest.mark.parametrize(
+    ("body", "direction"),
+    [
+        ("سلام، یک پرسش دارم.", "rtl"),
+        ("IPA چیست و چگونه خوانده می‌شود؟", "rtl"),
+        ("Hello, I have a question.", "ltr"),
+    ],
+)
+def test_message_has_the_direction_of_its_language(fateme, body, direction):
+    message = ContactMessageFactory(body=body)
+    page = read(fateme.get(f"{MESSAGES}{message.pk}/change/"))
+    assert f'<div class="visitor-text" dir="{direction}">{body}</div>' in page
+
+
 def test_messages_are_deleted_one_by_one_or_together(fateme):
     messages = ContactMessageFactory.create_batch(3)
     page = read(fateme.get(f"{MESSAGES}{messages[0].pk}/change/"))

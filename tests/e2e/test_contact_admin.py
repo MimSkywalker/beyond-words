@@ -4,6 +4,8 @@ from playwright.sync_api import expect
 from contact.tests.factories import ContactMessageFactory
 from contact.tests.utils import restore_default_services
 
+from .helpers import get_side
+
 pytestmark = pytest.mark.e2e
 
 
@@ -44,3 +46,21 @@ def test_action_bar_counts_with_persian_digits(admin_page, live_server):
     expect(counter).to_have_text("۴ از ۴ انتخاب شده")
     page.locator("#action-toggle").uncheck()
     expect(counter).to_have_text("۰ از ۴ انتخاب شده")
+
+
+@pytest.mark.parametrize(
+    ("body", "side"),
+    [
+        ("سلام،\nیک پرسش دارم.", "right"),
+        ("IPA چیست؟\nممنونم.", "right"),
+        ("Hello,\nI have a question.", "left"),
+    ],
+)
+def test_message_starts_on_the_side_of_its_language(admin_page, live_server, body, side):
+    page = admin_page
+    message = ContactMessageFactory(body=body)
+    url = f"{live_server.url}/admin/contact/contactmessage/{message.pk}/change/"
+    page.goto(url, wait_until="networkidle")
+    text = page.locator(".visitor-text")
+    assert get_side(text) == side
+    assert text.inner_text() == body

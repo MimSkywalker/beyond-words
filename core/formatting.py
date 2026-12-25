@@ -1,5 +1,8 @@
-"""Dates and numbers as visitors read them: Jalali and Persian digits, or Gregorian."""
+"""Dates and numbers as visitors read them (Jalali and Persian digits, or Gregorian), and the
+direction of a text that a visitor wrote.
+"""
 
+import unicodedata
 from datetime import date, datetime
 
 import jdatetime
@@ -75,3 +78,20 @@ def format_month(year, month=None):
 
 def format_reading_time(minutes):
     return gettext("%(minutes)s min read") % {"minutes": format_digits(minutes)}
+
+
+def get_direction(text):
+    """Return "rtl" for a Persian text and "ltr" for a Latin one, for the attribute `dir`.
+
+    `dir="auto"` looks only at the first letter, so a Persian text that starts with a Latin word
+    gets the wrong direction, and many mail programs do not know it. Here every word counts once,
+    so that one long link does not decide for a whole text.
+    """
+    words = {"rtl": 0, "ltr": 0}
+    for word in text.split():
+        sides = {unicodedata.bidirectional(letter) for letter in word}
+        if sides & {"R", "AL"}:
+            words["rtl"] += 1
+        elif "L" in sides:
+            words["ltr"] += 1
+    return "ltr" if words["ltr"] > words["rtl"] else "rtl"

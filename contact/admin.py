@@ -7,7 +7,7 @@ from unfold.admin import ModelAdmin
 from unfold.decorators import display
 
 from core.admin import OrderedItemAdmin
-from core.formatting import format_datetime, format_digits
+from core.formatting import format_datetime, format_digits, get_direction
 from core.templatetags.icons import icon
 
 from .models import ContactMessage, Service, mailto
@@ -96,7 +96,9 @@ class ContactMessageAdmin(ModelAdmin):
 
     @admin.display(description=_("message text"))
     def body_text(self, obj):
-        return format_html('<div class="visitor-text" dir="auto">{}</div>', obj.body)
+        return format_html(
+            '<div class="visitor-text" dir="{}">{}</div>', get_direction(obj.body), obj.body
+        )
 
 
 @admin.register(Service)
