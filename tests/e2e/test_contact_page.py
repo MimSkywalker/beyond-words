@@ -1,12 +1,15 @@
 """The look of the contact page, also with content that the designs do not show."""
 
+from io import BytesIO
+
 import pytest
 from django.urls import reverse
 from django.utils.translation import gettext, override
+from PIL import Image
 from playwright.sync_api import expect
 
-from contact.models import Service
-from contact.tests.factories import ServiceFactory
+from contact.models import ContactMessage, Service
+from contact.tests.factories import ContactMessageFactory, ServiceFactory
 from contact.tests.utils import restore_default_services
 from core.models import SiteSettings
 
@@ -16,6 +19,7 @@ EMAIL = "fateme@example.com"
 PHONE = "+98 000 000 0000"
 WIDTHS = [320, 360, 390, 768, 1023, 1024, 1280, 1440]
 TEXT = "rgb(68, 68, 65)"
+ORANGE = "rgb(240, 128, 60)"
 CARDS = "[data-section=services] li"
 
 
@@ -189,3 +193,91 @@ def test_pale_texts_of_the_form_are_easy_to_read(show):
         assert 4.5 <= page.evaluate(CONTRAST, target) < 8, target
     subject.select_option("other")
     expect(subject).to_have_css("color", TEXT)
+
+
+# The states of the form
+
+
+def send(page, **values):
+    """Fill in the form, press the button and wait for the answer."""
+    for name, value in values.items():
+        page.locator(f"#id_{name}").fill(value)
+    if values:
+        page.locator("#id_subject").select_option("other")
+    page.get_by_role("button", name=gettext("Send message")).click()
+    page.wait_for_load_state("networkidle")
+
+
+VALID = {"name": "Sample Visitor", "email": "visitor@example.com", "body": "Text"}
+
+
+def assert_notice(page):
+    """The summary has the pale peach of the design, an orange line and an icon."""
+    notice = page.locator(".notice")
+    expect(notice).to_have_css("border-top-color", ORANGE)
+    expect(notice.locator("svg")).to_be_visible()
+    image = Image.open(BytesIO(notice.screenshot())).convert("RGB")
+    assert image.getpixel((image.width // 2, 6)) == (0xFC, 0xF2, 0xEC)
+
+
+def test_wrong_fields_have_an_orange_line_and_keep_their_place(
+    show, language, width, assert_no_green
+):
+    page = show()
+    fields = page.locator(".field :is(input, select, textarea)")
+    before = get_boxes(fields)
+    send(page)
+    assert_notice(page)
+    assert_fits(page)
+    assert_no_green(page)
+    for old, new in zip(before, get_boxes(fields), strict=True):
+        assert [old[key] for key in ("x", "width", "height")] == [
+            new[key] for key in ("x", "width", "height")
+        ]
+    for name in ["name", "email", "subject", "body"]:
+        field = page.locator(f"#id_{name}")
+        expect(field).to_have_css("border-top-color", ORANGE)
+        expect(field).to_have_css("border-top-width", "1px")
+        expect(field).to_have_css("box-shadow", f"{ORANGE} 0px 0px 0px 1px")
+        error = page.locator(f"#id_{name}_error")
+        expect(error).to_have_css("color", TEXT)
+        expect(error.locator("xpath=preceding-sibling::*")).to_have_css("color", TEXT)
+    # The phone number is not wrong.
+    expect(page.locator("#id_phone")).to_have_css("box-shadow", "none")
+    expect(page.locator(".field-error")).to_have_count(4)
+
+
+def test_limit_uses_the_same_box_and_marks_no_field(show, language, width):
+    page = show()
+    send(page, **VALID)
+    code = ContactMessage.objects.get().ip_hash
+    ContactMessageFactory.create_batch(4, ip_hash=code)
+    page = show()
+    # The answer has the status 429, which is right here.
+    page.route("**/contact/", lambda route: route.fulfill(response=route.fetch(), status=200))
+    send(page, **VALID)
+    assert_notice(page)
+    assert_fits(page)
+    expect(page.locator(".field-error, [aria-invalid]")).to_have_count(0)
+    # The keyboard focus is shown around the whole box.
+    expect(page.locator(".notice")).to_have_css("outline-style", "solid")
+    expect(page.get_by_role("alert")).to_have_css("outline-style", "none")
+
+
+def test_success_replaces_the_form_in_the_same_card(show, language, width, assert_no_green):
+    page = show()
+    card = page.locator("[data-form-card]").bounding_box()
+    send(page, **VALID)
+    expect(page.locator("form")).to_have_count(0)
+    after = page.locator("[data-form-card]")
+    assert after.bounding_box()["width"] == card["width"]
+    expect(after.get_by_role("status")).to_be_visible()
+    expect(page.locator("#message h2").first).to_have_text(gettext("Send a Message"))
+    expect(page.locator("[data-section=details]")).to_be_visible()
+    # Everything is in the middle of the card.
+    middle = card["x"] + card["width"] / 2
+    for part in [after.locator("svg"), after.get_by_role("link")]:
+        part_box = part.bounding_box()
+        assert part_box["x"] + part_box["width"] / 2 == pytest.approx(middle, abs=1)
+    assert_fits(page)
+    assert_no_green(page)

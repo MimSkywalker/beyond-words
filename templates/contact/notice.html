@@ -1,0 +1,9 @@
+{% load icons %}
+{% comment %}
+  The box above the form after a problem. With focus=True the browser goes to it,
+  because no field is wrong then.
+{% endcomment %}
+<div class="notice mb-5 lg:mb-6">
+  {% icon "circle-alert" "mt-0.5 size-6" %}
+  <p class="min-w-0"{% if focus %} tabindex="-1" autofocus{% endif %} role="alert">{{ text }}</p>
+</div>

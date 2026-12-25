@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 12:05+0330\n"
+"POT-Creation-Date: 2026-12-25 19:38+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -742,7 +742,9 @@ msgstr "تلفن"
 msgid ""
 "Write the number with the country code, such as <span dir=\"ltr\">+98 000 "
 "000 0000</span>. It is shown on the site."
-msgstr "شماره را با پیش‌شمارهٔ کشور بنویسید، مثل <span dir=\"ltr\">+98 000 000 0000</span>. در سایت نمایش داده می‌شود."
+msgstr ""
+"شماره را با پیش‌شمارهٔ کشور بنویسید، مثل <span dir=\"ltr\">+98 000 000 0000</"
+"span>. در سایت نمایش داده می‌شود."
 
 #: core/models.py
 msgid "Telegram link"
@@ -1693,8 +1695,7 @@ msgstr "© %(year)s %(name)s. تمامی حقوق محفوظ است."
 msgid ""
 "Designed and built by <a href=\"%(url)s\"><strong>Mohammad Moghaddamnezhad</"
 "strong></a>"
-msgstr ""
-"طراحی و ساخت: <a href=\"%(url)s\"><strong>محمد مقدم‌نژاد</strong></a>"
+msgstr "طراحی و ساخت: <a href=\"%(url)s\"><strong>محمد مقدم‌نژاد</strong></a>"
 
 #: templates/components/site_header.html
 msgid "Open the menu"
@@ -1721,6 +1722,10 @@ msgid "Send a Message"
 msgstr "ارسال پیام"
 
 #: templates/contact/contact.html
+msgid "Send another message"
+msgstr "ارسال پیام دیگر"
+
+#: templates/contact/contact.html
 msgid "Your message has been sent"
 msgstr "پیام شما ارسال شد"
 
@@ -1728,10 +1733,6 @@ msgstr "پیام شما ارسال شد"
 msgid ""
 "Thank you for your message. I will reply to the email address you provided."
 msgstr "از پیام شما سپاسگزارم. پاسخ را به نشانی ایمیلی که نوشته‌اید می‌فرستم."
-
-#: templates/contact/contact.html
-msgid "Send another message"
-msgstr "ارسال پیام دیگر"
 
 #: templates/contact/contact.html
 msgid "Too many messages. Please try again in an hour."

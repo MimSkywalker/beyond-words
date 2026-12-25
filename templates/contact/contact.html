@@ -43,16 +43,23 @@
       <div class="mt-6 grid items-start gap-5 lg:mt-9 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-6 xl:grid-cols-[minmax(0,1fr)_26rem]">
         <div class="card p-5 lg:p-9" data-form-card>
           {% if is_sent %}
-            <div role="status">
-              <p class="font-bold">{% translate "Your message has been sent" %}</p>
-              <p class="mt-2 leading-8">{% translate "Thank you for your message. I will reply to the email address you provided." %}</p>
+            {% url "contact:index" as form_url %}
+            {% translate "Send another message" as button_text %}
+            <div class="flex flex-col items-center py-5 text-center lg:py-9">
+              <div class="flex flex-col items-center" role="status">
+                <span class="flex size-18 items-center justify-center rounded-full bg-peach lg:size-22">{% icon "check" "size-9 lg:size-11" %}</span>
+                <p class="mt-6 text-balance text-[21px] leading-9 font-bold lg:mt-7 lg:text-[26px] lg:leading-10 en:text-[24px] en:font-semibold en:lg:text-[30px]">{% translate "Your message has been sent" %}</p>
+                <p class="mt-2 text-balance text-[17px] leading-8 lg:mt-2.5 lg:text-[18px] en:text-[19px] en:lg:text-[21px]">{% translate "Thank you for your message. I will reply to the email address you provided." %}</p>
+              </div>
+              <div class="mt-7 flex lg:mt-8">{% include "components/button.html" with url=form_url|add:"#message" text=button_text only %}</div>
             </div>
-            <p class="mt-6"><a href="{% url 'contact:index' %}#message" class="underline">{% translate "Send another message" %}</a></p>
           {% else %}
             {% if is_limited %}
-              <p class="mb-6 border border-orange p-4" role="alert" tabindex="-1" autofocus>{% translate "Too many messages. Please try again in an hour." %}</p>
+              {% translate "Too many messages. Please try again in an hour." as text %}
+              {% include "contact/notice.html" with text=text focus=True only %}
             {% elif form.errors %}
-              <p class="mb-6 border border-orange p-4" role="alert">{% translate "Your message was not sent. Please correct the marked fields." %}</p>
+              {% translate "Your message was not sent. Please correct the marked fields." as text %}
+              {% include "contact/notice.html" with text=text only %}
             {% endif %}
             <form method="post" action="{% url 'contact:index' %}" class="grid gap-5 md:grid-cols-2 lg:gap-6" novalidate>
               {% csrf_token %}
