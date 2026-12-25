@@ -4,7 +4,7 @@ import pytest
 from django.template import Context, Template
 from django.utils import translation
 
-from core.formatting import format_month
+from core.formatting import format_datetime, format_month
 
 DAY = date(2026, 12, 9)
 
@@ -69,3 +69,11 @@ def test_month_names_are_translated():
 def test_month_and_year_without_converting(language, values, text):
     with translation.override(language):
         assert format_month(*values) == text
+
+
+def test_date_with_the_time_in_tehran():
+    value = datetime(2026, 1, 1, 21, 5, tzinfo=UTC)
+    with translation.override("fa"):
+        assert format_datetime(value) == "۱۲ دی ۱۴۰۴، ۰۰:۳۵"
+    with translation.override("en"):
+        assert format_datetime(value) == "January 2, 2026, 00:35"

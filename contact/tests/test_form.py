@@ -201,6 +201,7 @@ def test_service_deleted_after_the_check_does_not_lose_the_message(send, monkeyp
 def test_filled_hidden_field_looks_like_a_success_and_saves_nothing(send, language, caplog):
     real = send(language)
     ContactMessage.objects.all().delete()
+    caplog.clear()
     fake = send(language, more_info="https://example.com")
     assert (fake.status_code, fake.url) == (real.status_code, real.url)
     # The same for a form that is also wrong.

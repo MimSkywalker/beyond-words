@@ -48,6 +48,12 @@ def format_date(value):
     return format_digits(f"{jalali.day} {JALALI_MONTHS[jalali.month - 1]} {jalali.year}")
 
 
+def format_datetime(value):
+    """Return the day and the clock time in Tehran."""
+    time = format_digits(timezone.localtime(value).strftime("%H:%M"))
+    return f"{format_date(value)}{gettext(', ')}{time}"
+
+
 def format_year(value):
     day = to_local_date(value)
     if get_language() != "fa":

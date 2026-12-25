@@ -170,6 +170,16 @@ because a visitor can write anything in it. If the site runs behind proxies of i
 `TRUSTED_PROXY_COUNT` in `.env` to their number. The wrong number puts all visitors under one limit,
 or lets them avoid it, so check it on every new server.
 
+After a message is saved, an email in Persian goes to the address for receiving messages in the
+site settings, or to the public email if that is empty. If sending fails, the message stays saved
+and the log gets its number and the type of the error, without anything about the visitor.
+
+In development, emails are printed in the terminal. To see them in a mail program, run
+[Mailpit](https://mailpit.axllent.org/) and use the values in `.env.example`.
+
+**In production, `EMAIL_HOST` and `DEFAULT_FROM_EMAIL` are required.** If one is missing, the site
+does not start, and the error names it. `.env.example` lists the other `EMAIL_` settings.
+
 ## Demo data
 
 ```bash

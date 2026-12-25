@@ -1,0 +1,20 @@
+{% load i18n formatting %}<!doctype html>
+{% comment %} A mail program reads no style sheet, so the few styles are written here. {% endcomment %}
+<html lang="fa" dir="rtl">
+  <head><meta charset="utf-8"></head>
+  <body style="margin: 0; padding: 24px; background: #F8F7F4; color: #444441; font-family: Tahoma, sans-serif; line-height: 1.9;">
+    <p>{% translate "A new message has arrived from the contact form of the site." %}</p>
+    <p>
+      {% translate "sender name" %}: <strong dir="auto">{{ name }}</strong><br>
+      {% translate "sender email" %}: <a href="mailto:{{ message.email }}" dir="ltr" style="color: #444441;">{{ message.email }}</a><br>
+      {% if phone %}{% translate "sender phone" %}: <span dir="ltr">{{ phone }}</span><br>{% endif %}
+      {% translate "message subject" %}: {{ subject }}<br>
+      {% translate "page language" %}: {{ message.get_language_display }}<br>
+      {% translate "received at" %}: {{ message.created_at|site_datetime }}
+    </p>
+    <p>{% translate "message text" %}:</p>
+    <div dir="auto" style="padding: 16px; background: #FFFFFF; border: 1px solid #E4E5E2;">{{ message.body|linebreaksbr }}</div>
+    <p>{% translate "To answer the sender, reply to this email." %}</p>
+    <p><a href="{{ panel_url }}" style="color: #444441;">{% translate "Open in the panel" %}</a></p>
+  </body>
+</html>

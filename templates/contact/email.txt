@@ -1,0 +1,17 @@
+{% load i18n formatting %}{% autoescape off %}{% translate "A new message has arrived from the contact form of the site." %}
+
+{% translate "sender name" %}: {{ name }}
+{% translate "sender email" %}: {{ message.email }}
+{% if phone %}{% translate "sender phone" %}: {{ phone }}
+{% endif %}{% translate "message subject" %}: {{ subject }}
+{% translate "page language" %}: {{ message.get_language_display }}
+{% translate "received at" %}: {{ message.created_at|site_datetime }}
+
+{% translate "message text" %}:
+
+{{ message.body }}
+
+---
+{% translate "To answer the sender, reply to this email." %}
+{% translate "Open in the panel" %}: {{ panel_url }}
+{% endautoescape %}

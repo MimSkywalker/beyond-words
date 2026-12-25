@@ -12,6 +12,7 @@ from .client_ip import get_client_ip, hash_ip
 from .forms import ContactForm
 from .limit import save_within_limit
 from .models import Service
+from .notification import send_notification
 
 logger = logging.getLogger(__name__)
 
@@ -53,6 +54,8 @@ class ContactView(SectionMixin, FormView):
         if not save_within_limit(message):
             context = self.get_context_data(form=form, is_limited=True)
             return self.render_to_response(context, status=429)
+        # The message is saved and the lock is free, so a slow mail server holds up nobody else.
+        send_notification(message, self.request.build_absolute_uri(reverse("admin:index")))
         return super().form_valid(form)
 
     def form_invalid(self, form):
