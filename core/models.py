@@ -51,7 +51,15 @@ class SiteSettings(models.Model):
             "If both are empty, messages are only in this panel."
         ),
     )
-    phone = models.CharField(_("phone"), max_length=30, blank=True)
+    phone = models.CharField(
+        _("phone"),
+        max_length=30,
+        blank=True,
+        help_text=_(
+            "Write the number with the country code, such as "
+            '<span dir="ltr">+98 000 000 0000</span>. It is shown on the site.'
+        ),
+    )
 
     telegram_url = models.URLField(_("Telegram link"), blank=True)
     instagram_url = models.URLField(_("Instagram link"), blank=True)

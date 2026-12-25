@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 11:30+0330\n"
+"POT-Creation-Date: 2026-12-25 12:05+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -737,6 +737,12 @@ msgstr ""
 #: core/models.py
 msgid "phone"
 msgstr "تلفن"
+
+#: core/models.py
+msgid ""
+"Write the number with the country code, such as <span dir=\"ltr\">+98 000 "
+"000 0000</span>. It is shown on the site."
+msgstr "شماره را با پیش‌شمارهٔ کشور بنویسید، مثل <span dir=\"ltr\">+98 000 000 0000</span>. در سایت نمایش داده می‌شود."
 
 #: core/models.py
 msgid "Telegram link"
@@ -1619,6 +1625,25 @@ msgstr "مشکلی پیش آمد"
 #: templates/500.html
 msgid "The problem is on our side. Please try again in a few minutes."
 msgstr "مشکل از سایت است. لطفاً چند دقیقهٔ دیگر دوباره تلاش کنید."
+
+#: templates/admin/actions.html
+#, python-format
+msgid "%(selected)s of %(total)s selected"
+msgstr "%(selected)s از %(total)s انتخاب شده"
+
+#: templates/admin/actions.html
+#, python-format
+msgid "All %(total)s selected"
+msgstr "هر %(total)s مورد انتخاب شده"
+
+#: templates/admin/actions.html
+#, python-format
+msgid "Select all %(total)s %(name)s"
+msgstr "انتخاب هر %(total)s %(name)s"
+
+#: templates/admin/actions.html
+msgid "Clear selection"
+msgstr "لغو انتخاب‌ها"
 
 #: templates/components/contact_icons.html templates/contact/contact.html
 msgid "Email"

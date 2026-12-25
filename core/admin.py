@@ -24,7 +24,10 @@ from .sections import SECTIONS
 
 
 class LanguageLabelsMixin:
-    """Write the language of a translated field in words, instead of "[fa]" and "[en]"."""
+    """Write the language of a translated field in words, instead of "[fa]" and "[en]".
+
+    An English text is also written from left to right.
+    """
 
     # Off in a form where every language has its own tab.
     show_language_in_labels = True
@@ -36,6 +39,11 @@ class LanguageLabelsMixin:
             if self.show_language_in_labels:
                 language = dict(settings.LANGUAGES)[db_field.language]
                 field.label = f"{field.label} ({language})"
+            # Not a file to upload, for example.
+            if db_field.language == "en" and isinstance(
+                field.widget, forms.TextInput | forms.Textarea
+            ):
+                field.widget.attrs["dir"] = "ltr"
         return field
 
 

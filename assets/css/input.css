@@ -6,6 +6,9 @@
 /* Read class names from the templates only. */
 @import "tailwindcss" source(none);
 @source "../../templates";
+/* The panel has the styles of Unfold, and these are changed parts of it. */
+@source not "../../templates/admin";
+@source not "../../templates/unfold";
 
 /* The font paths are relative to static/css/site.css. */
 @font-face {
