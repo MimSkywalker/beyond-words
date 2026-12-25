@@ -121,7 +121,7 @@ class SiteSettingsAdmin(
     fieldsets = [
         (_("Name and introduction"), {"fields": ["site_name", "tagline", "intro", "photo"]}),
         (_("Homepage"), {"fields": ["hero_title", "hero_subtitle"]}),
-        (_("Contact details"), {"fields": ["email", "phone", "footer_text"]}),
+        (_("Contact details"), {"fields": [("email", "message_email"), "phone", "footer_text"]}),
         (
             _("Social links"),
             {

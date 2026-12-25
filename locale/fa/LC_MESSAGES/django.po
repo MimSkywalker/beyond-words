@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 22:33+0330\n"
+"POT-Creation-Date: 2026-12-25 08:56+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -33,6 +33,142 @@ msgstr "مدیریت سایت"
 #: contact/apps.py core/sections.py
 msgid "Contact"
 msgstr "ارتباط با من"
+
+#: contact/models.py
+msgid "People"
+msgstr "افراد"
+
+#: contact/models.py
+msgid "Open book"
+msgstr "کتاب باز"
+
+#: contact/models.py
+msgid "Clipboard with a check mark"
+msgstr "تخته با تیک"
+
+#: contact/models.py
+msgid "Page with a magnifier"
+msgstr "برگه با ذره‌بین"
+
+#: contact/models.py
+msgid "Pen"
+msgstr "قلم"
+
+#: contact/models.py
+msgid "Presentation board"
+msgstr "تابلوی ارائه"
+
+#: contact/models.py
+msgid "Handshake"
+msgstr "دست دادن"
+
+#: contact/models.py
+msgid "Feather"
+msgstr "پر"
+
+#: contact/models.py
+msgid "Speech bubble with a quotation mark"
+msgstr "حباب گفت‌وگو با علامت نقل‌قول"
+
+#: contact/models.py
+msgid "Graduation cap"
+msgstr "کلاه فارغ‌التحصیلی"
+
+#: contact/models.py
+msgid "Two alphabets"
+msgstr "حروف دو زبان"
+
+#: contact/models.py
+msgid "Microphone"
+msgstr "میکروفون"
+
+#: contact/models.py
+msgid "Globe"
+msgstr "کرهٔ زمین"
+
+#: contact/models.py
+msgid "Light bulb"
+msgstr "لامپ"
+
+#: contact/models.py
+msgid "service title"
+msgstr "عنوان خدمت"
+
+#: contact/models.py
+msgid "Also an option of the message subject in the contact form."
+msgstr "این عنوان در فرم تماس، یکی از گزینه‌های «موضوع پیام» هم هست."
+
+#: contact/models.py resume/models.py
+msgid "short description"
+msgstr "توضیح کوتاه"
+
+#: contact/models.py
+msgid "One short sentence under the title. You can leave it empty."
+msgstr "یک جملهٔ کوتاه که زیر عنوان می‌آید و می‌تواند خالی بماند."
+
+#: contact/models.py
+msgid "icon"
+msgstr "آیکون"
+
+#: contact/models.py
+msgid "service"
+msgstr "خدمت"
+
+#: contact/models.py
+msgid "services"
+msgstr "خدمات"
+
+#: contact/models.py
+msgid "sender name"
+msgstr "نام فرستنده"
+
+#: contact/models.py
+msgid "sender email"
+msgstr "ایمیل فرستنده"
+
+#: contact/models.py
+msgid "sender phone"
+msgstr "تلفن فرستنده"
+
+#: contact/models.py
+msgid "message subject"
+msgstr "موضوع پیام"
+
+#: contact/models.py
+msgid "message text"
+msgstr "متن پیام"
+
+#: contact/models.py
+msgid "page language"
+msgstr "زبان صفحه"
+
+#: contact/models.py
+msgid "received at"
+msgstr "زمان دریافت"
+
+#: contact/models.py core/models.py
+msgid "status"
+msgstr "وضعیت"
+
+#: contact/models.py
+msgid "Unread"
+msgstr "خوانده‌نشده"
+
+#: contact/models.py
+msgid "Read"
+msgstr "خوانده‌شده"
+
+#: contact/models.py
+msgid "code made from the IP address"
+msgstr "کد ساخته‌شده از نشانی IP"
+
+#: contact/models.py
+msgid "message"
+msgstr "پیام"
+
+#: contact/models.py
+msgid "messages"
+msgstr "پیام‌ها"
 
 #: core/admin.py
 msgid "Update all texts"
@@ -495,8 +631,24 @@ msgid "footer text"
 msgstr "متن فوتر"
 
 #: core/models.py
-msgid "email"
-msgstr "ایمیل"
+msgid "public email"
+msgstr "ایمیل نمایشی"
+
+#: core/models.py
+msgid ""
+"Visitors see this address on the site. If it is empty, no email is shown."
+msgstr "بازدیدکننده‌ها این نشانی را در سایت می‌بینند. اگر خالی باشد، ایمیلی نمایش داده نمی‌شود."
+
+#: core/models.py
+msgid "email for receiving messages"
+msgstr "ایمیل دریافت پیام‌ها"
+
+#: core/models.py
+msgid ""
+"Messages of the contact form are sent to this address. Visitors do not see "
+"it. If it is empty, they are sent to the public email. If both are empty, "
+"messages are only in this panel."
+msgstr "پیام‌های فرم تماس به این نشانی فرستاده می‌شود و بازدیدکننده‌ها آن را نمی‌بینند. اگر خالی باشد، پیام‌ها به ایمیل نمایشی می‌رود. اگر هر دو خالی باشند، پیام‌ها فقط در همین پنل می‌ماند."
 
 #: core/models.py
 msgid "phone"
@@ -607,10 +759,6 @@ msgstr "پیش‌نویس"
 #: core/models.py
 msgid "Published"
 msgstr "منتشرشده"
-
-#: core/models.py
-msgid "status"
-msgstr "وضعیت"
 
 #: core/models.py
 msgid "publication date"
@@ -1226,10 +1374,6 @@ msgstr "عنوان شغل"
 #: resume/models.py
 msgid "workplace"
 msgstr "محل کار"
-
-#: resume/models.py
-msgid "short description"
-msgstr "توضیح کوتاه"
 
 #: resume/models.py
 msgid "work or teaching item"

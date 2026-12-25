@@ -9,6 +9,7 @@ from django.template import Context, Template
 from django.template.loader import render_to_string
 from django.utils import translation
 
+from contact.models import Service
 from core.models import SiteSettings
 from core.templatetags.icons import icon
 from tests.testapp.factories import ArticleFactory
@@ -42,6 +43,8 @@ def test_every_icon_file_is_used_and_has_its_license():
     used = set(re.findall(r'{% icon "([\w-]+)"', text)) | set(
         re.findall(r"vendor/lucide/([\w-]+)\.svg", text)
     )
+    # Fateme chooses these in the panel, so no template names them.
+    used |= set(Service.Icon.values)
     assert used == names
 
 

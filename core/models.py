@@ -36,7 +36,21 @@ class SiteSettings(models.Model):
     hero_subtitle = models.CharField(_("homepage second sentence"), max_length=300, blank=True)
     footer_text = models.CharField(_("footer text"), max_length=200, blank=True)
 
-    email = models.EmailField(_("email"), blank=True)
+    email = models.EmailField(
+        _("public email"),
+        blank=True,
+        help_text=_("Visitors see this address on the site. If it is empty, no email is shown."),
+    )
+    # Never shown on the site.
+    message_email = models.EmailField(
+        _("email for receiving messages"),
+        blank=True,
+        help_text=_(
+            "Messages of the contact form are sent to this address. Visitors do not see it. "
+            "If it is empty, they are sent to the public email. "
+            "If both are empty, messages are only in this panel."
+        ),
+    )
     phone = models.CharField(_("phone"), max_length=30, blank=True)
 
     telegram_url = models.URLField(_("Telegram link"), blank=True)
