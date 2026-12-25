@@ -1,13 +1,19 @@
 """The approved look of the site. The pages show only demo data, on a fixed day."""
 
+from base64 import b64encode
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+from django.conf import settings as site_settings
 from django.core.management import call_command
 from PIL import Image
 from playwright.sync_api import expect
 
+from contact.demo import MESSAGES
+from contact.models import ContactMessage
+from contact.notification import build_email
+from contact.tests.utils import restore_default_services
 from core.models import SiteSettings
 from resume.models import ResumeProfile
 from resume.tests.factories import pdf_file
@@ -122,6 +128,74 @@ def test_resume_on_paper(watched_page, live_server, language):
     page.emulate_media(media="print")
     page.goto(f"{live_server.url}/{language}/resume/", wait_until="networkidle")
     check_snapshot(page.locator("main"), f"resume-print-{language}")
+
+
+@pytest.mark.parametrize("language", ["fa", "en"])
+def test_contact(watched_page, live_server, width, language):
+    restore_default_services()
+    page = watched_page
+    page.goto(f"{live_server.url}/{language}/contact/", wait_until="networkidle")
+    check_snapshot(page.locator("main"), f"contact-{language}-{width}")
+
+    page.locator("#id_name").fill("Sample Visitor")
+    page.locator("#id_email").fill("visitor@example")
+    page.locator("main form button").click()
+    expect(page.locator("main [role=alert]").first).to_be_visible()
+    page.wait_for_load_state("networkidle")
+    check_snapshot(page.locator("#message"), f"contact-error-{language}-{width}")
+
+    page.locator("#id_email").fill("visitor@example.com")
+    page.locator("#id_subject").select_option("other")
+    page.locator("#id_body").fill("Sample message")
+    page.locator("main form button").click()
+    expect(page.locator("main [role=status]")).to_be_visible()
+    page.wait_for_load_state("networkidle")
+    check_snapshot(page.locator("#message"), f"contact-success-{language}-{width}")
+
+
+@pytest.mark.parametrize("language", ["fa", "en"])
+def test_contact_on_paper(watched_page, live_server, language):
+    restore_default_services()
+    page = watched_page
+    # The width of A4 without its margins.
+    page.set_viewport_size({"width": 673, "height": 1009})
+    page.emulate_media(media="print")
+    page.goto(f"{live_server.url}/{language}/contact/", wait_until="networkidle")
+    check_snapshot(page.locator("main"), f"contact-print-{language}")
+
+
+def use_our_font_as_tahoma(page):
+    """Show an email in Shabnam, because not every computer has the font of the real email."""
+    rules = []
+    for weight, name in [(400, "Regular"), (700, "Bold")]:
+        file = site_settings.BASE_DIR / f"static/fonts/shabnam/Shabnam-{name}.woff2"
+        data = b64encode(file.read_bytes()).decode()
+        rules.append(
+            f"@font-face {{ font-family: Tahoma; font-weight: {weight};"
+            f" src: url(data:font/woff2;base64,{data}); }}"
+        )
+    page.add_style_tag(content="".join(rules))
+    loaded = page.evaluate(
+        """async () => {
+            await document.fonts.ready;
+            return [...document.fonts].map((font) => font.status);
+        }"""
+    )
+    assert loaded == ["loaded", "loaded"]
+
+
+@pytest.mark.parametrize("email_width", [600, 390])
+@pytest.mark.parametrize(("language", "number"), [("fa", 1), ("en", 2)], ids=["fa", "en"])
+def test_contact_email(page, email_width, language, number):
+    # The first message is Persian and has a phone number; the second is English and has none.
+    message = ContactMessage(**MESSAGES[number - 1])
+    assert message.language == language
+    url = f"https://example.com/admin/contact/contactmessage/{number}/change/"
+    email = build_email(message, "messages@example.com", url)
+    page.set_viewport_size({"width": email_width, "height": 500})
+    page.set_content(email.alternatives[0][0])
+    use_our_font_as_tahoma(page)
+    check_snapshot(page.locator("body"), f"contact-email-{language}-{email_width}")
 
 
 @pytest.mark.urls("tests.testapp.root_urls")
