@@ -114,6 +114,16 @@ def test_footer_year_and_credit(client, monkeypatch, language, moment, texts):
 
 
 @pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("language", "name"), [("fa", "محمد مقدم‌نژاد"), ("en", "Mohammad Moghaddamnezhad")]
+)
+def test_only_the_name_in_the_credit_is_a_link(client, language, name):
+    footer = get_part(client.get(f"/{language}/").content.decode(), "footer")
+    links = re.findall(r'<a href="(https?:[^"]*)"[^>]*>(.*?)</a>', footer)
+    assert links == [("http://momone.ir/", f"<strong>{name}</strong>")]
+
+
+@pytest.mark.django_db
 def test_header_marks_the_current_page_and_language(client):
     SiteSettings(show_school=True).save()
     page = client.get("/en/school/").content.decode()

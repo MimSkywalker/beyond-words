@@ -1689,8 +1689,12 @@ msgid "© %(year)s %(name)s. All rights reserved."
 msgstr "© %(year)s %(name)s. تمامی حقوق محفوظ است."
 
 #: templates/components/site_footer.html
-msgid "Designed and built by <strong>Mohammad Moghaddamnezhad</strong>"
-msgstr "طراحی و ساخت: <strong>محمد مقدم‌نژاد</strong>"
+#, python-format
+msgid ""
+"Designed and built by <a href=\"%(url)s\"><strong>Mohammad Moghaddamnezhad</"
+"strong></a>"
+msgstr ""
+"طراحی و ساخت: <a href=\"%(url)s\"><strong>محمد مقدم‌نژاد</strong></a>"
 
 #: templates/components/site_header.html
 msgid "Open the menu"
