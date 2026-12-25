@@ -199,6 +199,10 @@ The files show the site name of the moment they were printed: `--reset` prints t
 `--only resume --reset` deletes only items that are exactly as they were made and PDF files that
 hold a hidden demo mark, so edited items and uploaded files are kept.
 
+For the contact page it makes five sample messages. `--only contact --reset` deletes only messages
+that are exactly the same as a sample, whether they are read or not. It never touches the services
+or a real message. The page stays hidden until it is turned on in the site settings.
+
 The command refuses to run when `DEBUG` is off, unless `--allow-staging` is given.
 Never use that option on the live site.
 

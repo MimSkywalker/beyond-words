@@ -58,6 +58,18 @@ def test_filled_row_is_not_changed_at_all(seed_demo, real):
     assert SiteSettings.objects.values().get() == before
 
 
+def test_receiving_address_is_never_added_to_settings_that_are_filled_in(seed_demo):
+    SiteSettings(email="real@example.org", show_contact=True).save()
+    seed_demo()
+    assert SiteSettings.objects.get().message_email == ""
+    # The same after a person emptied the address of the demo.
+    seed_demo("--reset")
+    assert SiteSettings.objects.get().message_email == "messages@example.com"
+    SiteSettings.objects.update(message_email="")
+    seed_demo()
+    assert SiteSettings.objects.get().message_email == ""
+
+
 def test_running_again_changes_nothing_and_makes_no_copies(seed_demo, settings):
     seed_demo()
     before = SiteSettings.objects.values().get()
@@ -108,6 +120,7 @@ def test_real_and_changed_images_are_kept(seed_demo):
 
 def test_contact_details_are_fake():
     assert demo.SETTINGS["email"].endswith("@example.com")
+    assert demo.SETTINGS["message_email"].endswith("@example.com")
     assert set(re.sub(r"\D", "", demo.SETTINGS["phone"]).removeprefix("98")) == {"0"}
     urls = [value for name, value in demo.SETTINGS.items() if name.endswith("_url")]
     assert all(url.startswith("https://example.com/") for url in urls)
