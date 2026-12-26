@@ -1,5 +1,7 @@
 import gettext
+import hashlib
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -8,6 +10,7 @@ from pathlib import Path
 
 import pytest
 import unfold
+from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group, Permission
 from django.urls import NoReverseMatch, reverse
@@ -54,7 +57,7 @@ def test_menu_has_the_order_of_the_site_and_no_groups(fateme):
     first, *middle, last = menu(response)
     assert first == (fa("Shared settings and content"), CORE_ITEMS)
     # The test app is not a section of the site, so it comes after the sections.
-    assert [title for title, _items in middle] == [fa("Résumé"), "Testapp"]
+    assert [title for title, _items in middle] == [fa("Résumé"), fa("Contact"), "Testapp"]
     assert last[0] == fa("User account")
     assert len(last[1]) == 1
     # The start page has the same order.
@@ -272,3 +275,89 @@ def test_images_have_a_menu_icon_and_the_code_to_copy(fateme):
     page = fateme.get(reverse("admin:core_mediaimage_changelist"))
     assert "![[wave.png]]" in page.content.decode()
     assert page.context["sidebar_navigation"][0]["items"][1]["icon"] == "image"
+
+
+def get_direction(page, name):
+    """Return the direction of a form field, or None if it follows the Persian page."""
+    field = re.search(rf'<(?:input|textarea)[^>]* name="{name}"[^>]*>', page)[0]
+    found = re.search(r' dir="(\w+)"', field)
+    return found and found[1]
+
+
+@pytest.mark.parametrize(
+    ("url", "english", "others"),
+    [
+        (
+            "/admin/core/sitesettings/add/",
+            ["site_name_en", "intro_en", "footer_text_en"],
+            ["site_name_fa", "intro_fa", "footer_text_fa", "telegram_url"],
+        ),
+        ("/admin/contact/service/add/", ["title_en", "description_en"], ["title_fa"]),
+        (
+            "/admin/resume/experience/add/",
+            ["title_en", "description_en"],
+            ["title_fa", "description_fa", "start_year_gregorian"],
+        ),
+        ("/admin/resume/resumeprofile/add/", ["intro_en"], ["intro_fa", "pdf_en"]),
+        # The Markdown editor sets its own direction.
+        (f"{LIST_URL}add/", ["title_en", "summary_en"], ["title_fa", "body_md_en", "body_md_fa"]),
+    ],
+)
+def test_english_texts_are_written_from_left_to_right(fateme, url, english, others):
+    page = fateme.get(url).content.decode()
+    assert {name: get_direction(page, name) for name in english} == dict.fromkeys(english, "ltr")
+    assert {name: get_direction(page, name) for name in others} == dict.fromkeys(others)
+
+
+def test_phone_help_text_keeps_the_number_left_to_right(fateme):
+    page = fateme.get("/admin/core/sitesettings/add/").content.decode()
+    assert '<span dir="ltr">+98 000 000 0000</span>. در سایت نمایش داده می‌شود.' in page
+
+
+def get_count(page):
+    return " ".join(
+        re.search(r'<div class="py-4" data-count>(.*?)</div>', page, re.DOTALL)[1].split()
+    )
+
+
+@pytest.mark.parametrize(("number", "shown"), [(0, "۰"), (1, "۱"), (12, "۱۲")])
+def test_count_of_a_list_is_in_correct_persian(fateme, number, shown):
+    ArticleFactory.create_batch(number)
+    page = fateme.get(LIST_URL).content.decode()
+    assert get_count(page) == f"{shown} {Article._meta.verbose_name}"
+
+
+def test_every_list_uses_the_same_count(fateme):
+    urls = [
+        reverse(f"admin:{model._meta.app_label}_{model._meta.model_name}_changelist")
+        for model in admin.site._registry
+    ]
+    # A model with one row has no list.
+    pages = [response for url in urls if (response := fateme.get(url)).status_code == 200]
+    assert len(pages) > 8
+    for response in pages:
+        with translation.override("fa"):
+            name = str(response.context["cl"].opts.verbose_name)
+        assert re.fullmatch(rf"[۰-۹]+ {re.escape(name)}", get_count(response.content.decode()))
+
+
+def test_action_bar_counts_all_pages_with_persian_digits(fateme, monkeypatch):
+    monkeypatch.setattr(admin.site.get_model_admin(Article), "list_per_page", 2)
+    ArticleFactory.create_batch(3)
+    page = fateme.get(LIST_URL).content.decode()
+    assert 'data-actions-icnt="2" data-text="# از ۲ انتخاب شده"' in page
+    assert "هر ۳ مورد انتخاب شده" in page
+    assert f"انتخاب هر ۳ {Article._meta.verbose_name}" in page
+
+
+def test_changed_parts_of_unfold_are_the_ones_we_copied():
+    """If this fails after an update, compare our two templates with the new files of Unfold."""
+    folder = Path(unfold.__file__).parent / "templates"
+    codes = {
+        name: hashlib.sha256((folder / name).read_bytes()).hexdigest()[:16]
+        for name in ["admin/actions.html", "unfold/helpers/pagination_default.html"]
+    }
+    assert codes == {
+        "admin/actions.html": "4cb3331602a67fa1",
+        "unfold/helpers/pagination_default.html": "fad73d3c053476ef",
+    }

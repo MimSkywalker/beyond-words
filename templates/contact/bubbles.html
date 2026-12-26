@@ -1,0 +1,21 @@
+{% comment %}
+  Two speech bubbles in a circle, with the circles behind them. Only a decoration.
+  The drawings are for a left-to-right page, and Persian mirrors them. On a phone they get smaller
+  with the band, around the same center, so that the title beside them keeps its space.
+{% endcomment %}
+<div class="absolute end-0 top-[calc(92px-var(--drawing)*0.535)] aspect-[172/190] w-(--drawing) lg:top-0 lg:h-85 lg:w-115 print:hidden" aria-hidden="true" data-bubbles>
+  <svg class="size-full overflow-visible rtl:-scale-x-100 lg:hidden" viewBox="0 0 172 190">
+    <circle cx="158" cy="122" r="58" class="fill-gray" />
+    <circle cx="172" cy="0" r="128" class="fill-none stroke-orange" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+  </svg>
+  <svg class="hidden size-full rtl:-scale-x-100 lg:block" viewBox="0 0 460 340">
+    <circle cx="460" cy="340" r="230" class="fill-gray" />
+    <circle cx="460" cy="340" r="286" class="fill-none stroke-orange" stroke-width="2" />
+  </svg>
+  <svg class="absolute start-0 top-[6.3%] w-[93%] stroke-[1.5] rtl:-scale-x-100 lg:start-4.5 lg:top-7 lg:w-71 lg:stroke-2" viewBox="0 0 284 284">
+    <circle cx="142" cy="142" r="140" class="fill-none stroke-orange" vector-effect="non-scaling-stroke" />
+    <path d="M108 63h128a22 22 0 0 1 22 22v63a22 22 0 0 1-22 22h-4v30l-34-30h-90a22 22 0 0 1-22-22V85a22 22 0 0 1 22-22z" class="fill-peach stroke-none" />
+    <path d="M38 118h118a20 20 0 0 1 20 20v54a20 20 0 0 1-20 20H72l-30 28v-28h-4a20 20 0 0 1-20-20v-54a20 20 0 0 1 20-20z" class="fill-bg stroke-text" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+    <g class="fill-text stroke-none"><circle cx="71" cy="165" r="5" /><circle cx="97" cy="165" r="5" /><circle cx="123" cy="165" r="5" /></g>
+  </svg>
+</div>

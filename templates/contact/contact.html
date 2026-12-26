@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% load i18n icons formatting %}
+{% comment %} No service and no contact detail is written here: they all come from the panel. {% endcomment %}
+
+{% block title %}{{ section.label }} | {{ site.display_name }}{% endblock %}
+
+{% block main_class %}flex-1 wrap-anywhere{% endblock %}
+
+{% block content %}
+  <div class="@container relative overflow-hidden color-band [--drawing:min(80cqw-160px,172px)] print:bg-transparent" data-band>
+    {% include "contact/bubbles.html" only %}
+    <div class="site-container relative flex flex-col justify-center pt-[54px] pb-8 lg:min-h-85 lg:py-14 print:min-h-0 print:p-0">
+      <div class="lg:me-105 xl:me-110 print:me-0">
+        <p class="hidden text-[30px] leading-tight font-bold print:block" data-print-name>{{ site.display_name }}</p>
+        <div class="pe-[calc(var(--drawing)-12px)] lg:pe-0">{% include "components/section_title.html" with title=section.label level=1 size="hero" only %}</div>
+        <p class="mt-13 max-w-190 text-pretty text-[17px] leading-8 lg:mt-5.5 lg:text-[20px] lg:leading-9.5 en:text-[19px] en:lg:text-[23px] print:mt-2 print:leading-7">{% translate "For collaboration or any question, please use the form on this page." %}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-container print:p-0">
+    {% if services %}
+      {% translate "Services" as title %}
+      <section class="pt-11 pb-12 lg:pt-17.5 lg:pb-18 en:lg:pt-18.75 print:py-4" data-section="services">
+        {% include "components/section_title.html" with title=title level=2 only %}
+        <ul class="mt-6 grid gap-3 md:grid-cols-2 md:gap-6 wide:grid-cols-3 lg:mt-9 print:mt-3 print:gap-3">
+          {% for service in services %}
+            <li class="card flex gap-3.5 py-4.5 ps-4.5 pe-3.5 wide:flex-col wide:gap-5 lg:p-7 print:break-inside-avoid print:gap-1 print:px-4 print:py-3">
+              <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-peach lg:size-14 print:size-auto print:self-start">{% icon service.icon "size-6 lg:size-7" %}</span>
+              <div class="min-w-0">
+                <h3 class="text-balance text-[17px] leading-7 font-bold lg:text-[20px] lg:leading-8 en:text-[20px] en:font-semibold en:lg:text-[23px]">{{ service.title }}</h3>
+                {% if service.description %}<p class="mt-0.5 text-pretty text-[16px] leading-[29px] text-text/85 print:leading-6.5 print:text-text lg:mt-2 lg:text-balance lg:text-[17px] lg:leading-[31px] en:text-[18px] en:lg:leading-7.5 en:lg:text-[20px]">{{ service.description }}</p>{% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    {% translate "Send a Message" as title %}
+    <section class="pt-11 pb-14 lg:pt-18 lg:pb-22{% if services %} border-t border-border{% endif %} print:break-inside-avoid print:border-0 print:py-4" id="message" data-section="message">
+      {% include "components/section_title.html" with title=title level=2 only %}
+      {# The second column stays without contact details too, so the form keeps its width. #}
+      <div class="mt-6 grid items-start gap-5 lg:mt-9 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-6 xl:grid-cols-[minmax(0,1fr)_26rem] print:mt-3 print:block">
+        {# On paper without its frame: Chromium can leave the title alone before such a box. #}
+        <div class="card p-5 lg:p-9 print:contents" data-form-card>
+          {% if is_sent %}
+            {% url "contact:index" as form_url %}
+            {% translate "Send another message" as button_text %}
+            <div class="flex flex-col items-center py-5 text-center lg:py-9">
+              <div class="flex flex-col items-center" role="status">
+                <span class="flex size-18 items-center justify-center rounded-full bg-peach lg:size-22">{% icon "check" "size-9 lg:size-11" %}</span>
+                <p class="mt-6 text-balance text-[21px] leading-9 font-bold lg:mt-7 lg:text-[26px] lg:leading-10 en:text-[24px] en:font-semibold en:lg:text-[30px]">{% translate "Your message has been sent" %}</p>
+                <p class="mt-2 text-balance text-[17px] leading-8 lg:mt-2.5 lg:text-[18px] en:text-[19px] en:lg:text-[21px]">{% translate "Thank you for your message. I will reply to the email address you provided." %}</p>
+              </div>
+              <div class="mt-7 flex lg:mt-8">{% include "components/button.html" with url=form_url|add:"#message" text=button_text only %}</div>
+            </div>
+          {% else %}
+            {% if is_limited %}
+              {% translate "Too many messages. Please try again in an hour." as text %}
+              {% include "contact/notice.html" with text=text focus=True only %}
+            {% elif form.errors %}
+              {% translate "Your message was not sent. Please correct the marked fields." as text %}
+              {% include "contact/notice.html" with text=text only %}
+            {% endif %}
+            <form method="post" action="{% url 'contact:index' %}" class="grid gap-5 md:grid-cols-2 lg:gap-6 print:grid-cols-2 print:gap-4" novalidate>
+              {% csrf_token %}
+              {% include "contact/field.html" with field=form.name only %}
+              {% include "contact/field.html" with field=form.email only %}
+              {% include "contact/field.html" with field=form.phone optional=True only %}
+              {% include "contact/field.html" with field=form.subject only %}
+              {% include "contact/field.html" with field=form.body classes="md:col-span-2 print:col-span-2" only %}
+              <div class="sr-only" aria-hidden="true">{{ form.more_info.label_tag }} {{ form.more_info }}</div>
+              <button type="submit" class="button button-primary button-square md:min-w-45 md:justify-self-start">{% translate "Send message" %}</button>
+            </form>
+          {% endif %}
+        </div>
+        {% if site.email or site.phone_link %}
+          <section class="rounded-xl border border-gray color-band p-6 xl:p-8 print:mt-5 print:break-inside-avoid print:bg-transparent print:p-4" data-section="details">
+            <h2 class="text-[20px] leading-8 font-bold lg:text-[22px] en:text-[22px] en:font-semibold en:lg:text-[26px]">{% translate "Contact Details" %}</h2>
+            <p class="mt-1 text-[16px] leading-8 text-text/85 print:mt-0 print:text-text lg:mt-2 en:lg:mt-1 lg:text-[17px] en:text-[18px] en:lg:text-[20px]">{% translate "For direct contact" %}</p>
+            <dl class="mt-4 space-y-[23px] lg:mt-6 print:mt-2 print:grid print:grid-cols-2 print:gap-4 print:space-y-0">
+              {% if site.email %}
+                <div class="relative ps-16">
+                  <dt class="text-[15px] leading-[29px] text-text/85 print:text-text lg:text-[16px] en:text-[17px] en:lg:text-[18px]">{% icon "mail" "absolute start-0 top-[5px] size-12 rounded-full bg-bg p-[13px] text-text" %} {% translate "Email" %}</dt>
+                  <dd class="text-[17px] leading-[29px] font-bold lg:text-[18px] en:text-[19px] en:font-semibold en:lg:text-[21px]"><a href="mailto:{{ site.email }}" dir="ltr">{{ site.email }}</a></dd>
+                </div>
+              {% endif %}
+              {% if site.phone_link %}
+                <div class="relative ps-16">
+                  <dt class="text-[15px] leading-[29px] text-text/85 print:text-text lg:text-[16px] en:text-[17px] en:lg:text-[18px]">{% icon "phone" "absolute start-0 top-[5px] size-12 rounded-full bg-bg p-[13px] text-text" %} {% translate "Phone" %}</dt>
+                  <dd class="text-[17px] leading-[29px] font-bold lg:text-[18px] en:text-[19px] en:font-semibold en:lg:text-[21px]"><a href="tel:{{ site.phone_link }}" dir="ltr">{{ site.phone|site_digits }}</a></dd>
+                </div>
+              {% endif %}
+            </dl>
+          </section>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+{% endblock %}

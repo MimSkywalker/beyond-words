@@ -15,6 +15,7 @@ def skip_empty(function):
 
 
 register.filter("site_date", skip_empty(formatting.format_date))
+register.filter("site_datetime", skip_empty(formatting.format_datetime))
 register.filter("site_year", skip_empty(formatting.format_year))
 register.filter("site_digits", skip_empty(formatting.format_digits))
 register.filter("reading_time", skip_empty(formatting.format_reading_time))

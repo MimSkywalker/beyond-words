@@ -17,7 +17,7 @@
     </div>
     <div class="mt-6 border-t border-card/60 pt-3 text-[14px] leading-7 text-text/95 en:text-[15px] lg:mt-7 lg:flex lg:justify-between lg:gap-6 lg:pt-5 lg:text-[15px] lg:en:text-[16px] xl:text-[16px] xl:en:text-[18px]">
       <p>{% blocktranslate trimmed with year=now|site_year name=site.display_name %}© {{ year }} {{ name }}. All rights reserved.{% endblocktranslate %}</p>
-      <p>{% blocktranslate trimmed %}Designed and built by <strong>Mohammad Moghaddamnezhad</strong>{% endblocktranslate %}</p>
+      <p>{% blocktranslate trimmed with url="http://momone.ir/" %}Designed and built by <a href="{{ url }}"><strong>Mohammad Moghaddamnezhad</strong></a>{% endblocktranslate %}</p>
       {% if site.footer_text %}<p>{{ site.footer_text }}</p>{% endif %}
     </div>
   </div>

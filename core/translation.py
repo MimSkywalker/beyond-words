@@ -32,3 +32,19 @@ class ContentTranslationOptions(TranslationOptions):
     required_languages = {"fa": ("title",), "en": ("title",)}
     # An empty English text must stay empty and never show the Persian one.
     fallback_languages = {"default": ()}
+
+
+def ordered_item_options(model):
+    """Return the translation options for a subclass of `OrderedItem`.
+
+    English is never required to save an item. It only decides whether English shows it.
+    """
+    return type(
+        f"{model.__name__}TranslationOptions",
+        (TranslationOptions,),
+        {
+            "fields": (*model.required_texts, *model.optional_texts),
+            "required_languages": {"fa": model.required_texts},
+            "fallback_languages": {"default": ()},
+        },
+    )

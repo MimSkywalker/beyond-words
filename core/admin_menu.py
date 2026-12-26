@@ -34,19 +34,23 @@ def sidebar(request):
         {
             "title": app["name"],
             "separator": position > 0,
-            "items": [menu_item(model) for model in app["models"] if model["admin_url"]],
+            "items": [menu_item(model, request) for model in app["models"] if model["admin_url"]],
         }
         for position, app in enumerate(ordered_apps(request))
     ]
 
 
-def menu_item(model):
+def menu_item(model, request):
     model_admin = admin.site.get_model_admin(model["model"])
-    return {
+    item = {
         "title": model["name"],
         "link": model["admin_url"],
         "icon": getattr(model_admin, "menu_icon", DEFAULT_ICON),
     }
+    # A number next to the name, such as the unread messages. An empty one is not shown.
+    if get_badge := getattr(model_admin, "get_menu_badge", None):
+        item |= {"badge": get_badge(request), "badge_variant": "primary"}
+    return item
 
 
 def start_page(request, context):

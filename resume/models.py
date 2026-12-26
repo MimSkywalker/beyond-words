@@ -7,7 +7,10 @@ from django.utils.translation import get_language, gettext
 from django.utils.translation import gettext_lazy as _
 
 from core.formatting import JALALI_MONTHS, format_month
+from core.models import OrderedItem
 from core.validators import validate_pdf
+
+# DJ008 below: `OrderedItem` defines `__str__`, but Ruff does not look into other files.
 
 # The Jalali year starts in March, so the difference depends on the part of the year.
 YEAR_DIFFERENCES = (621, 622)
@@ -28,10 +31,6 @@ def jalali_year_field(name, **options):
 
 def gregorian_year_field(name, **options):
     return models.PositiveSmallIntegerField(name, **options)
-
-
-def has_text(value):
-    return bool((value or "").strip())
 
 
 class ResumeProfile(models.Model):
@@ -99,60 +98,6 @@ class ResumeProfile(models.Model):
         if language == "en" and self.pdf_en:
             return self.pdf_en, "en"
         return (self.pdf_fa, "fa") if self.pdf_fa else None
-
-
-class ResumeItemQuerySet(models.QuerySet):
-    def visible_in(self, language):
-        """Everything is visible in Persian, and only the translated items in English."""
-        if language != "en":
-            return self
-        return self.filter(
-            **{f"{name}_en__regex": r"\S" for name in self.model.required_texts},
-        )
-
-
-class ResumeItem(models.Model):
-    """Base of every item of the résumé.
-
-    An item needs no switch for English: it is there when all its required texts are translated.
-    """
-
-    class EnglishStatus(models.TextChoices):
-        SHOWN = "shown", _("Shown")
-        INCOMPLETE = "incomplete", _("Shown, but incomplete")
-        HIDDEN = "hidden", _("Not shown")
-
-    # The translated fields. Persian needs the required ones, and so does the English page.
-    required_texts = ()
-    optional_texts = ()
-
-    # Set by dragging in the admin. A new item goes to the end.
-    order = models.PositiveIntegerField(_("order"))
-
-    objects = ResumeItemQuerySet.as_manager()
-
-    class Meta:
-        abstract = True
-        ordering = ["order", "pk"]
-
-    def __str__(self):
-        return getattr(self, self.required_texts[0])
-
-    def save(self, *args, **kwargs):
-        if self.order is None:
-            last = type(self).objects.aggregate(last=models.Max("order"))["last"]
-            self.order = 0 if last is None else last + 1
-        super().save(*args, **kwargs)
-
-    @property
-    def english_status(self):
-        if not all(has_text(getattr(self, f"{name}_en")) for name in self.required_texts):
-            return self.EnglishStatus.HIDDEN
-        is_missing = any(
-            has_text(getattr(self, f"{name}_fa")) and not has_text(getattr(self, f"{name}_en"))
-            for name in self.optional_texts
-        )
-        return self.EnglishStatus.INCOMPLETE if is_missing else self.EnglishStatus.SHOWN
 
 
 def check_years(errors, jalali_field, gregorian_field, jalali, gregorian):
@@ -231,7 +176,7 @@ class PeriodModel(models.Model):
         return gettext("%(start)s – %(end)s") % {"start": start, "end": format_month(end)}
 
 
-class Education(ResumeItem, PeriodModel):
+class Education(OrderedItem, PeriodModel):
     required_texts = ("degree", "field_of_study", "university")
     optional_texts = ("faculty", "thesis_title")
 
@@ -243,7 +188,7 @@ class Education(ResumeItem, PeriodModel):
     faculty = models.CharField(_("faculty"), max_length=200, blank=True)
     thesis_title = models.CharField(_("thesis title"), max_length=300, blank=True)
 
-    class Meta(ResumeItem.Meta):
+    class Meta(OrderedItem.Meta):
         verbose_name = _("education item")
         verbose_name_plural = _("education")
 
@@ -258,18 +203,18 @@ class Education(ResumeItem, PeriodModel):
         }
 
 
-class Certificate(ResumeItem, YearModel):
+class Certificate(OrderedItem, YearModel):  # noqa: DJ008
     required_texts = ("name", "institution")
 
     name = models.CharField(_("certificate name"), max_length=200)
     institution = models.CharField(_("institution"), max_length=200)
 
-    class Meta(ResumeItem.Meta):
+    class Meta(OrderedItem.Meta):
         verbose_name = _("certificate")
         verbose_name_plural = _("certificates")
 
 
-class Experience(ResumeItem, PeriodModel):
+class Experience(OrderedItem, PeriodModel):  # noqa: DJ008
     class Kind(models.TextChoices):
         WORK = "work", _("Work")
         TEACHING = "teaching", _("Teaching")
@@ -282,12 +227,12 @@ class Experience(ResumeItem, PeriodModel):
     place = models.CharField(_("workplace"), max_length=200)
     description = models.TextField(_("short description"), blank=True)
 
-    class Meta(ResumeItem.Meta):
+    class Meta(OrderedItem.Meta):
         verbose_name = _("work or teaching item")
         verbose_name_plural = _("work and teaching")
 
 
-class Skill(ResumeItem):
+class Skill(OrderedItem):
     class Kind(models.TextChoices):
         SKILL = "skill", _("Skill")
         LANGUAGE = "language", _("Language")
@@ -315,7 +260,7 @@ class Skill(ResumeItem):
         help_text=_("Only for languages. You can leave it empty."),
     )
 
-    class Meta(ResumeItem.Meta):
+    class Meta(OrderedItem.Meta):
         verbose_name = _("skill or language")
         verbose_name_plural = _("skills and languages")
 
@@ -327,18 +272,18 @@ class Skill(ResumeItem):
             )
 
 
-class Award(ResumeItem, YearModel):
+class Award(OrderedItem, YearModel):  # noqa: DJ008
     required_texts = ("title", "awarding_body")
 
     title = models.CharField(_("award title"), max_length=200)
     awarding_body = models.CharField(_("awarding body"), max_length=200)
 
-    class Meta(ResumeItem.Meta):
+    class Meta(OrderedItem.Meta):
         verbose_name = _("award")
         verbose_name_plural = _("awards")
 
 
-class Talk(ResumeItem, YearModel):
+class Talk(OrderedItem, YearModel):  # noqa: DJ008
     required_texts = ("title", "event")
     optional_texts = ("location",)
 
@@ -359,7 +304,7 @@ class Talk(ResumeItem, YearModel):
     )
     url = models.URLField(_("link of the event"), blank=True)
 
-    class Meta(ResumeItem.Meta):
+    class Meta(OrderedItem.Meta):
         verbose_name = _("talk")
         verbose_name_plural = _("conferences and talks")
 

@@ -4,7 +4,7 @@ import pytest
 from django.template import Context, Template
 from django.utils import translation
 
-from core.formatting import format_month
+from core.formatting import format_datetime, format_month, get_direction
 
 DAY = date(2026, 12, 9)
 
@@ -69,3 +69,30 @@ def test_month_names_are_translated():
 def test_month_and_year_without_converting(language, values, text):
     with translation.override(language):
         assert format_month(*values) == text
+
+
+def test_date_with_the_time_in_tehran():
+    value = datetime(2026, 1, 1, 21, 5, tzinfo=UTC)
+    with translation.override("fa"):
+        assert format_datetime(value) == "۱۲ دی ۱۴۰۴، ۰۰:۳۵"
+    with translation.override("en"):
+        assert format_datetime(value) == "January 2, 2026, 00:35"
+
+
+@pytest.mark.parametrize(
+    ("text", "direction"),
+    [
+        ("سلام، یک پرسش دارم.", "rtl"),
+        # The first word does not decide, and neither does a long link.
+        ("IPA چیست؟", "rtl"),
+        ("نشانی: https://example.com/a-very-long-address/of-one-page/ این است", "rtl"),
+        ("Hello, I have a question.", "ltr"),
+        ("What does the word واج mean?", "ltr"),
+        ("Sample Sender", "ltr"),
+        # Without letters, the text is as the Persian text around it.
+        ("123 ...", "rtl"),
+        ("", "rtl"),
+    ],
+)
+def test_direction_follows_most_of_the_words(text, direction):
+    assert get_direction(text) == direction

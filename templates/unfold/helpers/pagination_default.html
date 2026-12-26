@@ -1,0 +1,20 @@
+{% load unfold_list formatting %}
+{% comment %}
+  The same as the file of Unfold, but the number has Persian digits, and the name after it is
+  always singular, as Persian needs.
+{% endcomment %}
+{% if pagination_required %}
+    {% for i in page_range %}
+        <div class="{% if forloop.last %}pe-2{% else %}pe-4{% endif %}">
+            {% paginator_number cl i %}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div class="py-4" data-count>
+    {% if pagination_required %}
+        -
+    {% endif %}
+
+    {{ cl.result_count|site_digits }} {{ cl.opts.verbose_name }}
+</div>

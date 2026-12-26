@@ -1,0 +1,62 @@
+{% load i18n formatting %}<!doctype html>
+{% comment %}
+  A mail program reads no style sheet, so every style is written on its element, and tables hold
+  the layout. "align" and "bgcolor" are for programs that ignore a part of the styles, and the
+  order of the text alone is enough for those that block all of them.
+{% endcomment %}
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+  </head>
+  <body dir="rtl" bgcolor="#F8F7F4" style="margin: 0; padding: 0; background-color: #F8F7F4; color: #444441; font-family: Tahoma, sans-serif; font-size: 16px; line-height: 1.8;">
+    <table role="presentation" dir="rtl" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F8F7F4" style="background-color: #F8F7F4; color: #444441; font-family: Tahoma, sans-serif; font-size: 16px; line-height: 1.8;">
+      <tr>
+        <td align="center" style="padding: 24px 12px;">
+          <table role="presentation" dir="rtl" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="width: 100%; max-width: 600px; table-layout: fixed; border-collapse: separate; background-color: #FFFFFF; border: 1px solid #E4E5E2; border-top: 4px solid #F0803C; border-radius: 12px; text-align: right;">
+            <tr>
+              <td align="right" style="padding: 24px 20px;">
+                <h1 style="margin: 0 0 16px; font-size: 20px; line-height: 1.6;">{% translate "A new message has arrived from the contact form of the site." %}</h1>
+                <table dir="rtl" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout: fixed; color: #444441; font-size: 16px; line-height: 1.8; text-align: right;" data-details>
+                  <tr>
+                    <th scope="row" align="right" valign="top" width="36%" style="padding: 6px 0 6px 8px; font-weight: normal; text-align: right;">{% translate "sender name" %}:</th>
+                    <td align="right" valign="top" style="padding: 6px 0; overflow-wrap: anywhere; word-break: break-word;"><strong dir="{{ name_direction }}">{{ name }}</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row" align="right" valign="top" width="36%" style="padding: 6px 0 6px 8px; font-weight: normal; text-align: right;">{% translate "sender email" %}:</th>
+                    <td align="right" valign="top" style="padding: 6px 0; overflow-wrap: anywhere; word-break: break-word;"><a href="{{ email_link }}" dir="ltr" style="color: #444441;">{{ message.email }}</a></td>
+                  </tr>
+                  {% if phone %}
+                    <tr>
+                      <th scope="row" align="right" valign="top" width="36%" style="padding: 6px 0 6px 8px; font-weight: normal; text-align: right;">{% translate "sender phone" %}:</th>
+                      <td align="right" valign="top" style="padding: 6px 0; overflow-wrap: anywhere; word-break: break-word;"><span dir="ltr">{{ phone }}</span></td>
+                    </tr>
+                  {% endif %}
+                  <tr>
+                    <th scope="row" align="right" valign="top" width="36%" style="padding: 6px 0 6px 8px; font-weight: normal; text-align: right;">{% translate "message subject" %}:</th>
+                    <td align="right" valign="top" style="padding: 6px 0; overflow-wrap: anywhere; word-break: break-word;">{{ subject }}</td>
+                  </tr>
+                </table>
+                <h2 style="margin: 20px 0 8px; font-size: 16px; line-height: 1.8;">{% translate "message text" %}:</h2>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F8F7F4" style="table-layout: fixed; border-collapse: separate; background-color: #F8F7F4; border: 1px solid #E4E5E2; border-radius: 8px; color: #444441; font-size: 16px; line-height: 1.8;">
+                  <tr>
+                    <td dir="{{ body_direction }}" align="{{ body_side }}" style="padding: 16px; overflow-wrap: anywhere; word-break: break-word; text-align: {{ body_side }};" data-body>{{ message.body|linebreaksbr }}</td>
+                  </tr>
+                </table>
+                <p style="margin: 20px 0;">{% translate "To answer the sender, reply to this email." %}</p>
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse: separate;">
+                  <tr>
+                    <td align="center" bgcolor="#F0803C" style="background-color: #F0803C; border-radius: 8px;"><a href="{{ panel_url }}" style="display: inline-block; padding: 12px 28px; color: #444441; font-size: 16px; font-weight: bold; text-decoration: none;" data-button><span style="color: #444441;">{% translate "Open in the panel" %}</span></a></td>
+                  </tr>
+                </table>
+                <p style="margin: 16px 0 0; font-size: 14px; overflow-wrap: anywhere; word-break: break-word;">{% translate "If the button does not work, open this link:" %}<br><a href="{{ panel_url }}" dir="ltr" style="color: #444441;" data-link>{{ panel_url }}</a></p>
+                <p style="margin: 20px 0 0; padding-top: 12px; border-top: 1px solid #E4E5E2; font-size: 14px;">{% translate "page language" %}: {{ message.get_language_display }}<br>{% translate "received at" %}: {{ message.created_at|site_datetime }}</p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

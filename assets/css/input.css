@@ -6,6 +6,11 @@
 /* Read class names from the templates only. */
 @import "tailwindcss" source(none);
 @source "../../templates";
+/* The panel has the styles of Unfold, and these are changed parts of it. */
+@source not "../../templates/admin";
+@source not "../../templates/unfold";
+/* An email has its styles on its own elements. */
+@source not "../../templates/contact/email.html";
 
 /* The font paths are relative to static/css/site.css. */
 @font-face {
@@ -649,6 +654,113 @@
     }
   }
 
+  /* A label with an input, a select or a textarea. */
+  .field {
+    /* Paler than the text, and still easy to read: 5.2 to 1 on white. */
+    --pale: color-mix(in srgb, var(--color-text) 78%, var(--color-card));
+
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    /* A select is as wide as its longest option, unless something stops it. */
+    min-width: 0;
+
+    @variant en {
+      font-size: 1.25rem;
+    }
+
+    :is(input, select, textarea) {
+      appearance: none;
+      background-color: var(--color-card);
+      border: 1px solid var(--color-gray);
+      border-radius: 8px;
+      display: block;
+      height: 56px;
+      padding-inline: 18px;
+      width: 100%;
+
+      /* The second pixel of the line is a shadow, so that nothing moves. */
+      &[aria-invalid="true"] {
+        border-color: var(--color-orange);
+        box-shadow: 0 0 0 1px var(--color-orange);
+      }
+    }
+
+    ::placeholder {
+      color: var(--pale);
+      opacity: 1;
+    }
+
+    select {
+      padding-inline-end: 48px;
+      text-overflow: ellipsis;
+
+      /* Nothing is chosen yet. */
+      &:has(option[value=""]:checked) {
+        color: var(--pale);
+      }
+    }
+
+    option {
+      color: var(--color-text);
+    }
+
+    textarea {
+      height: 160px;
+      min-height: 56px;
+      padding-block: 14px;
+      resize: vertical;
+
+      @variant lg {
+        height: 180px;
+      }
+    }
+
+    /* An address or a number is written from left to right, but starts where the label does. */
+    [dir="rtl"] & [dir="ltr"] {
+      text-align: end;
+    }
+  }
+
+  .field-error {
+    display: flex;
+    font-size: 1rem;
+    gap: 8px;
+    line-height: 28px;
+    margin-block-start: 8px;
+
+    @variant en {
+      font-size: 1.125rem;
+    }
+  }
+
+  /* A message about the whole form. The icon says that it is a problem, not only the color. */
+  .notice {
+    align-items: flex-start;
+    /* #FCF2EC */
+    background-color: color-mix(in srgb, var(--color-peach) 34%, var(--color-card));
+    border: 1px solid var(--color-orange);
+    border-radius: 8px;
+    display: flex;
+    font-size: 1.0625rem;
+    gap: 12px;
+    line-height: 27px;
+    padding: 15px 18px;
+
+    @variant en {
+      font-size: 1.25rem;
+    }
+
+    /* The outline goes around the whole box, not only around its text. */
+    &:has(:focus-visible) {
+      outline: 2px solid var(--color-text);
+      outline-offset: 3px;
+    }
+
+    :focus-visible {
+      outline: none;
+    }
+  }
+
   /* The colored band at the top of a page. On white, not on the background of the page. */
   .color-band {
     background-color: color-mix(in srgb, var(--color-gray) 50%, var(--color-card));
@@ -740,6 +852,26 @@
 
   .timeline > li:not(:last-child) {
     padding-block-end: 14px;
+  }
+
+  /* On paper nobody can scroll, so a long message needs its full height. */
+  .field textarea {
+    field-sizing: content;
+    height: auto;
+    min-height: 160px;
+    resize: none;
+  }
+
+  /* The examples in an empty field would look like an answer. */
+  .field ::placeholder,
+  .field select:has(option[value=""]:checked) {
+    color: transparent;
+  }
+
+  /* The place of the keyboard means nothing on paper. */
+  .field :focus-visible,
+  .notice:has(:focus-visible) {
+    outline: none;
   }
 
   .resume-line,

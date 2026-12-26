@@ -21,6 +21,8 @@ linguistics school, journal and contact) are placeholder pages for now.
 - **Résumé:** education, certificates, work, skills, awards and talks, ordered by dragging, with
   a PDF file for each language. Years are typed in both calendars. An item is in the English
   résumé when its main texts are translated. The page also has a layout for printing on A4.
+- **Contact:** the services, a contact form, and the messages in the admin with the number of
+  unread ones. New messages also arrive by email.
 - **Admin:** in Persian, with the colors of the site, and with switches that show or hide each
   section.
 - **No outside requests:** fonts, icons and scripts are all served by the site itself.
@@ -77,8 +79,13 @@ Run every command from the project folder.
 .venv/bin/pytest -m "not e2e"          # fast tests
 .venv/bin/pytest -m "not e2e" --cov    # fast tests with coverage
 .venv/bin/pytest -m e2e                # browser tests
-.venv/bin/pytest                       # all tests
+.venv/bin/pytest                       # all tests, one after another
+.venv/bin/python scripts/run_tests.py  # all tests in five parallel parts, two to three times faster
 ```
+
+The parallel run needs about 2 GB of free memory. Each part has its own test database, which is
+deleted at the end, also after a failure or Ctrl+C. The output of the parts is in
+`test-results/parallel/`.
 
 Some browser tests compare the pages with the reference images in `tests/e2e/snapshots/`.
 The difference is saved in `test-results/snapshots/`. After a planned change of the look, save new
@@ -154,6 +161,27 @@ is published:
 Markdown engine, and both editors with their live preview. Run `seed_demo` first for the images,
 and log in to the admin for the editors. The page exists only in development, never in production.
 
+## Contact form
+
+Messages are saved in the database. One visitor can send 5 messages in an hour: the site counts
+the saved ones with the same code, which is made from the address of the visitor and
+`DJANGO_SECRET_KEY`. The address itself is never saved or logged.
+
+By default the address is the one that connects to the server, and `X-Forwarded-For` is ignored,
+because a visitor can write anything in it. If the site runs behind proxies of its own, set
+`TRUSTED_PROXY_COUNT` in `.env` to their number. The wrong number puts all visitors under one limit,
+or lets them avoid it, so check it on every new server.
+
+After a message is saved, an email in Persian goes to the address for receiving messages in the
+site settings, or to the public email if that is empty. If sending fails, the message stays saved
+and the log gets its number and the type of the error, without anything about the visitor.
+
+In development, emails are printed in the terminal. To see them in a mail program, run
+[Mailpit](https://mailpit.axllent.org/) and use the values in `.env.example`.
+
+**In production, `EMAIL_HOST` and `DEFAULT_FROM_EMAIL` are required.** If one is missing, the site
+does not start, and the error names it. `.env.example` lists the other `EMAIL_` settings.
+
 ## Demo data
 
 ```bash
@@ -170,6 +198,10 @@ everything else is made, and sample PDF files that are already there are kept.
 The files show the site name of the moment they were printed: `--reset` prints them again.
 `--only resume --reset` deletes only items that are exactly as they were made and PDF files that
 hold a hidden demo mark, so edited items and uploaded files are kept.
+
+For the contact page it makes five sample messages. `--only contact --reset` deletes only messages
+that are exactly the same as a sample, whether they are read or not. It never touches the services
+or a real message. The page stays hidden until it is turned on in the site settings.
 
 The command refuses to run when `DEBUG` is off, unless `--allow-staging` is given.
 Never use that option on the live site.

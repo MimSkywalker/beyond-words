@@ -217,3 +217,34 @@ def test_without_scripts_the_footer_is_the_menu(browser, live_server):
     page.locator("footer nav a").last.click()
     expect(page).to_have_url(f"{live_server.url}/fa/contact/")
     context.close()
+
+
+@pytest.mark.parametrize("language", ["fa", "en"])
+def test_link_in_the_credit_looks_like_plain_text(page, live_server, width, language):
+    page.route("http://momone.ir/", lambda route: route.fulfill(body="The site of the builder"))
+    url = f"{live_server.url}/{language}/school/"
+    footer = page.locator("body > footer")
+    link = footer.locator('a[href="http://momone.ir/"]')
+
+    page.goto(url, wait_until="networkidle")
+    first = footer.screenshot()
+    link.hover()
+    assert footer.screenshot() == first
+    expect(link).to_have_css("text-decoration-line", "none")
+
+    # The same text without a link has exactly the same look.
+    page.mouse.move(0, 0)
+    link.evaluate("link => link.replaceWith(...link.childNodes)")
+    assert footer.screenshot() == first
+
+    page.reload(wait_until="networkidle")
+    link.click()
+    expect(page).to_have_url("http://momone.ir/")
+    page.goto(url, wait_until="networkidle")
+    page.mouse.move(0, 0)
+    assert footer.screenshot() == first
+
+    footer.locator("nav a").last.focus()
+    # The email, the phone, and then the name.
+    assert tab_through(page, 3)[-1] == link.inner_text()
+    assert footer.screenshot() != first

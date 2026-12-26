@@ -32,6 +32,7 @@ SETTINGS = {
     "footer_text_fa": "زبان · ذهن · جامعه",
     "footer_text_en": "Language · Mind · Society",
     "email": "fateme@example.com",
+    "message_email": "messages@example.com",
     "phone": "+98 000 000 0000",
     "telegram_url": "https://example.com/telegram",
     "instagram_url": "https://example.com/instagram",

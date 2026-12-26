@@ -24,7 +24,10 @@ from .sections import SECTIONS
 
 
 class LanguageLabelsMixin:
-    """Write the language of a translated field in words, instead of "[fa]" and "[en]"."""
+    """Write the language of a translated field in words, instead of "[fa]" and "[en]".
+
+    An English text is also written from left to right.
+    """
 
     # Off in a form where every language has its own tab.
     show_language_in_labels = True
@@ -36,6 +39,23 @@ class LanguageLabelsMixin:
             if self.show_language_in_labels:
                 language = dict(settings.LANGUAGES)[db_field.language]
                 field.label = f"{field.label} ({language})"
+            # Not a file to upload, for example.
+            if db_field.language == "en" and isinstance(
+                field.widget, forms.TextInput | forms.Textarea
+            ):
+                field.widget.attrs["dir"] = "ltr"
+        return field
+
+
+class LeftToRightMixin:
+    """Write addresses and phone numbers from left to right, also in the Persian panel."""
+
+    left_to_right_fields = []
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if field and db_field.name in self.left_to_right_fields:
+            field.widget.attrs["dir"] = "ltr"
         return field
 
 
@@ -112,16 +132,22 @@ class SingleRowMixin:
 
 @admin.register(SiteSettings)
 class SiteSettingsAdmin(
-    SingleRowMixin, UpdateLinksMixin, LanguageLabelsMixin, ModelAdmin, TranslationAdmin
+    SingleRowMixin,
+    UpdateLinksMixin,
+    LeftToRightMixin,
+    LanguageLabelsMixin,
+    ModelAdmin,
+    TranslationAdmin,
 ):
     menu_icon = "tune"
+    left_to_right_fields = ["email", "message_email", "phone"]
     link_fields = [section.flag for section in SECTIONS if section.flag]
     # A link typed without "https://" gets it, instead of the old "http://".
     formfield_overrides = {models.URLField: {"assume_scheme": "https"}}
     fieldsets = [
         (_("Name and introduction"), {"fields": ["site_name", "tagline", "intro", "photo"]}),
         (_("Homepage"), {"fields": ["hero_title", "hero_subtitle"]}),
-        (_("Contact details"), {"fields": ["email", "phone", "footer_text"]}),
+        (_("Contact details"), {"fields": [("email", "message_email"), "phone", "footer_text"]}),
         (
             _("Social links"),
             {
@@ -283,14 +309,58 @@ class ContentAdmin(UpdateLinksMixin, LanguageLabelsMixin, ModelAdmin, Translatio
             messages.warning(request, warning)
 
 
+class OrderedItemAdmin(LanguageLabelsMixin, ModelAdmin, TranslationAdmin):
+    """Base of the admin pages of every `OrderedItem`.
+
+    A subclass sets `list_texts`, the columns of the list, and `detail_fields`,
+    the fields without a translation.
+    """
+
+    list_texts = []
+    detail_fields = []
+    show_language_in_labels = False
+
+    # Dragging a row only fills in the hidden numbers of the rows that are on the page, and the
+    # "Save" button stores them. So the list is always complete and in its real order:
+    # there are no filters, no search, no sorting by a column and no second page.
+    ordering_field = "order"
+    hide_ordering_field = True
+    list_before_template = "core/admin_order_hint.html"
+    list_per_page = 1000
+    sortable_by = []
+
+    def get_list_display(self, request):
+        return [*self.list_texts, "english_status_text", self.ordering_field]
+
+    def get_fieldsets(self, request, obj=None):
+        texts = [*self.model.required_texts, *self.model.optional_texts]
+        required = [self.model._meta.get_field(name) for name in self.model.required_texts]
+        english_note = _("The English page shows this item when these are filled in: %s") % (
+            _(", ").join(str(field.verbose_name) for field in required)
+        )
+        return [
+            (_("Persian"), {"fields": [f"{name}_fa" for name in texts]}),
+            (
+                _("English"),
+                {"fields": [f"{name}_en" for name in texts], "description": english_note},
+            ),
+            (_("Details"), {"fields": self.detail_fields}),
+        ]
+
+    @admin.display(description=_("in the English section"))
+    def english_status_text(self, obj):
+        return obj.english_status.label
+
+
 # There is one role on this site, so groups and single permissions only add noise.
 admin.site.unregister(Group)
 admin.site.unregister(User)
 
 
 @admin.register(User)
-class UserAdmin(BaseUserAdmin, ModelAdmin):
+class UserAdmin(LeftToRightMixin, BaseUserAdmin, ModelAdmin):
     menu_icon = "person"
+    left_to_right_fields = ["email"]
     form = UserChangeForm
     add_form = UserCreationForm
     change_password_form = AdminPasswordChangeForm

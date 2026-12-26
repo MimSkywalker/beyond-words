@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 16:26+0330\n"
+"POT-Creation-Date: 2026-12-25 20:50+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -13,12 +13,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: config/settings/base.py resume/admin.py
+#: config/settings/base.py core/admin.py
 #: templates/components/language_switch.html templates/core/styleguide.html
 msgid "Persian"
 msgstr "فارسی"
 
-#: config/settings/base.py resume/admin.py templates/core/styleguide.html
+#: config/settings/base.py core/admin.py templates/core/styleguide.html
 msgid "English"
 msgstr "انگلیسی"
 
@@ -30,9 +30,223 @@ msgstr "فاطمه ابراهیمی‌پور"
 msgid "Site management"
 msgstr "مدیریت سایت"
 
+#: contact/admin.py
+msgid "Mark as unread"
+msgstr "علامت‌گذاری به‌عنوان خوانده‌نشده"
+
+#: contact/admin.py
+#, python-format
+msgid "%(count)s message is marked as unread."
+msgid_plural "%(count)s messages are marked as unread."
+msgstr[0] "%(count)s پیام خوانده‌نشده شد."
+msgstr[1] "%(count)s پیام خوانده‌نشده شد."
+
+#: contact/admin.py contact/models.py templates/contact/email.html
+#: templates/contact/email.txt
+msgid "sender name"
+msgstr "نام فرستنده"
+
+#: contact/admin.py contact/models.py templates/contact/email.html
+#: templates/contact/email.txt
+msgid "sender email"
+msgstr "ایمیل فرستنده"
+
+#: contact/admin.py contact/models.py templates/contact/email.html
+#: templates/contact/email.txt
+msgid "sender phone"
+msgstr "تلفن فرستنده"
+
+#: contact/admin.py contact/models.py templates/contact/email.html
+#: templates/contact/email.txt
+msgid "received at"
+msgstr "زمان دریافت"
+
+#: contact/admin.py contact/models.py core/models.py
+msgid "status"
+msgstr "وضعیت"
+
+#: contact/admin.py contact/models.py templates/contact/email.html
+#: templates/contact/email.txt
+msgid "message text"
+msgstr "متن پیام"
+
+#: contact/admin.py contact/models.py
+msgid "icon"
+msgstr "آیکون"
+
 #: contact/apps.py core/sections.py
 msgid "Contact"
 msgstr "ارتباط با من"
+
+#: contact/forms.py
+msgid "Subject"
+msgstr "موضوع پیام"
+
+#: contact/forms.py
+msgid "Please select a subject."
+msgstr "موضوع پیام را انتخاب کنید."
+
+#: contact/forms.py
+msgid "Leave this field empty"
+msgstr "این فیلد را خالی بگذارید"
+
+#: contact/forms.py
+msgid "Full name"
+msgstr "نام و نام خانوادگی"
+
+#: contact/forms.py
+msgid "Email address"
+msgstr "نشانی ایمیل"
+
+#: contact/forms.py
+msgid "Phone number"
+msgstr "شمارهٔ تلفن"
+
+#: contact/forms.py
+msgid "Message"
+msgstr "متن پیام"
+
+#: contact/forms.py
+msgid "Please enter your name."
+msgstr "نام خود را بنویسید."
+
+#: contact/forms.py
+msgid "Please enter your email address."
+msgstr "نشانی ایمیل خود را بنویسید."
+
+#: contact/forms.py
+msgid "This email address is not valid. Please check it."
+msgstr "نشانی ایمیل درست نیست؛ آن را بررسی کنید."
+
+#: contact/forms.py
+msgid "Please write your message."
+msgstr "متن پیام را بنویسید."
+
+#: contact/forms.py
+msgid "Please select"
+msgstr "انتخاب کنید"
+
+#: contact/forms.py
+msgid "Other subject"
+msgstr "موضوع دیگر"
+
+#: contact/forms.py
+#, python-format
+msgid "This text is too long. The limit is %(limit)s characters."
+msgstr "متن بیش از حد بلند است. حداکثر %(limit)s نویسه مجاز است."
+
+#: contact/models.py
+msgid "People"
+msgstr "افراد"
+
+#: contact/models.py
+msgid "Open book"
+msgstr "کتاب باز"
+
+#: contact/models.py
+msgid "Clipboard with a check mark"
+msgstr "تخته با تیک"
+
+#: contact/models.py
+msgid "Page with a magnifier"
+msgstr "برگه با ذره‌بین"
+
+#: contact/models.py
+msgid "Pen"
+msgstr "قلم"
+
+#: contact/models.py
+msgid "Presentation board"
+msgstr "تابلوی ارائه"
+
+#: contact/models.py
+msgid "Handshake"
+msgstr "دست دادن"
+
+#: contact/models.py
+msgid "Feather"
+msgstr "پر"
+
+#: contact/models.py
+msgid "Speech bubble with a quotation mark"
+msgstr "حباب گفت‌وگو با علامت نقل‌قول"
+
+#: contact/models.py
+msgid "Graduation cap"
+msgstr "کلاه فارغ‌التحصیلی"
+
+#: contact/models.py
+msgid "Two alphabets"
+msgstr "حروف دو زبان"
+
+#: contact/models.py
+msgid "Microphone"
+msgstr "میکروفون"
+
+#: contact/models.py
+msgid "Globe"
+msgstr "کرهٔ زمین"
+
+#: contact/models.py
+msgid "Light bulb"
+msgstr "لامپ"
+
+#: contact/models.py
+msgid "service title"
+msgstr "عنوان خدمت"
+
+#: contact/models.py
+msgid "Also an option of the message subject in the contact form."
+msgstr "این عنوان در فرم تماس، یکی از گزینه‌های «موضوع پیام» هم هست."
+
+#: contact/models.py resume/models.py
+msgid "short description"
+msgstr "توضیح کوتاه"
+
+#: contact/models.py
+msgid "One short sentence under the title. You can leave it empty."
+msgstr "یک جملهٔ کوتاه که زیر عنوان می‌آید و می‌تواند خالی بماند."
+
+#: contact/models.py
+msgid "service"
+msgstr "خدمت"
+
+#: contact/models.py
+msgid "services"
+msgstr "خدمات"
+
+#: contact/models.py templates/contact/email.html templates/contact/email.txt
+msgid "message subject"
+msgstr "موضوع پیام"
+
+#: contact/models.py templates/contact/email.html templates/contact/email.txt
+msgid "page language"
+msgstr "زبان صفحه"
+
+#: contact/models.py
+msgid "Unread"
+msgstr "خوانده‌نشده"
+
+#: contact/models.py
+msgid "Read"
+msgstr "خوانده‌شده"
+
+#: contact/models.py
+msgid "code made from the IP address"
+msgstr "کد ساخته‌شده از نشانی IP"
+
+#: contact/models.py
+msgid "message"
+msgstr "پیام"
+
+#: contact/models.py
+msgid "messages"
+msgstr "پیام‌ها"
+
+#: contact/notification.py
+#, python-format
+msgid "New message from %(name)s: %(subject)s"
+msgstr "پیام تازه از %(name)s: %(subject)s"
 
 #: core/admin.py
 msgid "Update all texts"
@@ -120,6 +334,24 @@ msgstr "آخرین تغییر"
 msgid ""
 "The address of a published item changed. Old links to it no longer work."
 msgstr "نشانی یک مطلب منتشرشده عوض شد. لینک‌های قبلی آن دیگر کار نمی‌کنند."
+
+#: core/admin.py
+#, python-format
+msgid "The English page shows this item when these are filled in: %s"
+msgstr "این مورد وقتی در صفحهٔ انگلیسی می‌آید که این‌ها پر شده باشند: %s"
+
+#: core/admin.py core/formatting.py resume/demo_data/resume_pdf.html
+#: templates/resume/resume.html
+msgid ", "
+msgstr "، "
+
+#: core/admin.py
+msgid "Details"
+msgstr "جزئیات"
+
+#: core/admin.py
+msgid "in the English section"
+msgstr "در بخش انگلیسی"
 
 #: core/admin.py
 msgid "Name and email"
@@ -478,12 +710,41 @@ msgid "footer text"
 msgstr "متن فوتر"
 
 #: core/models.py
-msgid "email"
-msgstr "ایمیل"
+msgid "public email"
+msgstr "ایمیل نمایشی"
+
+#: core/models.py
+msgid ""
+"Visitors see this address on the site. If it is empty, no email is shown."
+msgstr ""
+"بازدیدکننده‌ها این نشانی را در سایت می‌بینند. اگر خالی باشد، ایمیلی نمایش داده "
+"نمی‌شود."
+
+#: core/models.py
+msgid "email for receiving messages"
+msgstr "ایمیل دریافت پیام‌ها"
+
+#: core/models.py
+msgid ""
+"Messages of the contact form are sent to this address. Visitors do not see "
+"it. If it is empty, they are sent to the public email. If both are empty, "
+"messages are only in this panel."
+msgstr ""
+"پیام‌های فرم تماس به این نشانی فرستاده می‌شود و بازدیدکننده‌ها آن را نمی‌بینند. "
+"اگر خالی باشد، پیام‌ها به ایمیل نمایشی می‌رود. اگر هر دو خالی باشند، پیام‌ها "
+"فقط در همین پنل می‌ماند."
 
 #: core/models.py
 msgid "phone"
 msgstr "تلفن"
+
+#: core/models.py
+msgid ""
+"Write the number with the country code, such as <span dir=\"ltr\">+98 000 "
+"000 0000</span>. It is shown on the site."
+msgstr ""
+"شماره را با پیش‌شمارهٔ کشور بنویسید، مثل <span dir=\"ltr\">+98 000 000 0000</"
+"span>. در سایت نمایش داده می‌شود."
 
 #: core/models.py
 msgid "Telegram link"
@@ -592,10 +853,6 @@ msgid "Published"
 msgstr "منتشرشده"
 
 #: core/models.py
-msgid "status"
-msgstr "وضعیت"
-
-#: core/models.py
 msgid "publication date"
 msgstr "تاریخ انتشار"
 
@@ -662,6 +919,22 @@ msgstr "اگر خالی باشد، خلاصه به کار می‌رود."
 #: core/models.py
 msgid "The English title needs Latin letters."
 msgstr "عنوان انگلیسی باید حروف لاتین داشته باشد."
+
+#: core/models.py
+msgid "Shown"
+msgstr "نمایش داده می‌شود"
+
+#: core/models.py
+msgid "Shown, but incomplete"
+msgstr "نمایش داده می‌شود، ولی ناقص است"
+
+#: core/models.py
+msgid "Not shown"
+msgstr "نمایش داده نمی‌شود"
+
+#: core/models.py
+msgid "order"
+msgstr "ترتیب"
 
 #: core/rerender.py
 msgid ""
@@ -995,24 +1268,6 @@ msgid "Linguistics Journal"
 msgstr "نشریهٔ زبان‌شناسی"
 
 #: resume/admin.py
-#, python-format
-msgid "The English page shows this item when these are filled in: %s"
-msgstr "این مورد وقتی در صفحهٔ انگلیسی می‌آید که این‌ها پر شده باشند: %s"
-
-#: resume/admin.py resume/demo_data/resume_pdf.html
-#: templates/resume/resume.html
-msgid ", "
-msgstr "، "
-
-#: resume/admin.py
-msgid "Details"
-msgstr "جزئیات"
-
-#: resume/admin.py
-msgid "in the English section"
-msgstr "در بخش انگلیسی"
-
-#: resume/admin.py
 msgid "date"
 msgstr "تاریخ"
 
@@ -1084,22 +1339,6 @@ msgstr "اگر خالی باشد، صفحهٔ انگلیسی فایل فارسی
 #: resume/models.py
 msgid "introduction and PDF"
 msgstr "معرفی و فایل PDF"
-
-#: resume/models.py
-msgid "Shown"
-msgstr "نمایش داده می‌شود"
-
-#: resume/models.py
-msgid "Shown, but incomplete"
-msgstr "نمایش داده می‌شود، ولی ناقص است"
-
-#: resume/models.py
-msgid "Not shown"
-msgstr "نمایش داده نمی‌شود"
-
-#: resume/models.py
-msgid "order"
-msgstr "ترتیب"
 
 #: resume/models.py
 msgid ""
@@ -1227,10 +1466,6 @@ msgstr "عنوان شغل"
 #: resume/models.py
 msgid "workplace"
 msgstr "محل کار"
-
-#: resume/models.py
-msgid "short description"
-msgstr "توضیح کوتاه"
 
 #: resume/models.py
 msgid "work or teaching item"
@@ -1393,11 +1628,30 @@ msgstr "مشکلی پیش آمد"
 msgid "The problem is on our side. Please try again in a few minutes."
 msgstr "مشکل از سایت است. لطفاً چند دقیقهٔ دیگر دوباره تلاش کنید."
 
-#: templates/components/contact_icons.html
+#: templates/admin/actions.html
+#, python-format
+msgid "%(selected)s of %(total)s selected"
+msgstr "%(selected)s از %(total)s انتخاب شده"
+
+#: templates/admin/actions.html
+#, python-format
+msgid "All %(total)s selected"
+msgstr "هر %(total)s مورد انتخاب شده"
+
+#: templates/admin/actions.html
+#, python-format
+msgid "Select all %(total)s %(name)s"
+msgstr "انتخاب هر %(total)s %(name)s"
+
+#: templates/admin/actions.html
+msgid "Clear selection"
+msgstr "لغو انتخاب‌ها"
+
+#: templates/components/contact_icons.html templates/contact/contact.html
 msgid "Email"
 msgstr "ایمیل"
 
-#: templates/components/contact_icons.html
+#: templates/components/contact_icons.html templates/contact/contact.html
 msgid "Phone"
 msgstr "تلفن"
 
@@ -1437,8 +1691,11 @@ msgid "© %(year)s %(name)s. All rights reserved."
 msgstr "© %(year)s %(name)s. تمامی حقوق محفوظ است."
 
 #: templates/components/site_footer.html
-msgid "Designed and built by <strong>Mohammad Moghaddamnezhad</strong>"
-msgstr "طراحی و ساخت: <strong>محمد مقدم‌نژاد</strong>"
+#, python-format
+msgid ""
+"Designed and built by <a href=\"%(url)s\"><strong>Mohammad Moghaddamnezhad</"
+"strong></a>"
+msgstr "طراحی و ساخت: <a href=\"%(url)s\"><strong>محمد مقدم‌نژاد</strong></a>"
 
 #: templates/components/site_header.html
 msgid "Open the menu"
@@ -1451,6 +1708,79 @@ msgstr "بستن منو"
 #: templates/components/site_header.html
 msgid "Main menu"
 msgstr "منوی اصلی"
+
+#: templates/contact/contact.html
+msgid "For collaboration or any question, please use the form on this page."
+msgstr "برای همکاری یا طرح پرسش، می‌توانید از فرم همین صفحه استفاده کنید."
+
+#: templates/contact/contact.html
+msgid "Services"
+msgstr "خدمات"
+
+#: templates/contact/contact.html
+msgid "Send a Message"
+msgstr "ارسال پیام"
+
+#: templates/contact/contact.html
+msgid "Send another message"
+msgstr "ارسال پیام دیگر"
+
+#: templates/contact/contact.html
+msgid "Your message has been sent"
+msgstr "پیام شما ارسال شد"
+
+#: templates/contact/contact.html
+msgid ""
+"Thank you for your message. I will reply to the email address you provided."
+msgstr "از پیام شما سپاسگزارم. پاسخ را به نشانی ایمیلی که نوشته‌اید می‌فرستم."
+
+#: templates/contact/contact.html
+msgid "Too many messages. Please try again in an hour."
+msgstr "تعداد پیام‌ها بیش از حد مجاز است. لطفاً یک ساعت دیگر دوباره تلاش کنید."
+
+#: templates/contact/contact.html
+msgid "Your message was not sent. Please correct the marked fields."
+msgstr "پیام ارسال نشد. لطفاً موارد مشخص‌شده را اصلاح کنید."
+
+#: templates/contact/contact.html
+msgid "Send message"
+msgstr "ارسال پیام"
+
+#: templates/contact/contact.html
+msgid "Contact Details"
+msgstr "راه‌های ارتباطی"
+
+#: templates/contact/contact.html
+msgid "For direct contact"
+msgstr "برای تماس مستقیم"
+
+#: templates/contact/email.html templates/contact/email.txt
+msgid "A new message has arrived from the contact form of the site."
+msgstr "پیام تازه‌ای از فرم تماس سایت رسیده است."
+
+#: templates/contact/email.html templates/contact/email.txt
+msgid "To answer the sender, reply to this email."
+msgstr "برای پاسخ به فرستنده، به همین ایمیل پاسخ دهید."
+
+#: templates/contact/email.html templates/contact/email.txt
+msgid "Open in the panel"
+msgstr "باز کردن در پنل"
+
+#: templates/contact/email.html
+msgid "If the button does not work, open this link:"
+msgstr "اگر دکمه کار نمی‌کند، این پیوند را باز کنید:"
+
+#: templates/contact/field.html
+msgid "(optional)"
+msgstr "(اختیاری)"
+
+#: templates/core/admin_order_hint.html
+msgid ""
+"To change the order, drag a row by the handle at its start, then press "
+"“Save”."
+msgstr ""
+"برای تغییر ترتیب، هر ردیف را از دستگیرهٔ ابتدای آن بکشید و جابه‌جا کنید، بعد "
+"دکمهٔ «ذخیره» را بزنید."
 
 #: templates/core/section_placeholder.html
 msgid "This section is being prepared."
@@ -1527,14 +1857,6 @@ msgstr "متنی را از Obsidian اینجا بچسبانید. در این ص�
 #: templates/core/styleguide.html
 msgid "Log in to the admin to try the editors."
 msgstr "برای امتحان کردن ویرایشگرها وارد بخش مدیریت شوید."
-
-#: templates/resume/admin_order_hint.html
-msgid ""
-"To change the order, drag a row by the handle at its start, then press "
-"“Save”."
-msgstr ""
-"برای تغییر ترتیب، هر ردیف را از دستگیرهٔ ابتدای آن بکشید و جابه‌جا کنید، بعد "
-"دکمهٔ «ذخیره» را بزنید."
 
 #: templates/resume/resume.html
 msgid "Download résumé (PDF)"

@@ -1,3 +1,5 @@
+import re
+
 import pytest
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
@@ -95,3 +97,27 @@ def test_admin_cannot_delete_or_add_a_second_row(fateme):
     SiteSettings().save()
     assert fateme.get(reverse("admin:core_sitesettings_add")).status_code == 403
     assert fateme.get(reverse("admin:core_sitesettings_delete", args=[1])).status_code == 403
+
+
+def test_admin_has_the_two_emails_next_to_each_other(fateme):
+    page = fateme.get(reverse("admin:core_sitesettings_add")).content.decode()
+    names = re.findall(r'<input[^>]* name="(\w+)"', page)
+    assert names.index("message_email") == names.index("email") + 1
+    for text in ["public email", "email for receiving messages"]:
+        assert fa(text) in page
+
+    fateme.post(
+        reverse("admin:core_sitesettings_add"),
+        {"email": "public@example.com", "message_email": "private@example.com"},
+    )
+    saved = SiteSettings.objects.get()
+    assert (saved.email, saved.message_email) == ("public@example.com", "private@example.com")
+
+
+@pytest.mark.parametrize("language", ["fa", "en"])
+def test_address_for_receiving_messages_is_never_on_the_site(client, language):
+    SiteSettings(message_email="private@example.com", show_contact=True, show_resume=True).save()
+    for path in ["", "contact/", "resume/"]:
+        response = client.get(f"/{language}/{path}")
+        assert response.status_code == 200
+        assert "private@example.com" not in response.content.decode()

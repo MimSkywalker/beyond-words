@@ -9,6 +9,7 @@ from django.template import Context, Template
 from django.template.loader import render_to_string
 from django.utils import translation
 
+from contact.models import Service
 from core.models import SiteSettings
 from core.templatetags.icons import icon
 from tests.testapp.factories import ArticleFactory
@@ -42,6 +43,8 @@ def test_every_icon_file_is_used_and_has_its_license():
     used = set(re.findall(r'{% icon "([\w-]+)"', text)) | set(
         re.findall(r"vendor/lucide/([\w-]+)\.svg", text)
     )
+    # Fateme chooses these in the panel, so no template names them.
+    used |= set(Service.Icon.values)
     assert used == names
 
 
@@ -108,6 +111,16 @@ def test_footer_year_and_credit(client, monkeypatch, language, moment, texts):
     for text in texts:
         assert text in get_text(footer)
     assert re.search(r"<strong>[^<]+</strong>", footer)
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("language", "name"), [("fa", "محمد مقدم‌نژاد"), ("en", "Mohammad Moghaddamnezhad")]
+)
+def test_only_the_name_in_the_credit_is_a_link(client, language, name):
+    footer = get_part(client.get(f"/{language}/").content.decode(), "footer")
+    links = re.findall(r'<a href="(https?:[^"]*)"[^>]*>(.*?)</a>', footer)
+    assert links == [("http://momone.ir/", f"<strong>{name}</strong>")]
 
 
 @pytest.mark.django_db

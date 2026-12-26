@@ -1,9 +1,9 @@
 from django.urls import path
 
-from core.views import SectionPlaceholderView
+from .views import ContactView
 
 app_name = "contact"
 
 urlpatterns = [
-    path("", SectionPlaceholderView.as_view(section_key="contact"), name="index"),
+    path("", ContactView.as_view(), name="index"),
 ]
