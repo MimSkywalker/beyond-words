@@ -1,9 +1,12 @@
 {% extends "base.html" %}
-{% load formatting i18n static %}
+{% load i18n static %}
 
-{% block title %}{% if topic %}{{ topic.name }} | {% endif %}{{ section.label }} | {{ site.display_name }}{% endblock %}
+{% block title %}{% include "school/lesson_list_title.html" %}{% endblock %}
 
-{% block assets %}<script src="{% static 'js/topics.js' %}" defer></script>{% endblock %}
+{% block assets %}
+  <script src="{% static 'js/topics.js' %}" defer></script>
+  <script src="{% static 'js/live-list.js' %}" defer></script>
+{% endblock %}
 
 {% block main_class %}flex-1 wrap-anywhere{% endblock %}
 
@@ -18,34 +21,6 @@
     </div>
   </div>
 
-  <section class="site-container pt-11 pb-14 lg:pt-18 lg:pb-23">
-    <div class="flex items-end justify-between gap-4">
-      {% translate "Lessons" as title %}
-      {% include "components/section_title.html" with title=title only %}
-      <p class="shrink-0 pb-4 text-[16px] lg:text-[17px] en:text-[18px] en:lg:text-[20px]" data-count>{% blocktranslate count count=paginator.count with number=paginator.count|site_number trimmed %}
-        {{ number }} lesson
-      {% plural %}
-        {{ number }} lessons
-      {% endblocktranslate %}</p>
-    </div>
-
-    {% if topics %}
-      <nav class="-mx-5 mt-5 lg:mx-0 lg:mt-7" aria-label="{% translate 'Topics' %}">
-        {# The padding keeps the outline of a focused link inside the row. #}
-        <ul class="flex gap-2.5 overflow-x-auto px-5 py-1.5 [scrollbar-width:none] lg:flex-wrap lg:gap-3 lg:overflow-visible lg:p-0" data-topics>
-          <li class="flex"><a class="chip" href="{% url 'school:index' %}"{% if not topic %} aria-current="page"{% endif %}>{% translate "All" %}</a></li>
-          {% for item in topics %}<li class="flex"><a class="chip" href="{% url 'school:topic' item.slug %}"{% if item == topic %} aria-current="page"{% endif %}>{{ item.name }}</a></li>{% endfor %}
-        </ul>
-      </nav>
-    {% endif %}
-
-    {% if lessons %}
-      <div class="mt-4.5 grid gap-5 md:grid-cols-2 lg:mt-9 lg:gap-x-6 lg:gap-y-10 xl:grid-cols-3 xl:gap-x-11" data-lessons>
-        {% for item in lessons %}{% include "components/content_card.html" with label=item.topic.name level=3 %}{% endfor %}
-      </div>
-    {% else %}
-      <p class="card mt-7 px-5 py-12 text-center lg:mt-9 lg:py-18 lg:text-[19px] en:lg:text-[22px]" data-empty>{% if topic %}{% translate "No lessons on this topic yet." %}{% else %}{% translate "No lessons yet." %}{% endif %}</p>
-    {% endif %}
-    {% include "components/pagination.html" %}
-  </section>
+  {% include "school/lesson_results.html" %}
+  <p class="sr-only" role="status" data-live-status></p>
 {% endblock %}

@@ -1,6 +1,7 @@
 from django.http import Http404
 from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.utils.cache import patch_vary_headers
 from django.utils.translation import get_language
 from django.views.generic import TemplateView
 
@@ -47,6 +48,28 @@ class ContentListMixin(SectionMixin):
 
     def get_queryset(self):
         return super().get_queryset().published().visible_in(get_language())
+
+
+class PartialListMixin:
+    """For a list whose filter and pages change without a new page (static/js/live-list.js).
+
+    The script asks with this header, and gets only `partial_template_name`: the element with
+    data-live-list. The page itself includes the same template.
+    """
+
+    PARTIAL_HEADER = "X-Partial"
+    partial_template_name = None
+
+    def get_template_names(self):
+        if self.PARTIAL_HEADER in self.request.headers:
+            return [self.partial_template_name]
+        return super().get_template_names()
+
+    def dispatch(self, request, *args, **kwargs):
+        response = super().dispatch(request, *args, **kwargs)
+        # The two answers have the same address. A cache must not mix them.
+        patch_vary_headers(response, [self.PARTIAL_HEADER])
+        return response
 
 
 class ContentDetailMixin(SectionMixin):

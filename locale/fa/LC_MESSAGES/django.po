@@ -2121,3 +2121,21 @@ msgstr "هنوز مطلبی در این موضوع منتشر نشده است."
 #: templates/school/lesson_list.html
 msgid "No lessons yet."
 msgstr "هنوز مطلبی منتشر نشده است."
+
+#: core/admin.py
+msgid ""
+"Best size: a horizontal picture of 1200 by 612 pixels. The edges of a square "
+"or tall picture are cut."
+msgstr ""
+"بهترین اندازه: تصویر افقی ۱۲۰۰ در ۶۱۲ پیکسل. از تصویر مربع یا بلند، لبه‌ها "
+"بریده می‌شود."
+
+#: templates/school/lesson_results.html
+#, python-format
+msgid "page %(number)s of %(total)s"
+msgstr "صفحهٔ %(number)s از %(total)s"
+
+#: templates/school/lesson_results.html
+msgctxt "between two parts of a message"
+msgid ", "
+msgstr "، "

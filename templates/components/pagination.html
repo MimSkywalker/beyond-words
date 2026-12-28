@@ -1,7 +1,7 @@
 {% load formatting i18n icons %}
 {% comment %} The pages of a list. The address stays the same, so a filter in it is kept. {% endcomment %}
 {% if page_obj.has_other_pages %}
-  <nav class="mt-9 flex flex-wrap items-center justify-center gap-2.5 lg:mt-14" aria-label="{% translate 'Pages' %}">
+  <nav class="mt-9 flex flex-wrap items-center justify-center gap-2.5 lg:mt-14" aria-label="{% translate 'Pages' %}" data-live-links="pages">
     {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}" class="round-link" rel="prev" aria-label="{% translate 'Previous page' %}">{% icon "chevron-right" "size-[18px] ltr:-scale-x-100" %}</a>{% else %}<span class="round-link pointer-events-none opacity-40" aria-hidden="true">{% icon "chevron-right" "size-[18px] ltr:-scale-x-100" %}</span>{% endif %}
     {% for number in page_obj.paginator.page_range %}<a href="?page={{ number }}" class="flex size-[46px] items-center justify-center rounded-full hover:bg-peach/45 aria-[current]:bg-peach aria-[current]:font-bold"{% if number == page_obj.number %} aria-current="page"{% endif %}>{{ number|site_digits }}</a>{% endfor %}
     {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}" class="round-link" rel="next" aria-label="{% translate 'Next page' %}">{% icon "chevron-right" "size-[18px] rtl:-scale-x-100" %}</a>{% else %}<span class="round-link pointer-events-none opacity-40" aria-hidden="true">{% icon "chevron-right" "size-[18px] rtl:-scale-x-100" %}</span>{% endif %}

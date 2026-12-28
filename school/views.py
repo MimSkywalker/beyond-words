@@ -7,7 +7,7 @@ from django.views.generic import DetailView, ListView
 from core.faq import faq_json_ld
 from core.models import Topic
 from core.sharing import share_links
-from core.views import ContentDetailMixin, ContentListMixin
+from core.views import ContentDetailMixin, ContentListMixin, PartialListMixin
 
 from .models import Lesson
 
@@ -18,12 +18,13 @@ def visible_lessons():
     return Lesson.objects.published().visible_in(get_language())
 
 
-class LessonListView(ContentListMixin, ListView):
+class LessonListView(PartialListMixin, ContentListMixin, ListView):
     """The first page of the school: all lessons, or the ones of the topic in the address."""
 
     section_key = "school"
     model = Lesson
     template_name = "school/lesson_list.html"
+    partial_template_name = "school/lesson_results.html"
     context_object_name = "lessons"
     paginate_by = 9
 
