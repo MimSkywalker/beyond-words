@@ -1348,12 +1348,19 @@
         font-weight: 700;
         height: 3.25rem;
         line-height: 2.5rem;
+      }
 
-        @variant en {
+      /* The language goes around the mark: inside of it, the rule would match nothing. */
+      @variant en {
+        &::before {
           content: "\201c" / "";
           font-family: var(--font-serif);
           font-size: 7rem;
           line-height: 6.5rem;
+        }
+
+        blockquote::before {
+          content: none;
         }
       }
 

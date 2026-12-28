@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 11:19+0330\n"
+"POT-Creation-Date: 2026-12-28 14:16+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1879,7 +1879,8 @@ msgstr "دقیقه مطالعه"
 msgid "words"
 msgstr "کلمه"
 
-#: templates/components/toc_box.html templates/school/lesson_detail.html
+#: templates/components/toc_box.html templates/core/styleguide.html
+#: templates/school/lesson_detail.html
 msgid "In this text"
 msgstr "در این مطلب"
 
@@ -2014,6 +2015,10 @@ msgstr "کارت‌ها"
 #: templates/core/styleguide.html
 msgid "Title and button of a colored band"
 msgstr "عنوان و دکمهٔ نوار رنگی"
+
+#: templates/core/styleguide.html
+msgid "Parts of a content page"
+msgstr "بخش‌های صفحهٔ یک مطلب"
 
 #: templates/core/styleguide.html
 msgid "Sample text"

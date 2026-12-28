@@ -113,6 +113,31 @@ def sample_cards(language):
     ]
 
 
+QUESTIONS = {
+    "fa": [
+        ("تفاوت آوا و حرف چیست؟", "حرف نشانهٔ نوشتاری است و آوا صدایی که می‌شنویم."),
+        ("آیا همهٔ زبان‌ها آواهای یکسانی دارند؟", "نه. هر زبان بخشی از آواها را به کار می‌برد."),
+    ],
+    "en": [
+        ("What is the difference between a sound and a letter?", "A letter is a written sign."),
+        ("Do all languages have the same sounds?", "No. Each language uses some of them."),
+    ],
+}
+
+
+def sample_author(language):
+    names = {name: AUTHOR[f"{name}_{language}"] for name in ["role", "bio"]}
+    name = SETTINGS[f"site_name_{language}"]
+    return SimpleNamespace(name=name, initial=name[0], photo=None, **names)
+
+
+def sample_questions(language):
+    return [
+        SimpleNamespace(question=question, answer_html=f"<p>{answer}</p>")
+        for question, answer in QUESTIONS[language]
+    ]
+
+
 def draw_vowels(draw):
     draw.polygon([(120, 80), (680, 80), (680, 420), (400, 420)], outline="#444441", width=4)
     draw.line([(260, 250), (680, 250)], fill="#BEC5CA", width=4)

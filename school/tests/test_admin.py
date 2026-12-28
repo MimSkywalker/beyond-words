@@ -2,6 +2,7 @@ import re
 
 import pytest
 from django.contrib.auth import get_user_model
+from django.core.files.uploadedfile import SimpleUploadedFile
 
 from core.models import Author, SiteSettings, Topic
 from resume.tests.factories import pdf_file
@@ -83,6 +84,15 @@ def test_lesson_is_saved_with_its_files_and_questions(fateme):
     response = fateme.post(f"/admin/school/lesson/{lesson.pk}/change/", data)
     assert response.status_code == 302
     assert [item.question_fa for item in lesson.questions.all()] == ["دو؟", "یک؟"]
+
+
+def test_only_a_pdf_can_be_added_to_a_lesson(fateme):
+    file = SimpleUploadedFile("handout.pdf", b"not a pdf")
+    response = fateme.post(
+        ADD_URL, lesson_data(**rows(FILES, [{"title_fa": "جزوه", "file": file}]))
+    )
+    assert fa("This is not a PDF file.") in response.content.decode()
+    assert not Lesson.objects.exists()
 
 
 def test_publishing_a_lesson_turns_its_name_into_a_link(fateme, django_capture_on_commit_callbacks):

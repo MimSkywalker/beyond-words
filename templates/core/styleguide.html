@@ -63,6 +63,23 @@
     </div>
   </section>
 
+  <section class="mt-16 lg:mt-23" data-content-parts>
+    {% translate "Parts of a content page" as parts_title %}
+    {% include "components/section_title.html" with title=parts_title level=2 only %}
+    <div class="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div class="min-w-0">
+        {% include "components/faq.html" with questions=questions json_ld=faq_json_ld only %}
+        {% include "components/pagination.html" %}
+      </div>
+      <div class="grid min-w-0 gap-6">
+        {% if result.toc %}<nav class="card p-6" aria-label="{% translate 'In this text' %}">{% include "components/toc.html" with toc=result.toc only %}</nav>{% endif %}
+        {% include "components/text_stats.html" with item=result only %}
+        {% include "components/share_links.html" with links=share_links url=share_url only %}
+        {% include "components/author_box.html" with author=author only %}
+      </div>
+    </div>
+  </section>
+
   <section class="mt-16 lg:mt-23">
     {% translate "Sample text" as sample_title %}
     {% include "components/section_title.html" with title=sample_title level=2 only %}
