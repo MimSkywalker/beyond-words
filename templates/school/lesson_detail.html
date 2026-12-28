@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load formatting i18n %}
+
+{% block title %}{{ lesson.page_title }} | {{ site.display_name }}{% endblock %}
+
+{% block meta %}
+  {% if lesson.meta_description %}<meta name="description" content="{{ lesson.meta_description }}">{% endif %}
+{% endblock %}
+
+{% block assets %}
+  {% include "components/content_assets.html" with has_math=has_math has_mermaid=has_mermaid only %}
+{% endblock %}
+
+{% block content %}
+  <article>
+    <p><a href="{{ section.get_absolute_url }}">{{ section.label }}</a> <a href="{% url 'school:topic' lesson.topic.slug %}">{{ lesson.topic.name }}</a></p>
+    {% include "components/section_title.html" with title=lesson.title level=1 size="large" only %}
+    {% if lesson.summary %}<p>{{ lesson.summary }}</p>{% endif %}
+    <p>{{ lesson.author.name }}</p>
+    {% include "components/content_meta.html" with item=lesson only %}
+    {% if lesson.cover %}<img src="{{ lesson.cover.url }}" alt="" width="{{ lesson.cover.width }}" height="{{ lesson.cover.height }}">{% endif %}
+
+    {% include "components/toc.html" with toc=lesson.toc only %}
+    {# Cleaned by core.markdown when the lesson was saved. #}
+    <div class="prose">{{ lesson.body_html|safe }}</div>
+
+    {% if attachments %}
+      <section data-files>
+        {% translate "Files to download" as title %}
+        {% include "components/section_title.html" with title=title only %}
+        <ul>
+          {% for item in attachments %}
+            <li>
+              <p>{{ item.title }}</p>
+              <p>{% blocktranslate with size=item.size|file_size %}PDF file, {{ size }}{% endblocktranslate %}</p>
+              <a href="{{ item.file.url }}" download aria-label="{% blocktranslate with title=item.title %}Download {{ title }}{% endblocktranslate %}">{% translate "Download" %}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    {% include "components/faq.html" with questions=questions json_ld=faq_json_ld only %}
+    {% include "components/text_stats.html" with item=lesson only %}
+    {% include "components/share_links.html" with links=share_links url=share_url only %}
+    {% include "components/author_box.html" with author=lesson.author only %}
+  </article>
+
+  {% if previous_lesson or next_lesson %}
+    <nav aria-label="{% translate 'Previous and next lesson' %}">
+      {% if previous_lesson %}<a href="{{ previous_lesson.get_absolute_url }}" rel="prev">{% translate "Previous lesson" %} {{ previous_lesson.title }}</a>{% endif %}
+      {% if next_lesson %}<a href="{{ next_lesson.get_absolute_url }}" rel="next">{% translate "Next lesson" %} {{ next_lesson.title }}</a>{% endif %}
+    </nav>
+  {% endif %}
+
+  {% if related_lessons %}
+    <section data-related>
+      {% translate "Related lessons" as title %}
+      {% include "components/section_title.html" with title=title only %}
+      <a href="{% url 'school:topic' lesson.topic.slug %}">{% blocktranslate with topic=lesson.topic.name %}All lessons on {{ topic }}{% endblocktranslate %}</a>
+      {% for item in related_lessons %}{% include "components/content_card.html" with label=item.topic.name %}{% endfor %}
+    </section>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% load i18n %}
+{% comment %} The questions of an item, and the same data for search engines from core.faq. {% endcomment %}
+{% if questions %}
+  <section data-faq>
+    {% translate "Frequently asked questions" as title %}
+    {% include "components/section_title.html" with title=title only %}
+    {% for item in questions %}
+      <details{% if forloop.first %} open{% endif %}>
+        <summary>{{ item.question }}</summary>
+        {# Cleaned by core.markdown when the answer was saved. #}
+        <div class="prose">{{ item.answer_html|safe }}</div>
+      </details>
+    {% endfor %}
+    <script type="application/ld+json">{{ json_ld }}</script>
+  </section>
+{% endif %}

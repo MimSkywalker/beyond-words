@@ -1,0 +1,10 @@
+{% load i18n %}
+{% comment %} The headings of a text, from the field `toc`. {% endcomment %}
+{% if toc %}
+  <nav aria-label="{% translate 'In this text' %}">
+    <p>{% translate "In this text" %}</p>
+    <ol>
+      {% for heading in toc %}<li data-level="{{ heading.level }}"><a href="#{{ heading.id }}">{{ heading.title }}</a></li>{% endfor %}
+    </ol>
+  </nav>
+{% endif %}

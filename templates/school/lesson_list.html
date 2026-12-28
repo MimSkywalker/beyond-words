@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load formatting i18n %}
+
+{% block title %}{% if topic %}{{ topic.name }} | {% endif %}{{ section.label }} | {{ site.display_name }}{% endblock %}
+
+{% block content %}
+  {% include "components/section_title.html" with title=section.label level=1 only %}
+  <p>{% translate "Lessons for getting to know linguistics step by step." %}</p>
+
+  {% translate "Lessons" as title %}
+  {% include "components/section_title.html" with title=title only %}
+  <p data-count>{% blocktranslate count count=paginator.count with number=paginator.count|site_number trimmed %}
+    {{ number }} lesson
+  {% plural %}
+    {{ number }} lessons
+  {% endblocktranslate %}</p>
+
+  {% if topics %}
+    <nav aria-label="{% translate 'Topics' %}">
+      <a href="{% url 'school:index' %}"{% if not topic %} aria-current="page"{% endif %}>{% translate "All" %}</a>
+      {% for item in topics %}<a href="{% url 'school:topic' item.slug %}"{% if item == topic %} aria-current="page"{% endif %}>{{ item.name }}</a>{% endfor %}
+    </nav>
+  {% endif %}
+
+  {% for item in lessons %}
+    {% include "components/content_card.html" with label=item.topic.name %}
+  {% empty %}
+    <p>{% if topic %}{% translate "No lessons on this topic yet." %}{% else %}{% translate "No lessons yet." %}{% endif %}</p>
+  {% endfor %}
+  {% include "components/pagination.html" %}
+{% endblock %}

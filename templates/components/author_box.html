@@ -1,0 +1,7 @@
+{% comment %} The profile of an author. Every empty field is left out. {% endcomment %}
+<section data-author>
+  {% if author.photo %}<img src="{{ author.photo.url }}" alt="" width="{{ author.photo.width }}" height="{{ author.photo.height }}" loading="lazy">{% else %}<span aria-hidden="true">{{ author.initial }}</span>{% endif %}
+  <p>{{ author.name }}</p>
+  {% if author.role %}<p>{{ author.role }}</p>{% endif %}
+  {% if author.bio %}<p>{{ author.bio }}</p>{% endif %}
+</section>

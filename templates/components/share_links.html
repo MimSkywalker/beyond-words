@@ -1,0 +1,9 @@
+{% load i18n %}
+{% comment %} "links" comes from core.sharing, and "url" is the full address of the page. {% endcomment %}
+<section>
+  <h2>{% translate "Share" %}</h2>
+  <ul>
+    {% for link in links %}<li><a href="{{ link.url }}" title="{{ link.label }}" aria-label="{{ link.label }}"{% if link.key != "email" %} target="_blank" rel="noopener"{% endif %} data-share="{{ link.key }}">{{ link.label }}</a></li>{% endfor %}
+    <li><a href="{{ url }}" title="{% translate 'Copy the link' %}" aria-label="{% translate 'Copy the link' %}" data-share="copy">{% translate "Copy the link" %}</a></li>
+  </ul>
+</section>
