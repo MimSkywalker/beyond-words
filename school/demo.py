@@ -43,7 +43,9 @@ GRAY, PEACH, ORANGE = "#BEC5CA", "#F6D9C8", "#F0803C"
 DARK, LIGHT, WHITE = "#444441", "#F8F7F4", "#FFFFFF"
 PALE_GRAY, PALE_PEACH, PALE_BLUE = "#EBEBE9", "#F8ECE4", "#E4E8EB"
 # Drawn larger and then made smaller, so that the edges are smooth.
-COVER_SIZE, SCALE = (1200, 612), 2
+DRAWING_SIZE, SCALE = (1200, 612), 2
+# Sharp at the top of a lesson, also on a screen with double pixels.
+COVER_SIZE = (1600, 816)
 
 
 def circle(draw, x, y, radius, **colors):
@@ -157,7 +159,7 @@ def scale(points):
 
 def draw_picture(slug):
     background, drawing = COVERS[slug]
-    image = Image.new("RGB", [side * SCALE for side in COVER_SIZE], background)
+    image = Image.new("RGB", [side * SCALE for side in DRAWING_SIZE], background)
     drawing(ScaledDraw(image))
     return image.resize(COVER_SIZE, Image.Resampling.LANCZOS)
 

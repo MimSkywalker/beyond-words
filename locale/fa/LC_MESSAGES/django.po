@@ -2124,10 +2124,10 @@ msgstr "هنوز مطلبی منتشر نشده است."
 
 #: core/admin.py
 msgid ""
-"Best size: a horizontal picture of 1200 by 612 pixels. The edges of a square "
+"Best size: a horizontal picture of 1600 by 816 pixels. The edges of a square "
 "or tall picture are cut."
 msgstr ""
-"بهترین اندازه: تصویر افقی ۱۲۰۰ در ۶۱۲ پیکسل. از تصویر مربع یا بلند، لبه‌ها "
+"بهترین اندازه: تصویر افقی ۱۶۰۰ در ۸۱۶ پیکسل. از تصویر مربع یا بلند، لبه‌ها "
 "بریده می‌شود."
 
 #: templates/school/lesson_results.html

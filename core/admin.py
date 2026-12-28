@@ -294,7 +294,7 @@ class ContentAdmin(UpdateLinksMixin, LanguageLabelsMixin, ModelAdmin, Translatio
         if field and db_field.name == "cover":
             # The ratio of the cards and of the top of a page.
             field.help_text = _(
-                "Best size: a horizontal picture of 1200 by 612 pixels. The edges of a square or "
+                "Best size: a horizontal picture of 1600 by 816 pixels. The edges of a square or "
                 "tall picture are cut."
             )
         return field

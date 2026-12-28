@@ -269,25 +269,60 @@ def test_column_of_a_long_lesson(watched_page, live_server, lesson, size, langua
     assert sum(abs(top - 24) < 0.6 for top in tops) > len(tops) * 0.75
 
 
+@pytest.mark.parametrize("language", ["fa", "en"])
+@pytest.mark.parametrize("window", [1440, 1280, 1279, 1024, 768, 390])
+def test_cover_beside_or_under_a_long_title(watched_page, live_server, lesson, window, language):
+    lesson.title_fa = (
+        "آواهای زبان فارسی چگونه در دستگاه گفتار ساخته می‌شوند و چه چیز آن‌ها را جدا می‌کند؟"
+    )
+    lesson.title_en = "How the Sounds of Persian Are Made and Kept Apart in the Vocal Tract"
+    lesson.summary_fa = "نگاهی به راه هوا، از شش‌ها تا لب‌ها، و کار هر اندام در ساختن آواها."
+    lesson.summary_en = "The path of the air from the lungs to the lips, and what each organ does."
+    lesson.cover = image_file()
+    lesson.save()
+    page = watched_page
+    page.set_viewport_size({"width": window, "height": 1000})
+    open_lesson(page, live_server, language)
+    page.evaluate("document.fonts.ready")
+    cover = page.locator("img[data-cover]").bounding_box()
+    band = page.locator("[data-band]").bounding_box()
+    block = page.locator("[data-beside-cover]").bounding_box()
+    space = page.locator("article.prose").evaluate(
+        "e => parseFloat(getComputedStyle(e.closest('.site-container')).paddingLeft)"
+    )
+    full = window - 2 * space
+    above = cover["y"] - band["y"]
+    below = band["y"] + band["height"] - cover["y"] - cover["height"]
+    if window >= 1280:
+        assert cover["width"] / full == pytest.approx(0.55, abs=0.005)
+        # Beside each other, on the side where the text ends.
+        assert (cover["x"] < block["x"]) == (language == "fa")
+        middle = [box["y"] + box["height"] / 2 for box in [cover, block]]
+        assert middle[0] == pytest.approx(middle[1], abs=1)
+        assert above == pytest.approx(below, abs=1)
+        # The band is hardly higher than the picture, even with three lines.
+        assert 47 <= above <= 90
+        lines = page.locator("h1").evaluate(
+            """e => {
+                const range = document.createRange();
+                range.selectNodeContents(e.firstChild);
+                return new Set([...range.getClientRects()].map((line) => line.top)).size;
+            }"""
+        )
+        assert lines == 3
+    else:
+        assert cover["width"] == pytest.approx(full, abs=1)
+        assert cover["y"] >= block["y"] + block["height"] + 20
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 @pytest.mark.parametrize("size", [(2000, 500), (900, 900), (600, 1800)], ids=str)
 def test_cover_is_cut_as_on_the_cards(watched_page, live_server, lesson, width, size):
     lesson.cover = image_file(size)
     lesson.save()
     page = watched_page
-    open_lesson(page, live_server)
-    cover = page.locator("[data-cover] img")
-    expect(cover).to_have_js_property("naturalWidth", size[0])
-    expect(cover).to_be_in_viewport(ratio=0.99)
-    shown = cover.bounding_box()
-    assert shown["width"] / shown["height"] == pytest.approx(400 / 204, abs=0.01)
-    band = page.locator("[data-band]").bounding_box()
-    title = page.locator("h1").bounding_box()
-    assert shown["y"] + shown["height"] < band["y"] + band["height"]
-    if width < 1024:
-        assert shown["y"] > title["y"] + title["height"]
-    else:
-        assert shown["x"] + shown["width"] < title["x"]
-    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    page.goto(f"{live_server.url}/fa/school/", wait_until="networkidle")
-    card = page.locator("[data-lessons] img").bounding_box()
-    assert card["width"] / card["height"] == pytest.approx(400 / 204, abs=0.01)
+    for path, cover in [("lessons/sounds/", "img[data-cover]"), ("", "[data-lessons] img")]:
+        page.goto(f"{live_server.url}/fa/school/{path}", wait_until="networkidle")
+        expect(page.locator(cover)).to_have_js_property("naturalWidth", size[0])
+        shown = page.locator(cover).bounding_box()
+        assert shown["width"] / shown["height"] == pytest.approx(400 / 204, abs=0.01)
