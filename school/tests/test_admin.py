@@ -53,6 +53,7 @@ def test_new_lesson_has_fateme_as_its_author_and_persian_labels(fateme):
     names = [fa("files to download"), fa("frequently asked questions"), fa("question")]
     assert all(name.lower() in html.lower() for name in names)
     assert not re.search(r"\[(fa|en)\]", html)
+    assert "۱۲۰۰ در ۶۱۲ پیکسل" in html
 
 
 def test_lesson_is_saved_with_its_files_and_questions(fateme):

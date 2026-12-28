@@ -35,7 +35,7 @@
     {% include "school/cover.html" %}
   </div>
 
-  <div class="site-container grid gap-y-12 pt-7 pb-14 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-x-10 lg:gap-y-16 lg:pt-18 lg:pb-22 xl:grid-cols-[minmax(0,1fr)_380px] xl:gap-x-20">
+  <div class="site-container grid gap-y-12 pt-7 pb-14 {% if previous_lesson or next_lesson %}lg:grid-rows-[auto_auto_1fr]{% else %}lg:grid-rows-[auto_1fr]{% endif %} lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-x-10 lg:gap-y-16 lg:pt-18 lg:pb-22 xl:grid-cols-[minmax(0,1fr)_380px] xl:gap-x-20">
     <div class="min-w-0">
       {% if lesson.toc %}{% include "components/toc_box.html" with toc=lesson.toc only %}{% endif %}
       {# Cleaned by core.markdown when the lesson was saved. #}
@@ -63,10 +63,10 @@
       {% if questions %}<div class="mt-14 lg:mt-18">{% include "components/faq.html" with questions=questions json_ld=faq_json_ld only %}</div>{% endif %}
     </div>
 
-    <aside class="side-column grid min-w-0 content-start gap-4 lg:row-span-2 lg:gap-6" data-side-column>
-      <div class="side-fixed" data-side-fixed>
+    <aside class="min-w-0 lg:col-start-2 lg:row-start-1 {% if previous_lesson or next_lesson %}lg:row-span-3{% else %}lg:row-span-2{% endif %}">
+      <div class="side-column" data-side-column>
         {% if lesson.toc %}
-          <nav class="card px-7 pt-4.5 pb-6.5 max-lg:hidden" aria-labelledby="toc-title">
+          <nav class="side-contents card px-7 pt-4.5 pb-6.5 max-lg:hidden" aria-labelledby="toc-title">
             <h2 id="toc-title" class="mb-3 text-[19px] leading-9 font-bold en:text-[21px] en:font-semibold">{% translate "On this page" %}</h2>
             {% include "components/toc.html" with toc=lesson.toc only %}
           </nav>
@@ -74,8 +74,9 @@
         <div class="max-lg:hidden">{% include "components/text_stats.html" with item=lesson only %}</div>
         {% include "components/share_links.html" with links=share_links url=share_url only %}
       </div>
-      {% include "components/author_box.html" with author=lesson.author only %}
     </aside>
+
+    <div class="min-w-0 max-lg:-mt-8">{% include "components/author_box.html" with author=lesson.author only %}</div>
 
     {% if previous_lesson or next_lesson %}
       <nav class="grid content-start gap-3 max-lg:-mt-8 md:grid-cols-2 md:gap-6" aria-label="{% translate 'Previous and next lesson' %}">

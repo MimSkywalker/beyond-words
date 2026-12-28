@@ -909,46 +909,41 @@
   }
 
   /*
-   * The column beside a text. Everything but the author stays in view, and the author goes
-   * behind it. If all of it fits in the window, the script of the page sets data-fits, and then
-   * the whole column stays.
+   * The column beside a text. It stays in view and is never higher than the window: a long list
+   * of contents scrolls in its own box. In a very low window it moves with the page.
    */
   .side-column {
-    @variant lg {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-  }
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
 
-  .side-fixed {
     @variant lg {
-      background-color: var(--color-bg);
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-      inset-block-start: 0;
-      margin-block-start: -1.5rem;
-      padding-block-start: 1.5rem;
-      position: sticky;
-      z-index: 1;
+      > * {
+        flex-shrink: 0;
+      }
+
+      .side-contents {
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 1;
+        min-height: 0;
+      }
 
       .toc {
-        max-height: max(8rem, 100dvh - 27.5rem);
+        max-height: 20rem;
+        min-height: 0;
         overflow-y: auto;
         scrollbar-width: thin;
       }
-    }
-  }
 
-  .side-column[data-fits] {
-    @variant lg {
-      align-self: start;
-      inset-block-start: 1.5rem;
-      position: sticky;
+      @media (min-height: 35rem) {
+        inset-block-start: 1.5rem;
+        max-height: calc(100dvh - 3rem);
+        position: sticky;
 
-      .side-fixed {
-        position: static;
+        .toc {
+          max-height: none;
+        }
       }
     }
   }

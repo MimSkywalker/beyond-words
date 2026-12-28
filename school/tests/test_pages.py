@@ -6,13 +6,13 @@ from urllib.parse import parse_qs, urlsplit
 import pytest
 from django.utils import timezone
 
-from core.models import SiteSettings
+from core.models import Author, SiteSettings
 from core.tests.test_sitemap_and_robots import read_sitemap
 from resume.tests.factories import PDF, pdf_file
 from school.models import LessonAttachment
 from tests.utils import fa
 
-from .factories import FAQFactory, LessonFactory, TopicFactory
+from .factories import FAQFactory, LessonFactory, TopicFactory, default_author, image_file
 
 pytestmark = pytest.mark.django_db
 
@@ -220,3 +220,61 @@ def test_word_count_and_reading_time_are_shown(client):
     page = lesson_page(client, LessonFactory(body_md_fa="واژه " * 1240)).content.decode()
     assert "۱٬۲۴۰" in page
     assert "۷ دقیقه" in page
+
+
+@pytest.mark.parametrize("path", ["", "?page=2", "topic/syntax/", "topic/syntax/?page=2"])
+def test_script_gets_only_the_list_of_the_page(client, path):
+    make_lessons(10, topic=TopicFactory(slug="syntax", name_fa="نحو"))
+    page = client.get(f"/fa/school/{path}")
+    part = client.get(f"/fa/school/{path}", headers={"X-Partial": "1"})
+    text = part.content.decode().strip()
+    assert text.startswith("<section") and text.endswith("</section>")
+    assert text in page.content.decode()
+    assert "X-Partial" in page["Vary"] and "X-Partial" in part["Vary"]
+    title = re.search(r"<title>(.*?)</title>", page.content.decode(), re.DOTALL)[1]
+    assert re.search(r'data-title="(.*?)"', text, re.DOTALL)[1] == title
+    topic = "topic/syntax/" if "topic" in path else ""
+    assert f'data-language-url="/en/school/{topic}"' in text
+    number = "۲" if "page" in path else "۱"
+    assert f'data-announce="۱۰ مطلب، صفحهٔ {number} از ۲"' in text
+
+
+def test_script_gets_the_same_error_as_a_visitor(client):
+    for path in ["?page=2", "topic/unknown/"]:
+        response = client.get(f"/fa/school/{path}", headers={"X-Partial": "1"})
+        assert response.status_code == 404
+
+
+@pytest.mark.parametrize("language", ["fa", "en"])
+def test_author_is_shown_with_only_a_name(client, language):
+    author = default_author()
+    Author.objects.update(role_fa="", role_en="", bio_fa="", bio_en="")
+    lesson = LessonFactory(translated=True)
+    page = lesson_page(client, lesson, language).content.decode()
+    card = re.search(r"<section[^>]+data-author>.*?</section>", page, re.DOTALL)[0]
+    assert getattr(author, f"name_{language}") in card
+    assert "<p" not in card
+
+
+def test_order_of_the_parts_of_a_lesson(client):
+    first, second = make_lessons(2)
+    FAQFactory(item=second)
+    page = lesson_page(client, second).content.decode()
+    parts = ["prose-lead", "data-faq", "data-share-box", "data-author", 'rel="prev"']
+    places = [page.index(part) for part in parts]
+    assert places == sorted(places)
+
+
+def test_arch_is_only_for_a_lesson_without_a_cover(client):
+    with_cover = LessonFactory(cover=image_file())
+    without_cover = LessonFactory()
+    with_cover.refresh_from_db()
+
+    def top(lesson):
+        page = lesson_page(client, lesson).content.decode()
+        return page[page.index("data-band") : page.index("prose-lead")]
+
+    assert with_cover.cover.url in top(with_cover)
+    assert "data-no-cover" not in top(with_cover)
+    assert "<img" not in top(without_cover)
+    assert "data-no-cover" in top(without_cover)

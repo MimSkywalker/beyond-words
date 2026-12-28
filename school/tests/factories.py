@@ -1,6 +1,9 @@
 from datetime import UTC, datetime
+from io import BytesIO
 
 import factory
+from django.core.files.base import ContentFile
+from PIL import Image
 
 from core.models import Author, FAQItem, Topic
 from school.models import Lesson
@@ -11,6 +14,12 @@ def default_author():
     return Author.get_default() or Author.objects.create(
         name_fa="فاطمه ابراهیمی\u200cپور", name_en="Fateme Ebrahimipur", is_default=True
     )
+
+
+def image_file(size=(800, 408)):
+    file = BytesIO()
+    Image.new("RGB", size, "#bec5ca").save(file, "PNG")
+    return ContentFile(file.getvalue(), name="cover.png")
 
 
 class TopicFactory(factory.django.DjangoModelFactory):

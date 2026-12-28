@@ -291,6 +291,12 @@ class ContentAdmin(UpdateLinksMixin, LanguageLabelsMixin, ModelAdmin, Translatio
                 language=db_field.language,
                 item=f"{self.model._meta.label_lower}:{pk}" if pk else "",
             )
+        if field and db_field.name == "cover":
+            # The ratio of the cards and of the top of a page.
+            field.help_text = _(
+                "Best size: a horizontal picture of 1200 by 612 pixels. The edges of a square or "
+                "tall picture are cut."
+            )
         return field
 
     @admin.display(description=_("publication date (Jalali)"), ordering="published_at")

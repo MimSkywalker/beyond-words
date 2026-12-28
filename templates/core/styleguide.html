@@ -75,9 +75,9 @@
         {% if result.toc %}<nav class="card p-6" aria-label="{% translate 'On this page' %}">{% include "components/toc.html" with toc=result.toc only %}</nav>{% endif %}
         {% include "components/text_stats.html" with item=result only %}
         {% include "components/share_links.html" with links=share_links url=share_url only %}
-        {% include "components/author_box.html" with author=author only %}
       </div>
     </div>
+    <div class="mt-8">{% include "components/author_box.html" with author=author only %}</div>
   </section>
 
   <section class="mt-16 lg:mt-23">

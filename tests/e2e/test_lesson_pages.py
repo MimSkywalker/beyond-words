@@ -10,7 +10,13 @@ from playwright.sync_api import expect
 from core.models import SiteSettings
 from resume.tests.factories import pdf_file
 from school.models import Lesson, LessonAttachment
-from school.tests.factories import FAQFactory, LessonFactory, TopicFactory, default_author
+from school.tests.factories import (
+    FAQFactory,
+    LessonFactory,
+    TopicFactory,
+    default_author,
+    image_file,
+)
 from tests.utils import fa
 
 pytestmark = [pytest.mark.e2e, pytest.mark.usefixtures("uploaded_files")]
@@ -178,3 +184,110 @@ def test_wide_diagram_opens_where_it_starts(watched_page, live_server, language)
     expect(start).to_be_in_viewport(ratio=0.99)
     side = start.bounding_box()["x"] - diagram.locator(".node", has_text=last).bounding_box()["x"]
     assert (side > 0) == (language == "fa")
+
+
+LONG_BODY = "\n\n".join(
+    f"{'###' if number % 3 == 0 else '##'} بخش شمارهٔ {number}\n\n{PARAGRAPH}"
+    for number in range(1, 25)
+)
+
+# Everything about the column at one place of the page.
+READ_COLUMN = """() => {
+    const box = (selector) => {
+        const {top, bottom, left, right} = document.querySelector(selector).getBoundingClientRect();
+        return {top, bottom, left, right};
+    };
+    return {
+        height: innerHeight,
+        column: box("[data-side-column]"),
+        list: box("[data-side-column] [data-toc]"),
+        current: box("[data-side-column] [aria-current]"),
+        share: box("[data-share-box]"),
+        stats: box("[data-side-column] dl"),
+        name: document.querySelector("[data-side-column] [aria-current]").textContent,
+        text: box("article.prose"),
+        author: box("[data-author]"),
+        next: box("a[rel=prev]"),
+        band: box("[data-band]"),
+        related: box("[data-related]"),
+    };
+}"""
+
+
+@pytest.mark.parametrize("language", ["fa", "en"])
+@pytest.mark.parametrize("size", [(1440, 900), (1280, 650)], ids=["large", "low"])
+def test_column_of_a_long_lesson(watched_page, live_server, lesson, size, language):
+    english = LONG_BODY.replace("بخش شمارهٔ", "Section number")
+    Lesson.objects.filter(pk=lesson.pk).delete()
+    for slug, month in [("older", 1), ("sounds", 2)]:
+        LessonFactory(
+            slug=slug,
+            topic=lesson.topic,
+            body_md_fa=LONG_BODY,
+            body_md_en=english,
+            show_in_english=True,
+            published_at=datetime(2026, month, 1, tzinfo=UTC),
+        )
+    page = watched_page
+    page.set_viewport_size({"width": size[0], "height": size[1]})
+    open_lesson(page, live_server, language)
+    page.evaluate("document.fonts.ready")
+    end = page.evaluate("document.documentElement.scrollHeight - innerHeight")
+    names, tops = [], []
+    for place in range(0, end, 90):
+        page.evaluate(
+            """place => new Promise((done) => {
+                scrollTo(0, place);
+                requestAnimationFrame(() => requestAnimationFrame(done));
+            })""",
+            place,
+        )
+        now = page.evaluate(READ_COLUMN)
+        column = now["column"]
+        # The boxes are under each other and nothing of them is outside the column.
+        assert column["bottom"] - column["top"] <= now["height"] - 48 + 0.5
+        assert now["list"]["bottom"] <= now["stats"]["top"] < now["stats"]["bottom"]
+        assert now["stats"]["bottom"] <= now["share"]["top"]
+        assert now["share"]["bottom"] <= column["bottom"] + 0.5
+        # The section that is being read is inside the list.
+        assert now["list"]["top"] - 0.5 <= now["current"]["top"]
+        assert now["current"]["bottom"] <= now["list"]["bottom"] + 0.5
+        # The column is beside the text and the author, and between the band and the next part.
+        for part in ["text", "author", "next"]:
+            is_beside = column["left"] >= now[part]["right"] or column["right"] <= now[part]["left"]
+            assert is_beside, part
+        assert now["band"]["bottom"] <= column["top"]
+        assert column["bottom"] <= now["related"]["top"]
+        # It never moves faster than the page, and never back.
+        if tops:
+            assert -0.6 <= tops[-1] - column["top"] <= 90.6
+        tops.append(column["top"])
+        if now["name"] not in names:
+            names.append(now["name"])
+    assert len(names) >= 23
+    # Between the band and the end of the lesson it stays at one place.
+    assert sum(abs(top - 24) < 0.6 for top in tops) > len(tops) * 0.75
+
+
+@pytest.mark.parametrize("size", [(2000, 500), (900, 900), (600, 1800)], ids=str)
+def test_cover_is_cut_as_on_the_cards(watched_page, live_server, lesson, width, size):
+    lesson.cover = image_file(size)
+    lesson.save()
+    page = watched_page
+    open_lesson(page, live_server)
+    cover = page.locator("[data-cover] img")
+    expect(cover).to_have_js_property("naturalWidth", size[0])
+    expect(cover).to_be_in_viewport(ratio=0.99)
+    shown = cover.bounding_box()
+    assert shown["width"] / shown["height"] == pytest.approx(400 / 204, abs=0.01)
+    band = page.locator("[data-band]").bounding_box()
+    title = page.locator("h1").bounding_box()
+    assert shown["y"] + shown["height"] < band["y"] + band["height"]
+    if width < 1024:
+        assert shown["y"] > title["y"] + title["height"]
+    else:
+        assert shown["x"] + shown["width"] < title["x"]
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.goto(f"{live_server.url}/fa/school/", wait_until="networkidle")
+    card = page.locator("[data-lessons] img").bounding_box()
+    assert card["width"] / card["height"] == pytest.approx(400 / 204, abs=0.01)
