@@ -51,6 +51,11 @@ def test_header_and_footer(watched_page, live_server, width, language):
     page = watched_page
     page.goto(f"{live_server.url}/{language}/school/", wait_until="networkidle")
     check_snapshot(page.locator("body > header"), f"header-{language}-{width}")
+    # A short page, with the footer at the bottom of the window. After a long one the footer can
+    # start between two pixels, and that moves its lines.
+    page.locator("main").evaluate(
+        "main => (main.style = 'flex: 1 1 0; min-height: 0; overflow: hidden')"
+    )
     check_snapshot(page.locator("body > footer"), f"footer-{language}-{width}")
 
 
