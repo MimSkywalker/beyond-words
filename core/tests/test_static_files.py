@@ -92,3 +92,10 @@ def test_hand_written_css_uses_only_the_palette():
         assert colors <= set(PALETTE.values())
         assert not re.search(r"\b(rgba?|hsla?|oklch)\(", css)
         assert "http" not in css
+
+
+def test_every_page_names_its_icon(client, db):
+    """Without the name, browsers ask for /favicon.ico and report an error."""
+    page = client.get("/fa/").content.decode()
+    path = re.search(r'<link rel="icon"[^>]+href="/static/([^"]+)"', page)[1]
+    assert (settings.BASE_DIR / "static" / path).exists()

@@ -11,6 +11,8 @@
     {% for alternate in language_alternates %}
       <link rel="alternate" hreflang="{{ alternate.language }}" href="{{ alternate.url }}">
     {% endfor %}
+    {# Without it, every browser asks for /favicon.ico and reports an error. #}
+    <link rel="icon" type="image/png" sizes="96x96" href="{% static 'images/icon.png' %}">
     <link rel="stylesheet" href="{% static 'css/site.css' %}">
     <script src="{% static 'js/menu.js' %}" defer></script>
     {% block assets %}{% endblock %}
