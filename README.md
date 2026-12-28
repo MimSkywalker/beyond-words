@@ -83,6 +83,9 @@ Run every command from the project folder.
 .venv/bin/python scripts/run_tests.py  # all tests in five parallel parts, two to three times faster
 ```
 
+On every push, GitHub runs the fast tests on Python 3.12 and PostgreSQL 14
+(`.github/workflows/tests.yml`).
+
 The parallel run needs about 2 GB of free memory. Each part has its own test database, which is
 deleted at the end, also after a failure or Ctrl+C. The output of the parts is in
 `test-results/parallel/`.
