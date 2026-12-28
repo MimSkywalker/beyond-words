@@ -67,7 +67,7 @@
       <div class="side-fixed" data-side-fixed>
         {% if lesson.toc %}
           <nav class="card px-7 pt-4.5 pb-6.5 max-lg:hidden" aria-labelledby="toc-title">
-            <h2 id="toc-title" class="mb-3 text-[19px] leading-9 font-bold en:text-[21px] en:font-semibold">{% translate "In this text" %}</h2>
+            <h2 id="toc-title" class="mb-3 text-[19px] leading-9 font-bold en:text-[21px] en:font-semibold">{% translate "On this page" %}</h2>
             {% include "components/toc.html" with toc=lesson.toc only %}
           </nav>
         {% endif %}

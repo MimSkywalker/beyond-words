@@ -35,6 +35,11 @@ def test_command_creates_two_drafts_with_every_feature_and_no_warning():
     assert (first.show_in_english, second.show_in_english) == (True, False)
     first.render_texts()
     assert first.text_warnings == []
+    # Each diagram follows its language, and only the Persian text names the Persian lesson.
+    assert "flowchart RL" in first.body_html_fa
+    assert "flowchart LR" in first.body_html_en
+    assert second.title_fa in first.body_html_fa
+    assert second.title_en not in first.body_html_en
     for html in [first.body_html_fa, first.body_html_en]:
         signs = ["<h2", "<h3", "callout-tip", "callout-warning", "footnote", "<table", "<mark"]
         signs += ["math-block", 'class="ipa"', 'class="mermaid"', "persian-vowels", 'class="tag"']

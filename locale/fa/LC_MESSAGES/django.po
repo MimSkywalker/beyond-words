@@ -1881,7 +1881,7 @@ msgstr "کلمه"
 
 #: templates/components/toc_box.html templates/core/styleguide.html
 #: templates/school/lesson_detail.html
-msgid "In this text"
+msgid "On this page"
 msgstr "در این مطلب"
 
 #: templates/components/toc_box.html

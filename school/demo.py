@@ -131,6 +131,8 @@ COVERS = {
     "linguistics-since-saussure": (PALE_PEACH, draw_hills),
     "reading-spectrograms-with-praat": (PALE_BLUE, draw_bars),
     "what-is-a-constituent": (PALE_PEACH, draw_grid),
+    "stress-and-intonation-in-persian": (PALE_PEACH, draw_grid),
+    "where-to-start-with-transcription": (PALE_PEACH, draw_bubbles),
 }
 
 
@@ -166,8 +168,7 @@ def as_file(image, file_format):
     return ContentFile(output.getvalue())
 
 
-# From new to old. The ones without a date are drafts, and the ones without a cover show
-# how the site looks without it.
+# From new to old. The ones without a date are drafts, and these have no cover.
 DATES = {
     "how-speech-sounds-are-made": (2026, 12, 9),
     "agreement-across-languages": (2026, 12, 2),

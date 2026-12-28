@@ -72,7 +72,7 @@
         {% include "components/pagination.html" %}
       </div>
       <div class="grid min-w-0 gap-6">
-        {% if result.toc %}<nav class="card p-6" aria-label="{% translate 'In this text' %}">{% include "components/toc.html" with toc=result.toc only %}</nav>{% endif %}
+        {% if result.toc %}<nav class="card p-6" aria-label="{% translate 'On this page' %}">{% include "components/toc.html" with toc=result.toc only %}</nav>{% endif %}
         {% include "components/text_stats.html" with item=result only %}
         {% include "components/share_links.html" with links=share_links url=share_url only %}
         {% include "components/author_box.html" with author=author only %}

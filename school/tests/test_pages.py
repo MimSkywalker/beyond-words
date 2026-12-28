@@ -140,7 +140,7 @@ def test_neighbors_are_by_date_and_related_lessons_by_topic(client):
 def test_lesson_without_extras_has_no_empty_sections(client):
     page = lesson_page(client, LessonFactory()).content.decode()
     titles = [
-        "In this text",
+        "On this page",
         "Files to download",
         "Frequently asked questions",
         "Related lessons",

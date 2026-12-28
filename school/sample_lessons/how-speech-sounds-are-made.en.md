@@ -64,6 +64,6 @@ In this chart, the left side is the front of the mouth. The tongue is high and a
 
 ## Summary
 
-With voicing, place and manner we can describe most consonants. Vowels are described by the position of the tongue and the shape of the lips. Sounds make words, and words make phrases; the next step is in the lesson [[What Is a Constituent?]]
+With voicing, place and manner we can describe most consonants. Vowels are described by the position of the tongue and the shape of the lips. Sounds make words, and words make phrases.
 
 [^voice]: In connected speech, the neighboring sounds can make a sound more or less voiced.

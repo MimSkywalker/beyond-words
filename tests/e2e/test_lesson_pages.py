@@ -1,14 +1,16 @@
 """What only a browser can show about the school page and the page of a lesson."""
 
 import re
+from datetime import UTC, datetime
 
 import pytest
+from django.core.management import call_command
 from playwright.sync_api import expect
 
 from core.models import SiteSettings
 from resume.tests.factories import pdf_file
-from school.models import LessonAttachment
-from school.tests.factories import FAQFactory, LessonFactory, TopicFactory
+from school.models import Lesson, LessonAttachment
+from school.tests.factories import FAQFactory, LessonFactory, TopicFactory, default_author
 from tests.utils import fa
 
 pytestmark = [pytest.mark.e2e, pytest.mark.usefixtures("uploaded_files")]
@@ -41,7 +43,7 @@ def test_contents_with_the_keyboard(watched_page, live_server, lesson, width):
     page = watched_page
     open_lesson(page, live_server)
     if width < 1024:
-        page.locator("summary", has_text=fa("In this text")).focus()
+        page.locator("summary", has_text=fa("On this page")).focus()
         page.keyboard.press("Enter")
     links = page.locator("[data-toc] a:visible")
     expect(links).to_have_count(5)
@@ -156,3 +158,23 @@ def test_lesson_without_scripts(browser, live_server, lesson, language, width):
         # Without the script, the copy link is a plain link to the page.
         expect(page.locator("[data-share=copy]")).to_have_attribute("href", page.url)
     context.close()
+
+
+@pytest.mark.parametrize("language", ["fa", "en"])
+def test_wide_diagram_opens_where_it_starts(watched_page, live_server, language):
+    SiteSettings(show_school=True).save()
+    default_author()
+    call_command("create_sample_lessons", verbosity=0)
+    Lesson.objects.update(status="published", published_at=datetime(2026, 1, 1, tzinfo=UTC))
+    page = watched_page
+    page.set_viewport_size({"width": 390, "height": 844})
+    address = f"{live_server.url}/{language}/school/lessons/how-speech-sounds-are-made/"
+    page.goto(address, wait_until="networkidle")
+    diagram = page.locator(".mermaid-diagram[data-scrolls]")
+    expect(diagram).to_have_count(1)
+    first, last = ("شش‌ها", "بینی") if language == "fa" else ("Lungs", "Nose")
+    start = diagram.locator(".node", has_text=first)
+    diagram.scroll_into_view_if_needed()
+    expect(start).to_be_in_viewport(ratio=0.99)
+    side = start.bounding_box()["x"] - diagram.locator(".node", has_text=last).bounding_box()["x"]
+    assert (side > 0) == (language == "fa")
