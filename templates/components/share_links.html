@@ -1,9 +1,16 @@
-{% load i18n %}
-{% comment %} "links" comes from core.sharing, and "url" is the full address of the page. {% endcomment %}
-<section>
-  <h2>{% translate "Share" %}</h2>
-  <ul>
-    {% for link in links %}<li><a href="{{ link.url }}" title="{{ link.label }}" aria-label="{{ link.label }}"{% if link.key != "email" %} target="_blank" rel="noopener"{% endif %} data-share="{{ link.key }}">{{ link.label }}</a></li>{% endfor %}
-    <li><a href="{{ url }}" title="{% translate 'Copy the link' %}" aria-label="{% translate 'Copy the link' %}" data-share="copy">{% translate "Copy the link" %}</a></li>
+{% load i18n icons static %}
+{% comment %}
+  "links" comes from core.sharing, and "url" is the full address of the page. The last one copies
+  the address with static/js/copy-code.js, and without it is a plain link to the page.
+{% endcomment %}
+<section class="card px-5 pt-4.5 pb-5.5 lg:max-xl:px-4 xl:px-7 lg:pb-6.5" data-share-box>
+  <div class="flex items-baseline justify-between gap-4">
+    <h2 class="text-[18px] leading-9 font-bold lg:text-[19px] en:text-[21px] en:font-semibold">{% translate "Share" %}</h2>
+    <p id="copy-status" class="text-[15px] en:text-[17px]" role="status"></p>
+  </div>
+  <ul class="mt-3 flex justify-between gap-1 max-lg:mx-auto max-lg:max-w-100">
+    {% for link in links %}<li><a href="{{ link.url }}" class="round-link size-11 lg:size-[46px] lg:max-xl:size-10" title="{{ link.label }}" aria-label="{{ link.label }}"{% if link.key != "email" %} target="_blank" rel="noopener"{% endif %} data-share="{{ link.key }}">{% if link.key == "telegram" %}{% icon "send" "size-5" %}{% elif link.key == "whatsapp" %}{% icon "message-circle" "size-5" %}{% elif link.key == "email" %}{% icon "mail" "size-5" %}{% else %}<span class="font-serif text-[21px] leading-none font-bold" aria-hidden="true">{% if link.key == "x" %}X{% else %}in{% endif %}</span>{% endif %}</a></li>{% endfor %}
+    <li><a href="{{ url }}" class="round-link size-11 lg:size-[46px] lg:max-xl:size-10" title="{% translate 'Copy the link' %}" aria-label="{% translate 'Copy the link' %}" data-share="copy" data-copy="{{ url }}" data-copied="{% translate 'Copied' %}" data-failed="{% translate 'Not copied' %}" data-status="copy-status">{% icon "link" "size-5" %}</a></li>
   </ul>
 </section>
+<script src="{% static 'js/copy-code.js' %}" defer></script>

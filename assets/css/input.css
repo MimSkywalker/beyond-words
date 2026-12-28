@@ -405,6 +405,37 @@
     }
   }
 
+  /* The title of a text in a colored band. It can be long. */
+  .section-title-article {
+    font-size: 2rem;
+
+    @variant lg {
+      font-size: 2.625rem;
+
+      &::after {
+        margin-block-start: 1rem;
+        width: 88px;
+      }
+    }
+
+    @variant xl {
+      font-size: 3.25rem;
+    }
+
+    @variant en {
+      font-size: 2.375rem;
+      line-height: 1.2;
+
+      @variant lg {
+        font-size: 3rem;
+      }
+
+      @variant xl {
+        font-size: 3.75rem;
+      }
+    }
+  }
+
   .section-title-hero {
     font-size: 2.5rem;
     line-height: 1.5;
@@ -766,6 +797,212 @@
     background-color: color-mix(in srgb, var(--color-gray) 50%, var(--color-card));
   }
 
+  /* The topics above a list. On a phone the row moves sideways, and its last one is cut. */
+  .chip {
+    align-items: center;
+    background-color: var(--color-card);
+    border: 1px solid var(--color-gray);
+    border-radius: 9999px;
+    display: inline-flex;
+    flex-shrink: 0;
+    font-size: 1rem;
+    height: 44px;
+    padding-inline: 1.375rem;
+    white-space: nowrap;
+
+    @variant lg {
+      font-size: 1.0625rem;
+      padding-inline: 1.25rem;
+    }
+
+    @variant en {
+      font-size: 1.1875rem;
+
+      @variant lg {
+        font-size: 1.25rem;
+      }
+    }
+
+    &:hover {
+      border-color: var(--color-text);
+    }
+
+    &[aria-current] {
+      background-color: var(--color-peach);
+      border-color: var(--color-text);
+      font-weight: 700;
+
+      @variant en {
+        font-weight: 600;
+      }
+    }
+  }
+
+  .round-link {
+    align-items: center;
+    border: 1px solid var(--color-gray);
+    border-radius: 9999px;
+    display: inline-flex;
+    flex-shrink: 0;
+    height: 46px;
+    justify-content: center;
+    width: 46px;
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--color-peach) 45%, transparent);
+      border-color: var(--color-text);
+    }
+  }
+
+  /* The headings of a text, on a line that marks the one that is being read. */
+  .toc {
+    /* On the items, because a list that scrolls would cut the orange mark on its own edge. */
+    li {
+      border-inline-start: 2px solid var(--color-border);
+    }
+
+    a {
+      border-end-end-radius: 6px;
+      border-start-end-radius: 6px;
+      display: block;
+      font-size: 1.0625rem;
+      line-height: 1.6875rem;
+      margin-inline-start: -2px;
+      outline-offset: -2px;
+      padding: 0.5rem 1.25rem;
+      position: relative;
+
+      @variant en {
+        font-size: 1.1875rem;
+      }
+
+      &:hover {
+        background-color: color-mix(in srgb, var(--color-peach) 30%, transparent);
+      }
+    }
+
+    [data-level="3"] a {
+      color: color-mix(in srgb, var(--color-text) 85%, transparent);
+      font-size: 1rem;
+      padding-inline-start: 2.5rem;
+
+      @variant en {
+        font-size: 1.125rem;
+      }
+    }
+
+    a[aria-current] {
+      background-color: color-mix(in srgb, var(--color-peach) 45%, var(--color-card));
+      color: inherit;
+      font-weight: 700;
+
+      &::before {
+        background-color: var(--color-orange);
+        border-radius: 2px;
+        content: "";
+        inset-block: 0.375rem;
+        inset-inline-start: 0;
+        position: absolute;
+        width: 4px;
+      }
+    }
+  }
+
+  /*
+   * The column beside a text. Everything but the author stays in view, and the author goes
+   * behind it. If all of it fits in the window, the script of the page sets data-fits, and then
+   * the whole column stays.
+   */
+  .side-column {
+    @variant lg {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+  }
+
+  .side-fixed {
+    @variant lg {
+      background-color: var(--color-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      inset-block-start: 0;
+      margin-block-start: -1.5rem;
+      padding-block-start: 1.5rem;
+      position: sticky;
+      z-index: 1;
+
+      .toc {
+        max-height: max(8rem, 100dvh - 27.5rem);
+        overflow-y: auto;
+        scrollbar-width: thin;
+      }
+    }
+  }
+
+  .side-column[data-fits] {
+    @variant lg {
+      align-self: start;
+      inset-block-start: 1.5rem;
+      position: sticky;
+
+      .side-fixed {
+        position: static;
+      }
+    }
+  }
+
+  /* The first paragraph of a text is a little larger. */
+  .prose-lead > p:first-child {
+    font-size: 1.125em;
+    line-height: 1.95;
+    margin-block-end: 1.5rem;
+
+    @variant lg {
+      font-size: 1.16em;
+    }
+
+    @variant en {
+      line-height: 1.6;
+    }
+  }
+
+  .question {
+    > summary {
+      align-items: center;
+      cursor: pointer;
+      display: flex;
+      font-weight: 700;
+      gap: 1rem;
+      justify-content: space-between;
+      list-style: none;
+      outline-offset: -4px;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      @variant en {
+        font-weight: 600;
+      }
+    }
+
+    .question-sign {
+      border: 1px solid var(--color-gray);
+    }
+
+    &[open] > summary .question-sign {
+      background-color: var(--color-peach);
+      border-color: var(--color-peach);
+    }
+
+    &[open] > summary .question-plus,
+    &:not([open]) > summary .question-minus {
+      display: none;
+    }
+  }
+
   .underlined-link {
     border-block-end: 2px solid var(--color-orange);
     display: inline-block;
@@ -989,13 +1226,28 @@
       }
     }
 
+    /* With the short orange line of every section title. */
     h2 {
       font-size: 1.5625rem;
-      margin-block: 2.125rem 0.4375rem;
+      margin-block: 2.5rem 1rem;
+
+      &::after {
+        background-color: var(--color-orange);
+        border-radius: 2px;
+        content: "";
+        display: block;
+        height: 4px;
+        margin-block-start: 0.625rem;
+        width: 56px;
+      }
 
       @variant lg {
         font-size: 2rem;
-        margin-block: 2.8125rem 0.6875rem;
+        margin-block: 3.75rem 1.375rem;
+
+        &::after {
+          width: 68px;
+        }
       }
 
       @variant en {
@@ -1072,26 +1324,61 @@
       }
     }
 
+    /* Large words with a quotation mark: above them, or beside them on a wide screen. */
     blockquote {
-      border-inline-start: 4px solid var(--color-orange);
-      font-size: 1.125em;
-      line-height: 1.8;
-      margin-block: var(--gap);
-      padding-block: 0.375rem;
-      padding-inline-start: 1.125rem;
-
-      @variant lg {
-        font-size: 1.16em;
-        padding-block: 0.5rem;
-        padding-inline-start: 1.5rem;
-      }
+      font-size: 1.1875em;
+      font-weight: 700;
+      line-height: 1.85;
+      margin-block: calc(var(--gap) + 0.5rem);
+      position: relative;
+      text-wrap: pretty;
 
       @variant en {
-        line-height: 1.55;
+        font-weight: 600;
+        line-height: 1.5;
       }
 
+      &::before {
+        color: var(--color-gray);
+        /* Nothing after the slash, so a screen reader does not read the mark. */
+        content: "\00ab" / "";
+        display: block;
+        font-family: var(--font-sans);
+        font-size: 5.25rem;
+        font-weight: 700;
+        height: 3.25rem;
+        line-height: 2.5rem;
+
+        @variant en {
+          content: "\201c" / "";
+          font-family: var(--font-serif);
+          font-size: 7rem;
+          line-height: 6.5rem;
+        }
+      }
+
+      @variant lg {
+        font-size: 1.375em;
+        padding-inline-start: 5.25rem;
+
+        &::before {
+          inset-block-start: 0;
+          inset-inline-start: 0;
+          position: absolute;
+        }
+      }
+
+      /* A quote in a quote is only a quiet box with a line. */
       blockquote {
-        font-size: 1em;
+        border-inline-start: 4px solid var(--color-gray);
+        font-size: 0.85em;
+        font-weight: 400;
+        margin-block: 1rem;
+        padding-inline-start: 1.125rem;
+
+        &::before {
+          content: none;
+        }
       }
     }
 
@@ -1103,7 +1390,8 @@
     .quote-source {
       color: var(--muted);
       font-size: 0.9375rem;
-      margin-block: 0;
+      font-weight: 400;
+      margin-block: 0.25rem 0;
 
       @variant lg {
         font-size: 1rem;
@@ -1293,11 +1581,16 @@
       text-align: start;
 
       @variant lg {
-        padding: 1.125rem 1.25rem;
+        padding: 0.8125rem 1.5rem;
       }
+    }
 
-      &:not(:last-child) {
-        border-inline-end-width: 1px;
+    /* The first cell names its row. */
+    td:first-child {
+      font-weight: 700;
+
+      @variant en {
+        font-weight: 600;
       }
     }
 
@@ -1310,9 +1603,24 @@
       border-block-end-width: 1px;
     }
 
+    /* A picture with its caption in one card, as wide as the picture. */
     figure {
-      margin-block: var(--gap);
-      text-align: center;
+      background-color: var(--color-card);
+      border-radius: 12px;
+      /* The line is a shadow, so that the picture is exactly as wide as its card. */
+      box-shadow:
+        0 0 0 1px var(--color-border),
+        0 4px 16px color-mix(in srgb, var(--color-text) 5%, transparent);
+      margin: var(--gap) auto;
+      max-width: 100%;
+      overflow: hidden;
+      width: fit-content;
+
+      img {
+        border: 0;
+        border-radius: 0;
+        display: block;
+      }
     }
 
     img {
@@ -1324,12 +1632,17 @@
     }
 
     figcaption {
-      color: var(--muted);
+      border-block-start: 1px solid var(--color-border);
       font-size: 0.9375rem;
-      margin-block-start: 0.5rem;
+      line-height: 1.75;
+      /* A long caption gets more lines, and never makes a small picture's card wider. */
+      min-width: 100%;
+      padding: 0.6875rem 1rem;
+      width: 0;
 
       @variant lg {
         font-size: 1rem;
+        padding: 0.875rem 1.5rem;
       }
 
       @variant en {
@@ -1432,7 +1745,6 @@
       padding-inline-start: 0;
 
       &::before {
-        font-weight: 400;
         margin-inline-end: 0.25rem;
         position: static;
       }
@@ -1465,7 +1777,8 @@
     }
 
     /*
-     * Callouts. Three looks: gray for notes, peach for tips, and an orange line for warnings.
+     * Callouts. Three looks: gray for notes, peach with an orange edge for tips, and white with
+     * an orange line for warnings.
      * An example is white and has no icon.
      */
     .callout {
@@ -1543,8 +1856,44 @@
       --icon: url("../vendor/lucide/quote.svg");
     }
 
+    /* An orange edge at the start, and the icon in a circle. */
     :is(.callout-tip, .callout-success) {
-      background-color: color-mix(in srgb, var(--color-peach) 60%, var(--color-bg));
+      background-color: color-mix(in srgb, var(--color-peach) 45%, var(--color-card));
+      border-inline-start: 5px solid var(--color-orange);
+      padding-inline-start: 4.5rem;
+
+      @variant lg {
+        padding-inline-start: 5.5rem;
+      }
+
+      &::before {
+        background-color: var(--color-peach);
+        border-radius: 50%;
+        content: "";
+        height: 2.5rem;
+        inset-block-start: 1rem;
+        inset-inline-start: 1rem;
+        position: absolute;
+        width: 2.5rem;
+
+        @variant lg {
+          height: 2.75rem;
+          inset-block-start: 1.375rem;
+          inset-inline-start: 1.5rem;
+          width: 2.75rem;
+        }
+      }
+
+      > .callout-title::before {
+        inset-block-start: 1.5625rem;
+        inset-inline-start: 1.5625rem;
+        margin: 0;
+
+        @variant lg {
+          inset-block-start: 2.0625rem;
+          inset-inline-start: 2.1875rem;
+        }
+      }
     }
 
     .callout-tip {
@@ -1597,6 +1946,28 @@
     /* A box that opens and closes: all of its title line is the button. */
     details.callout {
       padding-block: 0;
+
+      /* The circle of a tip is beside the closed title line, which is less high. */
+      &:is(.callout-tip, .callout-success) {
+        &::before {
+          inset-block-start: 0.75rem;
+
+          @variant lg {
+            inset-block-start: 0.9375rem;
+          }
+        }
+
+        > .callout-title::before {
+          inset-block-start: 1.3125rem;
+          inset-inline-start: -2.9375rem;
+          margin: 0;
+
+          @variant lg {
+            inset-block-start: 1.625rem;
+            inset-inline-start: -3.3125rem;
+          }
+        }
+      }
 
       > .callout-title {
         border-radius: 8px;

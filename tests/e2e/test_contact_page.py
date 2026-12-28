@@ -91,7 +91,7 @@ TITLE_SPACE = """() => {
     const range = document.createRange();
     range.selectNodeContents(document.querySelector("h1"));
     const title = range.getBoundingClientRect();
-    const shapes = [...document.querySelectorAll("[data-bubbles] :is(circle, path)")]
+    const shapes = [...document.querySelectorAll("[data-drawing] :is(circle, path)")]
         .map((shape) => shape.getBoundingClientRect()).filter((box) => box.width);
     return document.dir === "rtl"
         ? title.left - Math.max(...shapes.map((box) => box.right))
@@ -309,7 +309,7 @@ def test_paper_shows_the_content_and_the_contact_details(show, language):
     sheets = print_page(page)
     assert len(sheets) == 2
     page.emulate_media(media="print")
-    for hidden in ["header", "body > footer", "[data-bubbles]", "main button"]:
+    for hidden in ["header", "body > footer", "[data-drawing]", "main button"]:
         expect(page.locator(hidden).first).to_be_hidden()
     for shown in ["[data-print-name]", "#id_name", "#id_body", "[data-section=details]"]:
         expect(page.locator(shown)).to_be_visible()

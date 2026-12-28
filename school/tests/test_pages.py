@@ -155,7 +155,9 @@ def test_contents_point_to_the_headings(client):
     lesson = LessonFactory(body_md_fa="## جریان هوا\n\nمتن\n\n### واک")
     page = lesson_page(client, lesson).content.decode()
     links = re.findall(r'<li data-level="(\d)"><a href="#([^"]+)">([^<]+)</a>', page)
-    assert [(level, title) for level, _id, title in links] == [("2", "جریان هوا"), ("3", "واک")]
+    # Once in the closed box of a small screen, and once beside the text.
+    contents = [("2", "جریان هوا"), ("3", "واک")]
+    assert [(level, title) for level, _id, title in links] == contents * 2
     assert all(f'id="{target}"' in page for _level, target, _title in links)
 
 
@@ -167,7 +169,7 @@ def test_files_have_a_size_and_can_be_downloaded(client, settings):
         ).save()
     LessonAttachment.objects.update(size=1_887_437)
     page = lesson_page(client, lesson).content.decode()
-    assert page.count("فایل PDF، ۱٫۸ مگابایت") == 2
+    assert page.count("فایل PDF\u200f، ۱٫۸ مگابایت") == 2
     path = re.search(r'<a href="([^"]+\.pdf)" download', page)[1]
     assert (settings.MEDIA_ROOT / path.removeprefix("/media/")).read_bytes() == PDF
     # A file without an English title is only on the Persian page.

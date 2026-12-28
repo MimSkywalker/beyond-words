@@ -1,7 +1,7 @@
 {% comment %} The profile of an author. Every empty field is left out. {% endcomment %}
-<section data-author>
-  {% if author.photo %}<img src="{{ author.photo.url }}" alt="" width="{{ author.photo.width }}" height="{{ author.photo.height }}" loading="lazy">{% else %}<span aria-hidden="true">{{ author.initial }}</span>{% endif %}
-  <p>{{ author.name }}</p>
-  {% if author.role %}<p>{{ author.role }}</p>{% endif %}
-  {% if author.bio %}<p>{{ author.bio }}</p>{% endif %}
+<section class="card px-6 pt-5.5 pb-7 text-center" data-author>
+  <span class="mx-auto flex size-33 items-center justify-center rounded-full border-[1.5px] border-orange">{% include "components/author_photo.html" with classes="size-26 text-[44px]" %}</span>
+  <h2 class="mt-3.5 text-[19px] leading-8 font-bold lg:text-[20px] en:text-[23px] en:font-semibold">{{ author.name }}</h2>
+  {% if author.role %}<p class="text-[16px] leading-7 text-text/80 en:text-[18px]">{{ author.role }}</p>{% endif %}
+  {% if author.bio %}<p class="mx-auto mt-2.5 max-w-70 text-pretty text-[16px] leading-8 lg:text-[17px] en:text-[18px] en:leading-7 en:lg:text-[19px]">{{ author.bio }}</p>{% endif %}
 </section>

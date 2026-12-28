@@ -1,16 +1,18 @@
-{% load i18n %}
+{% load i18n icons %}
 {% comment %} The questions of an item, and the same data for search engines from core.faq. {% endcomment %}
 {% if questions %}
   <section data-faq>
     {% translate "Frequently asked questions" as title %}
     {% include "components/section_title.html" with title=title only %}
-    {% for item in questions %}
-      <details{% if forloop.first %} open{% endif %}>
-        <summary>{{ item.question }}</summary>
-        {# Cleaned by core.markdown when the answer was saved. #}
-        <div class="prose">{{ item.answer_html|safe }}</div>
-      </details>
-    {% endfor %}
+    <div class="card mt-6 divide-y divide-border lg:mt-8">
+      {% for item in questions %}
+        <details class="question"{% if forloop.first %} open{% endif %}>
+          <summary class="min-h-[66px] px-4 py-4 text-[16px] leading-7 lg:min-h-[74px] lg:px-6.5 lg:text-[18px] en:text-[19px] en:lg:text-[21px]"><span>{{ item.question }}</span><span class="question-sign flex size-[34px] shrink-0 items-center justify-center rounded-full">{% icon "plus" "question-plus size-4" %}{% icon "minus" "question-minus size-4" %}</span></summary>
+          {# Cleaned by core.markdown when the answer was saved. #}
+          <div class="prose px-4 pb-5 text-[16px]! lg:ps-6.5 lg:pe-27 lg:pb-5.5 lg:text-[17px]! en:text-[18px]! en:lg:text-[20px]!">{{ item.answer_html|safe }}</div>
+        </details>
+      {% endfor %}
+    </div>
     <script type="application/ld+json">{{ json_ld }}</script>
   </section>
 {% endif %}

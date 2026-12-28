@@ -1,6 +1,11 @@
-{% load formatting icons %}
-{% comment %} The date and the reading time of an item. {% endcomment %}
+{% load formatting i18n icons %}
+{% comment %} The date and the reading time of an item, and on a phone its words with words=True. {% endcomment %}
 <p class="flex flex-wrap items-center gap-x-6 gap-y-1 text-[16px] text-text/80 en:text-[17px]" data-date>
   {% if item.published_at %}<span class="inline-flex items-center gap-2">{% icon "calendar" "size-[15px]" %}{{ item.published_at|site_date }}</span>{% endif %}
   {% if item.reading_time %}<span class="inline-flex items-center gap-2">{% icon "clock" "size-[15px]" %}{{ item.reading_time|reading_time }}</span>{% endif %}
+  {% if words and item.word_count %}<span class="inline-flex items-center gap-2 lg:hidden">{% icon "file-text" "size-[15px]" %}{% blocktranslate count count=item.word_count with number=item.word_count|site_number trimmed %}
+    {{ number }} word
+  {% plural %}
+    {{ number }} words
+  {% endblocktranslate %}</span>{% endif %}
 </p>

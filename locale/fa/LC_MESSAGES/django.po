@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 09:26+0330\n"
+"POT-Creation-Date: 2026-12-28 11:19+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -310,11 +310,11 @@ msgstr "کد برای متن"
 msgid "Copy"
 msgstr "کپی"
 
-#: core/admin.py
+#: core/admin.py templates/components/share_links.html
 msgid "Copied"
 msgstr "کپی شد"
 
-#: core/admin.py
+#: core/admin.py templates/components/share_links.html
 msgid "Not copied"
 msgstr "کپی نشد"
 
@@ -1802,6 +1802,13 @@ msgstr "فرمول، قابل پیمایش"
 msgid "Diagram, can be scrolled"
 msgstr "نمودار، قابل پیمایش"
 
+#: templates/components/content_meta.html
+#, python-format
+msgid "%(number)s word"
+msgid_plural "%(number)s words"
+msgstr[0] "%(number)s کلمه"
+msgstr[1] "%(number)s کلمه"
+
 #: templates/components/faq.html
 msgid "Frequently asked questions"
 msgstr "سؤال‌های متداول"
@@ -1872,9 +1879,16 @@ msgstr "دقیقه مطالعه"
 msgid "words"
 msgstr "کلمه"
 
-#: templates/components/toc.html
+#: templates/components/toc_box.html templates/school/lesson_detail.html
 msgid "In this text"
 msgstr "در این مطلب"
+
+#: templates/components/toc_box.html
+#, python-format
+msgid "%(number)s section"
+msgid_plural "%(number)s sections"
+msgstr[0] "%(number)s بخش"
+msgstr[1] "%(number)s بخش"
 
 #: templates/contact/contact.html
 msgid "For collaboration or any question, please use the form on this page."
@@ -2034,13 +2048,17 @@ msgid "View event page"
 msgstr "مشاهدهٔ صفحهٔ رویداد"
 
 #: templates/school/lesson_detail.html
+msgid "You are here"
+msgstr "جای شما در سایت"
+
+#: templates/school/lesson_detail.html
 msgid "Files to download"
 msgstr "فایل‌های دانلودی"
 
 #: templates/school/lesson_detail.html
 #, python-format
 msgid "PDF file, %(size)s"
-msgstr "فایل PDF، %(size)s"
+msgstr "فایل PDF‏، %(size)s"
 
 #: templates/school/lesson_detail.html
 #, python-format

@@ -1,0 +1,22 @@
+{% comment %}
+  The cover of a lesson in an arch, with circles around it, at the bottom of the band. The drawings
+  are for a left-to-right page, and Persian mirrors them; the cover itself is never mirrored.
+{% endcomment %}
+<div class="pointer-events-none relative mx-auto mt-7 h-[287px] w-[390px] max-w-none max-lg:start-1/2 max-lg:-ms-[195px] lg:absolute lg:end-0 lg:bottom-0 lg:mt-0 lg:h-[350px] lg:w-105 xl:h-125 xl:w-150" data-cover>
+  <svg class="absolute inset-0 size-full overflow-visible rtl:-scale-x-100 lg:hidden" viewBox="0 0 390 287" aria-hidden="true">
+    <circle cx="390" cy="287" r="140" class="fill-peach" />
+    <circle cx="390" cy="287" r="86" class="fill-gray" />
+    <g class="fill-none stroke-orange" stroke-width="1.5"><circle cx="390" cy="287" r="154" /><circle cx="195" cy="141" r="140" /></g>
+  </svg>
+  <svg class="absolute inset-0 hidden size-full overflow-visible rtl:-scale-x-100 lg:block" viewBox="0 0 600 500" aria-hidden="true">
+    <circle cx="600" cy="500" r="270" class="fill-peach" />
+    <circle cx="600" cy="500" r="170" class="fill-gray" />
+    <g class="fill-none stroke-orange" stroke-width="2"><circle cx="600" cy="500" r="300" /><circle cx="252" cy="249" r="236" /></g>
+  </svg>
+  <div class="absolute inset-x-[85px] bottom-0 h-[256px] overflow-hidden rounded-t-full bg-card lg:inset-x-auto lg:start-[13.33%] lg:h-[87.2%] lg:w-[57.33%]">
+    {% if lesson.cover %}<img src="{{ lesson.cover.url }}" alt="" width="{{ lesson.cover.width }}" height="{{ lesson.cover.height }}" class="size-full object-cover">{% else %}{% include "components/no_cover.html" with classes="size-full" only %}{% endif %}
+  </div>
+  <svg class="absolute start-[60px] bottom-[28px] size-21 fill-none stroke-text/55 lg:start-[2.67%] lg:bottom-[8.8%] lg:size-22 xl:size-32" viewBox="0 0 128 128" stroke-width="1.5" aria-hidden="true">
+    <circle cx="64" cy="64" r="63" /><circle cx="64" cy="64" r="49" /><circle cx="64" cy="64" r="35" /><circle cx="64" cy="64" r="22" />
+  </svg>
+</div>

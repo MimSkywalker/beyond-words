@@ -1,5 +1,5 @@
 {% comment %}
   A title with the short orange line. "level" is 1 or 2. size="large" is for the title of a page,
-  and size="hero" for a page that starts with a colored band.
+  size="hero" for a page that starts with a colored band, and size="article" for a text in one.
 {% endcomment %}
 {% if level == 1 %}<h1 class="section-title{% if size %} section-title-{{ size }}{% endif %}">{{ title }}</h1>{% else %}<h2 class="section-title{% if size %} section-title-{{ size }}{% endif %}">{{ title }}</h2>{% endif %}

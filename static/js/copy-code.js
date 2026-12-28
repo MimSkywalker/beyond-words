@@ -1,4 +1,5 @@
-// The "copy" buttons of the admin: they put exactly the text of data-copy on the clipboard.
+// The "copy" buttons: they put exactly the text of data-copy on the clipboard. The answer replaces
+// the text of the button, or goes to the element with the id of data-status.
 (() => {
   const CONFIRMATION_TIME = 2000;
 
@@ -24,15 +25,18 @@
   }
 
   document.addEventListener("click", async (event) => {
-    const button = event.target.closest("button[data-copy]");
+    const button = event.target.closest("[data-copy]");
     if (!button) return;
+    // Without this script, a link that copies is a plain link.
+    event.preventDefault();
     const isCopied = await copy(button.dataset.copy);
-    button.dataset.label ??= button.textContent;
-    button.textContent = isCopied ? button.dataset.copied : button.dataset.failed;
+    const status = document.getElementById(button.dataset.status) ?? button;
+    button.dataset.label ??= status.textContent;
+    status.textContent = isCopied ? button.dataset.copied : button.dataset.failed;
     button.focus();
     clearTimeout(button.copyTimer);
     button.copyTimer = setTimeout(() => {
-      button.textContent = button.dataset.label;
+      status.textContent = button.dataset.label;
     }, CONFIRMATION_TIME);
   });
 })();
