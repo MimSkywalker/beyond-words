@@ -17,6 +17,7 @@ from contact.tests.utils import restore_default_services
 from core.models import SiteSettings
 from resume.models import ResumeProfile
 from resume.tests.factories import pdf_file
+from school.tests.factories import default_author
 from tests.testapp.factories import ArticleFactory
 from tests.testapp.urls import ArticleDetailView
 
@@ -133,6 +134,41 @@ def test_resume_on_paper(watched_page, live_server, language):
     page.emulate_media(media="print")
     page.goto(f"{live_server.url}/{language}/resume/", wait_until="networkidle")
     check_snapshot(page.locator("main"), f"resume-print-{language}")
+
+
+@pytest.fixture
+def demo_school(settings, uploaded_files):
+    default_author()
+    settings.DEBUG = True
+    call_command("seed_demo", "--only=core", verbosity=0)
+    call_command("seed_demo", "--only=school", verbosity=0)
+    settings.DEBUG = False
+
+
+@pytest.mark.usefixtures("demo_school")
+@pytest.mark.parametrize("language", ["fa", "en"])
+@pytest.mark.parametrize(
+    ("name", "path"),
+    [("school", "school/"), ("lesson", "school/lessons/how-speech-sounds-are-made/")],
+    ids=["school", "lesson"],
+)
+def test_school(watched_page, live_server, width, name, path, language):
+    page = watched_page
+    page.goto(f"{live_server.url}/{language}/{path}", wait_until="networkidle")
+    if name == "lesson":
+        expect(page.locator(".mermaid-diagram svg")).to_have_count(1)
+        expect(page.locator(".katex-display")).to_have_count(1)
+    for image in page.locator("main img").all():
+        image.scroll_into_view_if_needed()
+        expect(image).not_to_have_js_property("naturalWidth", 0)
+    # The contents mark the section in view, so the page starts again at its top.
+    page.evaluate("scrollTo(0, 0)")
+    if name == "school":
+        check_snapshot(page.locator("main"), f"school-{language}-{width}")
+        return
+    # In two parts, because one picture of the whole page is too large for the repository.
+    check_snapshot(page.locator("[data-band]"), f"lesson-band-{language}-{width}")
+    check_snapshot(page.locator("main > .site-container"), f"lesson-{language}-{width}")
 
 
 @pytest.mark.parametrize("language", ["fa", "en"])
