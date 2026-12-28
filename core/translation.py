@@ -1,6 +1,6 @@
 from modeltranslation.translator import TranslationOptions, register
 
-from .models import ContentModel, MediaImage, SiteSettings
+from .models import Author, ContentModel, FAQItem, MediaImage, SiteSettings, Topic
 
 
 @register(SiteSettings)
@@ -48,3 +48,25 @@ def ordered_item_options(model):
             "fallback_languages": {"default": ()},
         },
     )
+
+
+@register(Topic)
+class TopicTranslationOptions(TranslationOptions):
+    fields = ("name",)
+    # The address is made from the English name.
+    required_languages = ("fa", "en")
+    fallback_languages = {"default": ()}
+
+
+@register(Author)
+class AuthorTranslationOptions(TranslationOptions):
+    fields = ("name", "role", "field_and_degree", "workplace", "bio")
+    required_languages = {"fa": ("name",), "en": ("name",)}
+    fallback_languages = {"default": ()}
+
+
+@register(FAQItem)
+class FAQItemTranslationOptions(TranslationOptions):
+    fields = ("question", "answer", "answer_html")
+    required_languages = {"fa": ("question", "answer")}
+    fallback_languages = {"default": ()}

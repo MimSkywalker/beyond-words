@@ -80,6 +80,22 @@ def format_reading_time(minutes):
     return gettext("%(minutes)s min read") % {"minutes": format_digits(minutes)}
 
 
+def format_number(value):
+    """Write a whole number with a separator for the thousands."""
+    text = f"{value:,}"
+    return format_digits(text.replace(",", "\u066c") if get_language() == "fa" else text)
+
+
+def format_file_size(size):
+    """Write a size in bytes as kilobytes, or as megabytes with one decimal."""
+    if size < 1024 * 1024:
+        return gettext("%(size)s KB") % {"size": format_digits(max(1, round(size / 1024)))}
+    text = f"{size / 1024 / 1024:.1f}".removesuffix(".0")
+    if get_language() == "fa":
+        text = text.replace(".", "\u066b")
+    return gettext("%(size)s MB") % {"size": format_digits(text)}
+
+
 def get_direction(text):
     """Return "rtl" for a Persian text and "ltr" for a Latin one, for the attribute `dir`.
 

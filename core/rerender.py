@@ -8,7 +8,7 @@ from django.contrib import messages
 from django.db import models, transaction
 from django.utils.translation import gettext as _
 
-from .models import ContentModel
+from .models import RenderedTextMixin
 from .wikilinks import LinkIndex
 
 logger = logging.getLogger(__name__)
@@ -27,13 +27,13 @@ def rerender_content(only_with_links=False):
     """Render every item again. An item that fails does not stop the others."""
     result, index = Result(), LinkIndex()
     for model in apps.get_models():
-        if not issubclass(model, ContentModel):
+        if not issubclass(model, RenderedTextMixin):
             continue
         items = model.objects.order_by("pk")
         if only_with_links:
             items = items.filter(
-                models.Q(body_md_fa__contains=LINK_START)
-                | models.Q(body_md_en__contains=LINK_START)
+                models.Q(**{f"{model.MARKDOWN_FIELD}_fa__contains": LINK_START})
+                | models.Q(**{f"{model.MARKDOWN_FIELD}_en__contains": LINK_START})
             )
         for item in items:
             result.checked += 1

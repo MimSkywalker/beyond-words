@@ -10,8 +10,11 @@ from django.conf import settings
 
 SITE_APPS = ["core", "resume", "contact", "school", "publications", "journal"]
 PO_FILE = settings.BASE_DIR / "locale/fa/LC_MESSAGES/django.po"
-# The services that the real site starts with. `seed_demo` never runs there.
-PERSIAN_DATA = settings.BASE_DIR / "contact/migrations/0002_default_services.py"
+# What the real site starts with: the name of Fateme and the services. `seed_demo` never runs there.
+PERSIAN_DATA = [
+    "core/migrations/0006_default_author.py",
+    "contact/migrations/0002_default_services.py",
+]
 PERSIAN = re.compile(r"[\u0600-\u06FF]")
 
 needs_gettext = pytest.mark.skipif(not shutil.which("msgfmt"), reason="gettext is not installed")
@@ -31,7 +34,7 @@ def test_application_code_and_templates_have_no_persian_text():
         for path in files
         if PERSIAN.search(path.read_text(encoding="utf-8"))
     ]
-    assert with_persian == [str(PERSIAN_DATA.relative_to(settings.BASE_DIR))]
+    assert with_persian == PERSIAN_DATA
 
 
 @needs_gettext
