@@ -5,7 +5,7 @@ title_en: Dialects and Accents
 topic: نظریهٔ زبان‌شناسی
 topic_en: Linguistic Theory
 date: 2026-09-28
-duration: 0:25:30
+duration: 0:25:10
 summary: مرز میان زبان، گویش و لهجه کجاست؟
 ---
 

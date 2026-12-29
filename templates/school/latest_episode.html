@@ -2,7 +2,7 @@
 {% comment %} The newest episode in a large card. {% endcomment %}
 <article class="player card lg:flex lg:items-start lg:gap-10 lg:p-8" data-episode data-player data-state="paused">
   {# A square logo in a wide place leaves two sides empty. #}
-  {% include "school/episode_logo.html" with classes="aspect-[350/243] w-full bg-peach object-contain lg:aspect-square lg:w-67 lg:shrink-0 lg:rounded-xl lg:border lg:border-border" %}
+  {% include "school/episode_logo.html" with classes="aspect-[350/243] w-full bg-bg object-contain lg:aspect-square lg:w-67 lg:shrink-0 lg:rounded-xl lg:border lg:border-border" %}
   <div class="min-w-0 flex-1 px-4.5 pt-5 pb-5 lg:p-0 lg:pt-1">
     <div class="flex flex-wrap items-center gap-x-4 gap-y-2 lg:gap-x-5.5">{% include "components/label.html" with text=episode.label shape="square" only %}{% include "components/content_meta.html" with item=episode only %}</div>
     <h3 class="mt-3 text-pretty text-[21px] leading-9 font-bold en:text-[25px] en:font-semibold lg:mt-4 lg:text-[29px] lg:leading-11 en:lg:text-[34px]"><a href="{{ episode.get_absolute_url }}" class="decoration-orange decoration-2 underline-offset-8 hover:underline">{{ episode.title }}</a></h3>
