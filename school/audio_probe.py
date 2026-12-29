@@ -21,7 +21,8 @@ from mutagen.mp3 import MPEGInfo
 
 PORTS = {"http": 80, "https": 443}
 MAX_REDIRECTS = 5
-STEP_SECONDS = 5
+# Opening a secure connection alone can take 7 seconds on a slow line.
+STEP_SECONDS = 10
 TOTAL_SECONDS = 20
 MAX_BYTES = 1024 * 1024
 # Enough for the first frames of the sound, which tell the duration.

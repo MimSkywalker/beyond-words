@@ -8,9 +8,11 @@ from django.db import models, transaction
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
 from django.urls import reverse
+from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 
 from core.fields import PreparedImageField
+from core.formatting import format_digits
 from core.models import Author, ContentModel, FAQItem, OrderedItem, Topic
 from core.validators import validate_attachment, validate_episode_logo
 from core.wikilinks import register_wikilinks
@@ -178,6 +180,10 @@ class Episode(ContentModel):
 
     def get_absolute_url(self):
         return reverse("school:episode", args=[self.slug])
+
+    @property
+    def label(self):
+        return gettext("Episode %(number)s") % {"number": format_digits(self.number)}
 
     @classmethod
     def next_number(cls):

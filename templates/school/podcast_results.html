@@ -1,0 +1,24 @@
+{% load formatting i18n %}
+{% comment %}
+  The older episodes and the pages. It is a part of the page of the podcast, and also the whole
+  answer when static/js/live-list.js asks for another page.
+{% endcomment %}
+{% blocktranslate asvar count_text count count=paginator.count with number=paginator.count|site_number trimmed %}
+  {{ number }} episode
+{% plural %}
+  {{ number }} episodes
+{% endblocktranslate %}
+{% if page_obj.has_other_pages %}{% blocktranslate asvar page_text with number=page_obj.number|site_number total=paginator.num_pages|site_number trimmed %}
+  page {{ number }} of {{ total }}
+{% endblocktranslate %}{% endif %}
+<section class="site-container pt-11 pb-14 aria-busy:opacity-60 lg:pt-18 lg:pb-23" data-live-list data-title="{% include "school/podcast_title.html" %} | {{ site.display_name }}" data-language-url="{{ language_switch_url }}" data-announce="{{ count_text }}{% if page_text %}{% translate ", " context "between two parts of a message" %}{{ page_text }}{% endif %}">
+  <div class="flex items-end justify-between gap-4">
+    {% translate "Previous episodes" as title %}
+    <div class="outline-none" tabindex="-1" data-live-start>{% include "components/section_title.html" with title=title only %}</div>
+    <p class="shrink-0 pb-4 text-[16px] lg:text-[17px] en:text-[18px] en:lg:text-[20px]" data-count>{{ count_text }}</p>
+  </div>
+  <div class="mt-7 grid gap-3" data-episodes>
+    {% for episode in episodes %}{% include "school/episode_row.html" %}{% endfor %}
+  </div>
+  {% include "components/pagination.html" %}
+</section>

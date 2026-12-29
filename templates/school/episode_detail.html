@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load formatting i18n %}
+{% comment %} Every part without content is left out together with its title. {% endcomment %}
+
+{% block title %}{{ episode.page_title }} | {{ site.display_name }}{% endblock %}
+
+{% block meta %}
+  {% if episode.meta_description %}<meta name="description" content="{{ episode.meta_description }}">{% endif %}
+{% endblock %}
+
+{% block assets %}
+  {% include "components/content_assets.html" with has_math=has_math has_mermaid=has_mermaid audio=True only %}
+{% endblock %}
+
+{% block main_class %}flex-1 wrap-anywhere{% endblock %}
+
+{% block content %}
+  <div class="color-band" data-band>
+    <div class="site-container py-8 lg:py-14">
+      <nav aria-label="{% translate 'You are here' %}"><a href="{{ section.get_absolute_url }}">{{ section.label }}</a> <a href="{% url 'school:podcast' %}">{% translate "Podcast" %}</a></nav>
+      {% include "components/section_title.html" with title=episode.title level=1 size="article" only %}
+      {% include "components/label.html" with text=episode.label only %}
+      {% include "components/content_meta.html" with item=episode only %}
+      <div class="card mt-7 p-5" data-player>
+        <audio class="w-full" controls preload="none" src="{{ episode.audio_url }}" aria-label="{{ episode.title }}"></audio>
+        <a href="{{ episode.audio_url }}" target="_blank" rel="noopener" data-download>{% translate "Download the episode" %}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-container grid gap-y-12 pt-11 pb-14">
+    {% if episode.body_html %}
+      <section>
+        {% translate "About this episode" as title %}
+        {% include "components/section_title.html" with title=title only %}
+        {# Cleaned by core.markdown when the episode was saved. #}
+        <article class="prose prose-lead mt-6">{{ episode.body_html|safe }}</article>
+      </section>
+    {% endif %}
+    {% if platform_links %}{% include "school/platform_links.html" %}{% endif %}
+    {% include "components/share_links.html" with links=share_links url=share_url only %}
+    {% if questions %}{% include "components/faq.html" with questions=questions json_ld=faq_json_ld only %}{% endif %}
+    {% if previous_episode or next_episode %}
+      <nav aria-label="{% translate 'Previous and next episode' %}">
+        {% if previous_episode %}<a href="{{ previous_episode.get_absolute_url }}" rel="prev">{% translate "Previous episode" %}: {{ previous_episode.title }}</a>{% endif %}
+        {% if next_episode %}<a href="{{ next_episode.get_absolute_url }}" rel="next">{% translate "Next episode" %}: {{ next_episode.title }}</a>{% endif %}
+      </nav>
+    {% endif %}
+  </div>
+
+  {% if related_episodes %}
+    <section class="bg-gray/25" data-related>
+      <div class="site-container grid gap-y-6 pt-12 pb-14">
+        {% translate "Related episodes" as title %}
+        {% include "components/section_title.html" with title=title only %}
+        <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{% for item in related_episodes %}{% include "components/content_card.html" with label=item.label level=3 %}{% endfor %}</div>
+        <a href="{% url 'school:podcast' %}">{% translate "All episodes" %}</a>
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

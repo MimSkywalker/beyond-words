@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 09:46+0330\n"
+"POT-Creation-Date: 2026-12-29 09:50+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -290,7 +290,7 @@ msgstr "اطلاعات تماس"
 msgid "Social links"
 msgstr "شبکه‌های اجتماعی"
 
-#: core/admin.py
+#: core/admin.py templates/school/episode_detail.html
 msgid "Podcast"
 msgstr "پادکست"
 
@@ -529,6 +529,11 @@ msgstr "اسفند"
 #: core/formatting.py
 #, python-format
 msgid "%(minutes)s min read"
+msgstr "%(minutes)s دقیقه"
+
+#: core/formatting.py
+#, python-format
+msgid "%(minutes)s min"
 msgstr "%(minutes)s دقیقه"
 
 #: core/formatting.py
@@ -1828,7 +1833,9 @@ msgstr "حجم و مدت پر شد."
 msgid ""
 "The size and the duration are filled in. The file does not say its duration, "
 "so it is an estimate. Please check it."
-msgstr "حجم و مدت پر شد. مدت در خود فایل نوشته نشده و این عدد تخمینی است. لطفاً آن را بررسی کنید."
+msgstr ""
+"حجم و مدت پر شد. مدت در خود فایل نوشته نشده و این عدد تخمینی است. لطفاً آن را "
+"بررسی کنید."
 
 #: school/admin.py
 msgid "size and duration"
@@ -2002,6 +2009,11 @@ msgstr "مدت باید دست‌کم یک ثانیه باشد."
 #: school/models.py
 msgid "Fill this in before publishing the episode."
 msgstr "پیش از انتشار قسمت، این را پر کنید."
+
+#: school/models.py
+#, python-format
+msgid "Episode %(number)s"
+msgstr "قسمت %(number)s"
 
 #: templates/404.html
 msgid "Page not found"
@@ -2328,9 +2340,38 @@ msgstr "دانلود رزومه (PDF، فارسی)"
 msgid "View event page"
 msgstr "مشاهدهٔ صفحهٔ رویداد"
 
-#: templates/school/lesson_detail.html
+#: templates/school/episode_detail.html templates/school/lesson_detail.html
+#: templates/school/podcast.html
 msgid "You are here"
 msgstr "جای شما در سایت"
+
+#: templates/school/episode_detail.html
+msgid "Download the episode"
+msgstr "دانلود قسمت"
+
+#: templates/school/episode_detail.html
+msgid "About this episode"
+msgstr "دربارهٔ این قسمت"
+
+#: templates/school/episode_detail.html
+msgid "Previous and next episode"
+msgstr "قسمت قبلی و بعدی"
+
+#: templates/school/episode_detail.html
+msgid "Previous episode"
+msgstr "قسمت قبلی"
+
+#: templates/school/episode_detail.html
+msgid "Next episode"
+msgstr "قسمت بعدی"
+
+#: templates/school/episode_detail.html
+msgid "Related episodes"
+msgstr "قسمت‌های مرتبط"
+
+#: templates/school/episode_detail.html templates/school/lesson_list.html
+msgid "All episodes"
+msgstr "همهٔ قسمت‌ها"
 
 #: templates/school/lesson_detail.html
 msgid "Files to download"
@@ -2372,8 +2413,16 @@ msgid "All lessons on %(topic)s"
 msgstr "همهٔ مطالب %(topic)s"
 
 #: templates/school/lesson_list.html
+msgid "Lessons and a podcast for getting to know linguistics step by step."
+msgstr "مطالب آموزشی و پادکست برای آشنایی گام‌به‌گام با زبان‌شناسی."
+
+#: templates/school/lesson_list.html
 msgid "Lessons for getting to know linguistics step by step."
 msgstr "مطالب آموزشی برای آشنایی گام‌به‌گام با زبان‌شناسی."
+
+#: templates/school/lesson_list.html
+msgid "Latest podcast episodes"
+msgstr "تازه‌ترین قسمت‌های پادکست"
 
 #: templates/school/lesson_results.html
 #, python-format
@@ -2382,12 +2431,12 @@ msgid_plural "%(number)s lessons"
 msgstr[0] "%(number)s مطلب"
 msgstr[1] "%(number)s مطلب"
 
-#: templates/school/lesson_results.html
+#: templates/school/lesson_results.html templates/school/podcast_results.html
 #, python-format
 msgid "page %(number)s of %(total)s"
 msgstr "صفحهٔ %(number)s از %(total)s"
 
-#: templates/school/lesson_results.html
+#: templates/school/lesson_results.html templates/school/podcast_results.html
 msgctxt "between two parts of a message"
 msgid ", "
 msgstr "، "
@@ -2407,3 +2456,32 @@ msgstr "هنوز مطلبی در این موضوع منتشر نشده است."
 #: templates/school/lesson_results.html
 msgid "No lessons yet."
 msgstr "هنوز مطلبی منتشر نشده است."
+
+#: templates/school/platform_links.html
+#, python-format
+msgid "Listen on %(name)s"
+msgstr "شنیدن در %(name)s"
+
+#: templates/school/podcast.html
+msgid "Latest episode"
+msgstr "تازه‌ترین قسمت"
+
+#: templates/school/podcast.html
+msgid "No episodes yet."
+msgstr "هنوز قسمتی منتشر نشده است."
+
+#: templates/school/podcast_results.html
+#, python-format
+msgid "%(number)s episode"
+msgid_plural "%(number)s episodes"
+msgstr[0] "%(number)s قسمت"
+msgstr[1] "%(number)s قسمت"
+
+#: templates/school/podcast_results.html
+msgid "Previous episodes"
+msgstr "قسمت‌های پیشین"
+
+#: templates/school/podcast_title.html
+#, python-format
+msgid "%(name)s podcast"
+msgstr "پادکست %(name)s"

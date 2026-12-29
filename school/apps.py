@@ -9,6 +9,11 @@ class SchoolConfig(AppConfig):
     def ready(self):
         from core.sitemaps import SITEMAPS
 
-        from .sitemaps import LessonSitemap, TopicSitemap
+        from .sitemaps import EpisodeSitemap, LessonSitemap, PodcastSitemap, TopicSitemap
 
-        SITEMAPS.update(lessons=LessonSitemap, topics=TopicSitemap)
+        SITEMAPS.update(
+            lessons=LessonSitemap,
+            topics=TopicSitemap,
+            podcast=PodcastSitemap,
+            episodes=EpisodeSitemap,
+        )

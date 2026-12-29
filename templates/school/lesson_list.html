@@ -16,11 +16,22 @@
     <div class="site-container relative flex flex-col justify-center pt-[42px] pb-8 lg:min-h-85 lg:py-14">
       <div class="lg:me-105 xl:me-110">
         <div class="pe-[calc(var(--drawing)-12px)] lg:pe-0">{% include "components/section_title.html" with title=section.label level=1 size="hero" only %}</div>
-        <p class="mt-9 max-w-125 text-pretty text-[17px] leading-8 lg:mt-5.5 lg:text-[20px] lg:leading-9.5 en:text-[19px] en:lg:text-[23px]">{% translate "Lessons for getting to know linguistics step by step." %}</p>
+        <p class="mt-9 max-w-125 text-pretty text-[17px] leading-8 lg:mt-5.5 lg:text-[20px] lg:leading-9.5 en:text-[19px] en:lg:text-[23px]">{% if episodes %}{% translate "Lessons and a podcast for getting to know linguistics step by step." %}{% else %}{% translate "Lessons for getting to know linguistics step by step." %}{% endif %}</p>
       </div>
     </div>
   </div>
 
   {% include "school/lesson_results.html" %}
   <p class="sr-only" role="status" data-live-status></p>
+
+  {% if episodes %}
+    <section class="site-container pb-14 lg:pb-23" data-podcast>
+      {% translate "Latest podcast episodes" as title %}
+      {% include "components/section_title.html" with title=title only %}
+      <div class="mt-7 grid gap-3">
+        {% for episode in episodes %}{% include "school/episode_row.html" %}{% endfor %}
+      </div>
+      <a href="{% url 'school:podcast' %}">{% translate "All episodes" %}</a>
+    </section>
+  {% endif %}
 {% endblock %}

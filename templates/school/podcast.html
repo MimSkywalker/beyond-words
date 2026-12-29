@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% include "school/podcast_title.html" %} | {{ site.display_name }}{% endblock %}
+
+{% block meta %}
+  {% if site.podcast_description %}<meta name="description" content="{{ site.podcast_description }}">{% endif %}
+{% endblock %}
+
+{% block assets %}
+  <script src="{% static 'js/live-list.js' %}" defer></script>
+{% endblock %}
+
+{% block main_class %}flex-1 wrap-anywhere{% endblock %}
+
+{% block content %}
+  <div class="color-band" data-band>
+    <div class="site-container py-8 lg:py-14">
+      <nav aria-label="{% translate 'You are here' %}"><a href="{{ section.get_absolute_url }}">{{ section.label }}</a></nav>
+      <h1>{% include "school/podcast_title.html" %}</h1>
+      {% if site.podcast_description %}<p>{{ site.podcast_description }}</p>{% endif %}
+      {% include "school/platform_links.html" %}
+    </div>
+  </div>
+
+  {% if latest %}
+    <section class="site-container pt-11" data-latest>
+      {% translate "Latest episode" as title %}
+      {% include "components/section_title.html" with title=title only %}
+      <div class="mt-7">{% include "school/episode_row.html" with episode=latest %}</div>
+      {% if latest.summary %}<p class="mt-3">{{ latest.summary }}</p>{% endif %}
+    </section>
+  {% else %}
+    <div class="site-container pt-11 pb-14"><p class="card px-5 py-12 text-center" data-empty>{% translate "No episodes yet." %}</p></div>
+  {% endif %}
+
+  {% if episodes %}
+    {% include "school/podcast_results.html" %}
+    <p class="sr-only" role="status" data-live-status></p>
+  {% endif %}
+{% endblock %}

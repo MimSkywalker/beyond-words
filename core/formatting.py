@@ -80,6 +80,20 @@ def format_reading_time(minutes):
     return gettext("%(minutes)s min read") % {"minutes": format_digits(minutes)}
 
 
+def format_minutes(duration):
+    """Write the length of a recording in whole minutes."""
+    minutes = max(1, round(duration.total_seconds() / 60))
+    return gettext("%(minutes)s min") % {"minutes": format_digits(minutes)}
+
+
+def format_clock(duration):
+    """Write the length of a recording like a player: 24:10, or 1:05:09 from one hour on."""
+    minutes, seconds = divmod(round(duration.total_seconds()), 60)
+    hours, minutes = divmod(minutes, 60)
+    text = f"{hours}:{minutes:02}:{seconds:02}" if hours else f"{minutes:02}:{seconds:02}"
+    return format_digits(text)
+
+
 def format_number(value):
     """Write a whole number with a separator for the thousands."""
     text = f"{value:,}"
