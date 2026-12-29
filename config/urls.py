@@ -8,6 +8,7 @@ from django.views.generic import RedirectView, TemplateView
 
 from core.editor import markdown_preview
 from core.sitemaps import SITEMAPS
+from school.feeds import PodcastFeed
 
 handler404 = "core.views.page_not_found"
 
@@ -20,6 +21,8 @@ urlpatterns = [
         TemplateView.as_view(template_name="robots.txt", content_type="text/plain"),
         name="robots",
     ),
+    # Podcast apps remember this address, so it must never change.
+    path("podcast/feed.xml", PodcastFeed(), name="podcast_feed"),
     # Always Persian, whatever language the browser asks for.
     path("", RedirectView.as_view(url="/fa/"), name="root"),
 ]

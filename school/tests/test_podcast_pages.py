@@ -156,7 +156,9 @@ def test_empty_parts_are_left_out(client):
         "Related episodes",
     ]
     assert not [title for title in titles if fa(title) in page]
-    assert "data-platforms" not in page
+    # Without other platforms there is only the feed.
+    links = re.search(r"<ul data-platforms>.*?</ul>", page, re.DOTALL)[0]
+    assert re.findall(r'href="([^"]+)"', links) == ["/podcast/feed.xml"]
     assert fa("Share") in page
 
 

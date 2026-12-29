@@ -5,6 +5,7 @@
 
 {% block meta %}
   {% if site.podcast_description %}<meta name="description" content="{{ site.podcast_description }}">{% endif %}
+  <link rel="alternate" type="application/rss+xml" title="{% include "school/podcast_title.html" %}" href="{% url 'podcast_feed' %}">
 {% endblock %}
 
 {% block assets %}

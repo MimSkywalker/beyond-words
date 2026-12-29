@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 09:50+0330\n"
+"POT-Creation-Date: 2026-12-29 09:51+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2461,6 +2461,10 @@ msgstr "هنوز مطلبی منتشر نشده است."
 #, python-format
 msgid "Listen on %(name)s"
 msgstr "شنیدن در %(name)s"
+
+#: templates/school/platform_links.html
+msgid "RSS feed"
+msgstr "فید RSS"
 
 #: templates/school/podcast.html
 msgid "Latest episode"

@@ -6,6 +6,7 @@
 
 {% block meta %}
   {% if episode.meta_description %}<meta name="description" content="{{ episode.meta_description }}">{% endif %}
+  <link rel="alternate" type="application/rss+xml" title="{% include "school/podcast_title.html" %}" href="{% url 'podcast_feed' %}">
 {% endblock %}
 
 {% block assets %}
@@ -37,7 +38,7 @@
         <article class="prose prose-lead mt-6">{{ episode.body_html|safe }}</article>
       </section>
     {% endif %}
-    {% if platform_links %}{% include "school/platform_links.html" %}{% endif %}
+    {% include "school/platform_links.html" %}
     {% include "components/share_links.html" with links=share_links url=share_url only %}
     {% if questions %}{% include "components/faq.html" with questions=questions json_ld=faq_json_ld only %}{% endif %}
     {% if previous_episode or next_episode %}

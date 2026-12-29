@@ -1,5 +1,6 @@
 {% load i18n %}
-{% comment %} Where the podcast can also be heard. Only the links that are filled in. {% endcomment %}
+{% comment %} Where the podcast can also be heard. Only the links that are filled in, and the feed. {% endcomment %}
 <ul data-platforms>
   {% for link in platform_links %}<li><a href="{{ link.url }}" target="_blank" rel="noopener">{% blocktranslate with name=link.platform.label %}Listen on {{ name }}{% endblocktranslate %}</a></li>{% endfor %}
+  <li><a href="{% url 'podcast_feed' %}" target="_blank" rel="noopener">{% translate "RSS feed" %}</a></li>
 </ul>
