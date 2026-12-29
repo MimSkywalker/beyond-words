@@ -30,6 +30,13 @@ def with_frame_count(frames):
     return first.ljust(len(FRAME), b"\0") + FRAME * 20
 
 
+class FakeSocket(socket.socket):
+    """The server of the test has no certificate, so the secure part does nothing."""
+
+    def do_handshake(self):
+        pass
+
+
 @pytest.fixture
 def network(monkeypatch):
     """A small internet: names, their IP addresses, and one server that answers for all of them."""
@@ -61,15 +68,14 @@ def network(monkeypatch):
 
     def open_connection(address, timeout):
         net.connections.append(address)
-        sock = socket.socket()
+        sock = FakeSocket()
         sock.settimeout(timeout)
         sock.connect(server.server_address)
         return sock
 
     monkeypatch.setattr(audio_probe.socket, "getaddrinfo", look_up)
     monkeypatch.setattr(audio_probe.socket, "create_connection", open_connection)
-    # The server of the test has no certificate.
-    context = SimpleNamespace(wrap_socket=lambda sock, server_hostname: sock)
+    context = SimpleNamespace(wrap_socket=lambda sock, **options: sock)
     monkeypatch.setattr(audio_probe.ssl, "create_default_context", lambda: context)
     yield net
     server.shutdown()
@@ -279,6 +285,29 @@ def test_site_that_sends_one_byte_at_a_time_is_stopped(network, monkeypatch):
     assert time.monotonic() - start < 3
     # The thread does not stay behind with an open connection.
     assert is_closed.wait(3)
+
+
+def test_connection_that_opens_after_the_limit_is_closed_and_asks_nothing(network, monkeypatch):
+    monkeypatch.setattr(audio_probe, "TOTAL_SECONDS", 0.1)
+    is_over = threading.Event()
+    opened = []
+    open_connection = audio_probe.socket.create_connection
+
+    def open_late(address, timeout):
+        assert is_over.wait(3)
+        opened.append(open_connection(address, timeout))
+        return opened[0]
+
+    monkeypatch.setattr(audio_probe.socket, "create_connection", open_late)
+    network.pages["audio.example.com/1.mp3"] = file(MINUTE)
+    before = set(threading.enumerate())
+    assert problem() == audio_probe.TOO_SLOW
+    [thread] = [item for item in set(threading.enumerate()) - before if item.name.endswith("(run)")]
+    is_over.set()
+    thread.join(3)
+    assert not thread.is_alive()
+    assert opened[0].fileno() == -1
+    assert network.requests == []
 
 
 @pytest.fixture

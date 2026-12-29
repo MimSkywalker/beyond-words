@@ -84,6 +84,8 @@ class Probe:
         self.error = None
         self.socket = None
         self.is_stopped = False
+        # So that `stop` closes the connection, or `use` sees that it is too late for a new one.
+        self.lock = threading.Lock()
         self.bytes_left = MAX_BYTES
         self.redirects_left = MAX_REDIRECTS
 
@@ -101,12 +103,21 @@ class Probe:
 
     def stop(self):
         """End the work of the thread, also while it waits for the other site."""
-        self.is_stopped = True
-        if self.socket:
-            try:
-                self.socket.shutdown(socket.SHUT_RDWR)
-            except OSError:
-                pass  # It is already closed.
+        with self.lock:
+            self.is_stopped = True
+            if self.socket:
+                try:
+                    self.socket.shutdown(socket.SHUT_RDWR)
+                except OSError:
+                    pass  # It is already closed.
+
+    def use(self, connected_socket):
+        """Remember the open connection for `stop`, or close it if the time is already over."""
+        with self.lock:
+            if self.is_stopped:
+                connected_socket.close()
+                raise TimeoutError
+            self.socket = connected_socket
 
     def read(self, url):
         url, size, data = self.fetch(iri_to_uri(url.strip()), 0)
@@ -230,11 +241,15 @@ class CheckedConnection(http.client.HTTPConnection):
                 last_error = error
         else:
             raise last_error
-        self.probe.socket = self.sock
+        self.probe.use(self.sock)
         if self.scheme == "https":
             context = ssl.create_default_context()
-            self.sock = context.wrap_socket(self.sock, server_hostname=self.host)
-            self.probe.socket = self.sock
+            # The handshake comes after `use`, so that `stop` can end it too.
+            self.sock = context.wrap_socket(
+                self.sock, server_hostname=self.host, do_handshake_on_connect=False
+            )
+            self.probe.use(self.sock)
+            self.sock.do_handshake()
 
 
 def public_addresses(host, port):
