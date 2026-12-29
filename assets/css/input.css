@@ -797,10 +797,16 @@
     }
   }
 
-  /* The slider is over the wave. Its handle moves 16 pixels less than the whole width. */
+  /*
+   * The slider is over the wave. Its middle moves over the whole width of the bars, so that the
+   * orange part always ends at the handle: the slider is half a handle longer on both sides.
+   */
   .wave {
     --bars: 44px;
+    --handle: 16px;
     --played: 0;
+    /* Only whole bars: there is one every 7 pixels when the wave is 60 pixels high. */
+    --length: round(down, 100%, var(--bars) * 7 / 60);
 
     flex: 1;
     min-width: 0;
@@ -815,15 +821,13 @@
   }
 
   .wave-bars {
-    /* At the very start nothing is orange yet. */
-    --edge: min(8px + (100% - 16px) * var(--played), 5000% * var(--played));
+    --edge: calc(100% * var(--played));
 
     background: linear-gradient(to right, var(--color-orange) var(--edge), var(--color-gray) var(--edge));
     display: block;
     height: var(--bars);
     mask: url("../images/wave.svg") left center / auto var(--bars) repeat-x;
-    /* Only whole bars: there is one every 7 pixels when the wave is 60 pixels high. */
-    width: round(down, 100%, var(--bars) * 7 / 60);
+    width: var(--length);
   }
 
   .wave input {
@@ -833,10 +837,10 @@
     cursor: pointer;
     height: max(100%, 44px);
     inset-block-start: 50%;
-    inset-inline: 0;
+    inset-inline-start: calc(var(--handle) / -2);
     position: absolute;
     translate: 0 -50%;
-    width: 100%;
+    width: calc(var(--length) + var(--handle));
 
     /* Two lists of rules, because a browser drops a rule with a name that it does not know. */
     &::-webkit-slider-thumb {
@@ -844,8 +848,8 @@
       background-color: var(--color-card);
       border: 5px solid var(--color-text);
       border-radius: 50%;
-      height: 16px;
-      width: 16px;
+      height: var(--handle);
+      width: var(--handle);
     }
 
     &::-moz-range-thumb {
@@ -853,8 +857,8 @@
       border: 5px solid var(--color-text);
       border-radius: 50%;
       box-sizing: border-box;
-      height: 16px;
-      width: 16px;
+      height: var(--handle);
+      width: var(--handle);
     }
 
     /* At the start there is only the wave. */

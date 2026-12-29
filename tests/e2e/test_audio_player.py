@@ -2,9 +2,11 @@
 
 import re
 from datetime import UTC, datetime, timedelta
+from io import BytesIO
 
 import pytest
 from django.utils import translation
+from PIL import Image
 from playwright.sync_api import expect
 
 from core.formatting import format_digits
@@ -26,6 +28,7 @@ def site(page, live_server):
     SiteSettings(show_school=True).save()
 
     class Site:
+        sound = SOUND
         mode = "play"
         requests = 0
         held = None
@@ -41,11 +44,11 @@ def site(page, live_server):
             first = int(re.match(r"bytes=(\d+)", route.request.headers.get("range", "bytes=0"))[1])
             route.fulfill(
                 status=206,
-                body=SOUND[first:],
+                body=self.sound[first:],
                 headers={
                     "Content-Type": "audio/mpeg",
                     "Accept-Ranges": "bytes",
-                    "Content-Range": f"bytes {first}-{len(SOUND) - 1}/{len(SOUND)}",
+                    "Content-Range": f"bytes {first}-{len(self.sound) - 1}/{len(self.sound)}",
                 },
             )
 
@@ -82,6 +85,40 @@ def expect_state(player, state):
 
 def time_of(page):
     return page.locator("audio").first.evaluate("(audio) => audio.currentTime")
+
+
+def colors_of_wave(page):
+    """The orange and the gray columns of the wave, and the middle of the handle, in pixels."""
+    page.mouse.move(0, 0)
+    box = page.locator(".wave-bars").bounding_box()
+    # The handle goes half of its width over the end.
+    clip = {**box, "x": box["x"] - 9, "width": box["width"] + 18}
+    image = Image.open(BytesIO(page.screenshot(clip=clip))).convert("RGB")
+
+    # The soft edge of the handle is almost as gray as a bar, so the colors are compared closely.
+    def columns(color, rows):
+        def is_near(pixel):
+            return all(abs(a - b) < 6 for a, b in zip(pixel, color, strict=True))
+
+        found = [
+            x for x in range(image.width) if any(is_near(image.getpixel((x, y))) for y in rows)
+        ]
+        return [x - 9 for x in found]
+
+    everywhere = range(image.height)
+    dark = columns((0x44, 0x44, 0x41), [image.height // 2])
+    handle = (dark[0] + dark[-1] + 1) / 2 if dark else None
+    orange, gray = (0xF0, 0x80, 0x3C), (0xBE, 0xC5, 0xCA)
+    return columns(orange, everywhere), columns(gray, everywhere), handle
+
+
+def assert_wave_is_at_the_end(page):
+    orange, gray, handle = colors_of_wave(page)
+    assert gray == []
+    width = page.locator(".wave-bars").bounding_box()["width"]
+    assert handle == pytest.approx(width, abs=1)
+    # After the last bar there is only the space between two bars.
+    assert width - orange[-1] < 7
 
 
 def test_play_pause_and_the_real_duration(page, site, episode):
@@ -142,6 +179,74 @@ def test_mouse_on_the_wave_goes_from_left_to_right_in_persian(page, site, episod
     assert 300 < time_of(page) < 420
     left, right = page.locator("[data-elapsed]"), page.locator("[data-total]")
     assert left.bounding_box()["x"] < right.bounding_box()["x"]
+
+
+@pytest.mark.parametrize("path", ["podcast/", "podcast/one/"])
+@pytest.mark.parametrize("screen", [390, 1440])
+def test_orange_part_of_the_wave_ends_at_the_handle(page, site, episode, path, screen):
+    page.set_viewport_size({"width": screen, "height": 900})
+    site.open(f"/fa/school/{path}")
+    slider = page.locator("[data-position]")
+    slider.scroll_into_view_if_needed()
+    width = page.locator(".wave-bars").bounding_box()["width"]
+
+    def move(seconds):
+        slider.fill(seconds)
+        # The ring of the focus is not a part of the wave.
+        slider.blur()
+
+    move("725")
+    orange, gray, handle = colors_of_wave(page)
+    assert handle == pytest.approx(width / 2, abs=1)
+    assert orange[-1] <= handle <= gray[0] + 1
+    # Bars that are lower than the handle are hidden behind it.
+    assert gray[0] - orange[-1] < 20
+
+    move("1450")
+    assert_wave_is_at_the_end(page)
+
+    # Without the focus of the keyboard, the handle is hidden at the start.
+    move("0")
+    orange, gray, handle = colors_of_wave(page)
+    assert orange == []
+    assert gray[0] < 3
+    slider.press("Home")
+    assert colors_of_wave(page)[2] == pytest.approx(0, abs=1)
+
+
+@pytest.mark.parametrize("path", ["podcast/", "podcast/one/"])
+@pytest.mark.parametrize("screen", [390, 1440])
+def test_playing_to_the_real_end_fills_the_wave(page, site, episode, path, screen):
+    # Not a whole number of seconds, like every real file.
+    site.sound = silent_mp3(245.7)
+    page.set_viewport_size({"width": screen, "height": 900})
+    site.open(f"/fa/school/{path}")
+    player = page.locator("[data-player]").first
+    elapsed = player.locator("[data-elapsed], [data-time]")
+    player.locator("[data-toggle]").click()
+    expect_state(player, "playing")
+    page.locator("audio").first.evaluate("(audio) => (audio.currentTime = audio.duration - 1.5)")
+    expect(elapsed).to_have_text("۰۴:۰۴")
+    expect_state(player, "paused")
+    assert page.locator("audio").first.evaluate("(audio) => audio.ended")
+    expect(elapsed).to_have_text("۰۴:۰۶")
+    if path == "podcast/one/":
+        expect(player.locator("[data-total]")).to_have_text("۰۴:۰۶")
+    assert_wave_is_at_the_end(page)
+
+    player.locator("[data-toggle]").click()
+    expect_state(player, "playing")
+    expect(elapsed).to_have_text("۰۰:۰۱")
+    assert time_of(page) < 5
+
+
+def test_play_after_the_end_was_chosen_starts_from_zero(page, site, episode):
+    site.open("/fa/school/podcast/one/")
+    page.locator("[data-position]").press("End")
+    expect(page.locator("[data-elapsed]")).to_have_text("۲۴:۱۰")
+    page.locator("[data-toggle]").click()
+    expect_state(page.locator("[data-player]"), "playing")
+    expect(page.locator("[data-elapsed]")).to_have_text("۰۰:۰۱")
 
 
 def test_speed_and_volume(page, site, episode):

@@ -5,5 +5,5 @@
 {% endcomment %}
 <div class="wave player-ui" dir="ltr">
   <span class="wave-bars" aria-hidden="true"></span>
-  <input type="range" min="0" max="{{ episode.duration.total_seconds|floatformat:'0u' }}" value="0" step="1" autocomplete="off" aria-label="{% translate 'Position in the episode' %}" data-position data-text="{% translate '{position} of {total}' %}">
+  <input type="range" min="0" max="{{ episode.duration.total_seconds|floatformat:'0u' }}" value="0" step="any" autocomplete="off" aria-label="{% translate 'Position in the episode' %}" data-position data-text="{% translate '{position} of {total}' %}">
 </div>

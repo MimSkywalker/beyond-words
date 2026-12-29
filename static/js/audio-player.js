@@ -65,7 +65,10 @@
       });
       listen("waiting", () => this.audio.paused || this.setState("loading"));
       listen("pause", () => this.state === "error" || this.setState("paused"));
-      listen("ended", () => this.setState("paused"));
+      listen("ended", () => {
+        this.setState("paused");
+        this.show(this.duration);
+      });
       listen("error", () => this.setState("error"));
       listen("durationchange", () => this.readDuration());
       listen("timeupdate", () => {
@@ -124,6 +127,8 @@
     play() {
       if (current !== this) current?.audio.pause();
       current = this;
+      // From the end, the episode starts again.
+      if (this.position >= this.duration) this.seek(0);
       if (this.state === "error") {
         this.audio.load();
         this.audio.currentTime = this.position;
@@ -152,16 +157,19 @@
 
     show(position) {
       this.position = position;
-      if (this.elapsed) this.elapsed.textContent = clock(position);
-      if (this.time) this.time.textContent = clock(this.hasPlayed ? position : Math.round(this.duration));
+      // A file is never a whole number of seconds long. At its end, both times are the same.
+      const total = clock(Math.round(this.duration));
+      const elapsed = position < this.duration ? clock(position) : total;
+      if (this.elapsed) this.elapsed.textContent = elapsed;
+      if (this.time) this.time.textContent = this.hasPlayed ? elapsed : total;
       const { slider } = this;
       if (!slider) return;
       slider.max = this.duration;
       slider.value = position;
       slider.toggleAttribute("data-started", position > 0);
       slider.parentElement.style.setProperty("--played", Math.min(position / this.duration, 1));
-      const text = slider.dataset.text.replace("{position}", clock(position));
-      slider.setAttribute("aria-valuetext", text.replace("{total}", clock(Math.round(this.duration))));
+      const text = slider.dataset.text.replace("{position}", elapsed);
+      slider.setAttribute("aria-valuetext", text.replace("{total}", total));
     }
 
     setState(state) {
