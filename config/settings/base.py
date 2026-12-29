@@ -113,6 +113,9 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
+# The port of the development server. The demo audio needs a full address, so it depends on this.
+DEV_PORT = env.int("DEV_PORT", default=8010)
+
 # Where uploaded files are kept. Cloud storage is added here before the public launch.
 MEDIA_BACKENDS = {"local": "django.core.files.storage.FileSystemStorage"}
 MEDIA_STORAGE = env("MEDIA_STORAGE", default="local")

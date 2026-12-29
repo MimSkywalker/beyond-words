@@ -110,7 +110,7 @@ def test_demo_podcast_has_what_the_pages_need(seed_demo, client, settings):
     assert 'href="/en/school/lessons/metaphor-and-the-human-mind/"' in latest.body_html_en
 
     audio = settings.MEDIA_ROOT / demo.AUDIO_NAME
-    assert latest.audio_url == f"http://localhost:8001/media/{demo.AUDIO_NAME}"
+    assert latest.audio_url == f"http://localhost:{settings.DEV_PORT}/media/{demo.AUDIO_NAME}"
     assert latest.file_size == audio.stat().st_size
     with audio.open("rb") as file:
         assert round(MPEGInfo(file).length) == demo.AUDIO_SECONDS
@@ -136,6 +136,22 @@ def test_demo_podcast_keeps_what_a_person_wrote(seed_demo, settings):
     assert SiteSettings.load().podcast_name_fa == "نام خودم"
     assert Episode.objects.count() == 12
     assert len(list((settings.MEDIA_ROOT / "podcast").iterdir())) == 1
+
+
+def test_demo_audio_follows_the_port_and_changes_nothing_else(seed_demo, settings):
+    settings.DEV_PORT = 8001
+    seed_demo()
+    real = EpisodeFactory(number=100, audio_url="https://audio.example.com/demo-silence.mp3")
+    before = {item["id"]: item for item in Episode.objects.values()}
+    settings.DEV_PORT = 8010
+    seed_demo()
+    after = {item["id"]: item for item in Episode.objects.values()}
+    assert before.pop(real.pk) == after.pop(real.pk)
+    assert len(after) == 12
+    for key, item in after.items():
+        assert item.pop("audio_url") == f"http://localhost:8010/media/{demo.AUDIO_NAME}"
+        before[key].pop("audio_url")
+        assert item == before[key]
 
 
 def test_reset_empties_the_podcast_settings_of_the_demo(seed_demo):

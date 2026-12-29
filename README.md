@@ -64,11 +64,13 @@ Run every command from the project folder.
    .venv/bin/python manage.py createsuperuser
    ```
 
-5. Start the site and open <http://localhost:8001>:
+5. Start the site and open <http://localhost:8010>:
 
    ```bash
-   .venv/bin/python manage.py runserver 8001
+   .venv/bin/python manage.py runserver 8010
    ```
+
+   For another port, also put it in `.env` as `DEV_PORT`: the demo audio needs it.
 
    To see the real error pages instead of Django's debug pages, put `DJANGO_DEBUG=off`
    before the command.

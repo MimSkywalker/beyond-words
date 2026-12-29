@@ -10,6 +10,7 @@ from datetime import UTC, date, datetime, time
 from io import BytesIO
 from pathlib import Path
 
+from django.conf import settings
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 from django.db.models import Q
@@ -36,7 +37,7 @@ DEMO_FOLDER = Path(__file__).parent / "demo_data"
 EPISODE_FOLDER = DEMO_FOLDER / "episodes"
 
 # The player and the feed need a full address, so the demo audio plays only on this computer.
-DEV_SITE = "http://localhost:8001"
+DEV_HOST = "http://localhost:"
 AUDIO_NAME = "podcast/demo-silence.mp3"
 AUDIO_SECONDS = 60
 PODCAST_COVER_NAME = "demo-podcast-cover.png"
@@ -396,13 +397,16 @@ def seed_audio():
     default_storage.save(AUDIO_NAME, ContentFile(content))
     url = default_storage.url(AUDIO_NAME)
     return {
-        "audio_url": f"{DEV_SITE}{url}" if url.startswith("/") else url,
+        "audio_url": f"{DEV_HOST}{settings.DEV_PORT}{url}" if url.startswith("/") else url,
         "file_size": len(content),
     }
 
 
 def seed_episodes():
     audio = seed_audio()
+    # The port can be another one than last time. A real episode never has this file.
+    old = Episode.objects.filter(audio_url__startswith=DEV_HOST, audio_url__endswith=AUDIO_NAME)
+    old.update(**audio)
     for values, topic_name in read_episodes():
         slug, number = values["slug"], values["number"]
         # A real episode can already have this address or number.
