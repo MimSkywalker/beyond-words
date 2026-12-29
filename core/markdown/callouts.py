@@ -7,7 +7,8 @@ from markdown_it.token import Token
 
 FIRST_LINE = re.compile(r"\[!([^\]|\n]+)(?:\|[^\]\n]*)?\]([+-]?)[ \t]*([^\n]*)(?:\n|$)")
 
-# Every type name of Obsidian: the kind that decides the look, and the default title.
+# Every type name of Obsidian, and our own "reading": the kind that decides the look, and the
+# default title.
 TYPES = {
     "note": ("note", pgettext_lazy("callout", "Note")),
     "abstract": ("abstract", pgettext_lazy("callout", "Abstract")),
@@ -18,6 +19,7 @@ TYPES = {
     "tip": ("tip", pgettext_lazy("callout", "Tip")),
     "hint": ("tip", pgettext_lazy("callout", "Hint")),
     "important": ("tip", pgettext_lazy("callout", "Important")),
+    "reading": ("reading", pgettext_lazy("callout", "Further reading")),
     "success": ("success", pgettext_lazy("callout", "Success")),
     "check": ("success", pgettext_lazy("callout", "Check")),
     "done": ("success", pgettext_lazy("callout", "Done")),

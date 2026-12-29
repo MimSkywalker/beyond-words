@@ -1,20 +1,25 @@
-"""Demo lessons: the two sample lessons, published, and ten more from `demo_data/`.
+"""Demo lessons and episodes.
 
-The texts are general linguistics. The PDF files are only drawings.
+The lessons are the two sample lessons, published, and ten more from `demo_data/`. The episodes are
+in `demo_data/episodes/`, with their logos. The texts are general linguistics, the PDF files are
+only drawings, and all episodes have the same silent audio file.
 """
 
 import math
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, time
 from io import BytesIO
 from pathlib import Path
 
 from django.core.files.base import ContentFile
+from django.core.files.storage import default_storage
+from django.db.models import Q
+from django.utils.dateparse import parse_duration
 from PIL import Image, ImageDraw
 
 from core.models import FAQItem, MediaImage, SiteSettings, Topic
 from core.rerender import rerender_content
 
-from .models import Lesson, LessonAttachment
+from .models import Episode, Lesson, LessonAttachment
 from .samples import (
     FOLDER,
     IMAGE_NAME,
@@ -22,10 +27,19 @@ from .samples import (
     SAMPLE_LESSONS,
     create_lesson,
     create_sample_image,
+    read_file,
     read_lesson,
 )
+from .silent_mp3 import silent_mp3
 
 DEMO_FOLDER = Path(__file__).parent / "demo_data"
+EPISODE_FOLDER = DEMO_FOLDER / "episodes"
+
+# The player and the feed need a full address, so the demo audio plays only on this computer.
+DEV_SITE = "http://localhost:8001"
+AUDIO_NAME = "podcast/demo-silence.mp3"
+AUDIO_SECONDS = 60
+PODCAST_COVER_NAME = "demo-podcast-cover.png"
 
 # In the order of the filter.
 TOPICS = [
@@ -272,6 +286,33 @@ QUESTIONS = {
             "Frequency, in hertz.",
         ),
     ],
+    # Episodes.
+    "metaphor-in-everyday-speech": [
+        (
+            "برای شنیدن این قسمت باید زبان‌شناسی بلد باشم؟",
+            "خیر. همهٔ مفهوم‌ها با نمونه‌های روزمره توضیح داده می‌شوند و به پیش‌زمینه نیازی نیست.",
+            "Do I need to know linguistics for this episode?",
+            "No. Everything is explained with examples from everyday life.",
+        ),
+        (
+            "استعارهٔ مفهومی با استعارهٔ ادبی چه فرقی دارد؟",
+            "استعارهٔ ادبی تصویری تازه می‌سازد؛ استعارهٔ مفهومی در گفتار عادی پنهان است.",
+        ),
+        ("منبع‌های این قسمت کدام‌اند؟", "کتاب‌های درسی زبان‌شناسی شناختی. این متن نمونه است."),
+    ],
+}
+
+PODCAST = {
+    "podcast_name_fa": "مدرسهٔ زبان‌شناسی",
+    "podcast_name_en": "Linguistics School",
+    "podcast_description_fa": (
+        "گفت‌وگوهایی کوتاه دربارهٔ زبان، ذهن و جامعه، برای همهٔ علاقه‌مندان به زبان‌شناسی."
+    ),
+    "podcast_description_en": (
+        "Short talks about language, mind and society, for everyone interested in linguistics."
+    ),
+    "podcast_castbox_url": "https://example.com/castbox",
+    "podcast_telegram_url": "https://example.com/telegram-podcast",
 }
 
 
@@ -314,20 +355,136 @@ def save_file(model, field_name, name, picture, file_format):
     return field.storage.save(path, as_file(picture, file_format))
 
 
+def read_episode(path):
+    """Return the values of the episode in this Persian file, and the English name of its topic."""
+    top, text = read_file(path)
+    slug = path.name.removesuffix(".fa.md")
+    published_at = datetime.combine(date.fromisoformat(top["date"]), time(8, 30), UTC)
+    values = {
+        "slug": slug,
+        "number": int(top["number"]),
+        "title_fa": top["title"],
+        "title_en": top["title_en"],
+        "summary_fa": top["summary"],
+        "body_md_fa": text,
+        "duration": parse_duration(top["duration"]),
+        "show_in_english": False,
+        "status": Episode.Status.PUBLISHED,
+        "published_at": published_at,
+    }
+    english = path.with_name(f"{slug}.en.md")
+    if english.exists():
+        english_top, text = read_file(english)
+        values |= {
+            "summary_en": english_top["summary"],
+            "body_md_en": text,
+            "show_in_english": True,
+        }
+    return values, top["topic_en"]
+
+
+def read_episodes():
+    """Return the episodes from old to new."""
+    episodes = [read_episode(path) for path in EPISODE_FOLDER.glob("*.fa.md")]
+    return sorted(episodes, key=lambda episode: episode[0]["number"])
+
+
+def seed_audio():
+    """Store the silent file, and return its address and size."""
+    content = silent_mp3(AUDIO_SECONDS)
+    default_storage.delete(AUDIO_NAME)
+    default_storage.save(AUDIO_NAME, ContentFile(content))
+    url = default_storage.url(AUDIO_NAME)
+    return {
+        "audio_url": f"{DEV_SITE}{url}" if url.startswith("/") else url,
+        "file_size": len(content),
+    }
+
+
+def seed_episodes():
+    audio = seed_audio()
+    for values, topic_name in read_episodes():
+        slug, number = values["slug"], values["number"]
+        # A real episode can already have this address or number.
+        if Episode.objects.filter(Q(slug=slug) | Q(number=number)).exists():
+            continue
+        picture = Image.open(EPISODE_FOLDER / f"episode-{number:02}.png")
+        cover = save_file(Episode, "cover", f"demo-{slug}.png", picture, "PNG")
+        topic = Topic.objects.get(slug=Topic.slug_from(topic_name))
+        episode = Episode(topic=topic, cover=cover, cover_side=picture.width, **values, **audio)
+        episode.save()
+        for texts in questions_of(slug):
+            FAQItem(item=episode, **texts).save()
+
+
+def draw_podcast_cover():
+    """Draw a microphone. The real cover comes from Fateme."""
+    image = Image.new("RGB", (1400 * SCALE, 1400 * SCALE), PEACH)
+    draw = ScaledDraw(image)
+    circle(draw, 0, 1400, 480, fill=LIGHT)
+    circle(draw, 1150, 1180, 65, fill=ORANGE)
+    for radius in [380, 490]:
+        circle(draw, 700, 600, radius, outline=ORANGE, width=10)
+    draw.rounded_rectangle((570, 330, 830, 790), radius=130, fill=DARK)
+    for y in [470, 550, 630]:
+        draw.line([(635, y), (765, y)], fill=PEACH, width=16)
+    draw.arc((470, 440, 930, 900), start=0, end=180, fill=DARK, width=26)
+    draw.line([(700, 890), (700, 1060)], fill=DARK, width=26)
+    draw.line([(570, 1060), (830, 1060)], fill=DARK, width=26)
+    return image.resize((1400, 1400), Image.Resampling.LANCZOS)
+
+
+def podcast_fields():
+    return [field.attname for field in SiteSettings._meta.fields if is_podcast_text(field)]
+
+
+def is_podcast_text(field):
+    # The category always has a value.
+    return field.name.startswith("podcast_") and not field.choices
+
+
+def seed_podcast_settings():
+    """Fill in the podcast, unless a person already wrote something about it."""
+    site_settings = SiteSettings.objects.first()
+    if site_settings is None or any(getattr(site_settings, name) for name in podcast_fields()):
+        return
+    for name, value in PODCAST.items():
+        setattr(site_settings, name, value)
+    site_settings.podcast_cover = save_file(
+        SiteSettings, "podcast_cover", PODCAST_COVER_NAME, draw_podcast_cover(), "PNG"
+    )
+    site_settings.save()
+
+
+def reset_podcast_settings():
+    site_settings = SiteSettings.objects.first()
+    if site_settings is None or any(
+        getattr(site_settings, name) != value for name, value in PODCAST.items()
+    ):
+        return
+    for name in podcast_fields():
+        setattr(site_settings, name, "")
+    site_settings.save()
+
+
 def is_unchanged(lesson):
     """Tell whether a lesson and its questions are exactly as they were seeded."""
     values, _topic = read_lesson(folder_of(lesson.slug), lesson.slug)
-    values = {"show_in_english": False} | values | publishing_of(lesson.slug)
+    return has_values(lesson, {"show_in_english": False} | values | publishing_of(lesson.slug))
+
+
+def has_values(item, values):
+    """Tell whether a lesson or an episode has these values, and the questions of the seed."""
     questions = [
-        {name: getattr(item, name) for name in ["question_fa", "answer_fa"]}
-        for item in lesson.questions.all()
+        {name: getattr(question, name) for name in ["question_fa", "answer_fa"]}
+        for question in item.questions.all()
     ]
     expected = [
         {name: texts[name] for name in ["question_fa", "answer_fa"]}
-        for texts in questions_of(lesson.slug)
+        for texts in questions_of(item.slug)
     ]
     return questions == expected and all(
-        getattr(lesson, name) == value for name, value in values.items()
+        getattr(item, name) == value for name, value in values.items()
     )
 
 
@@ -340,6 +497,8 @@ def seed():
     for slug in reversed(DATES):
         if not Lesson.objects.filter(slug=slug).exists():
             seed_lesson(slug)
+    seed_episodes()
+    seed_podcast_settings()
     # The links to newer lessons are only found now.
     rerender_content(only_with_links=True)
     if not SiteSettings.load().show_school:
@@ -348,12 +507,17 @@ def seed():
 
 
 def reset():
-    """Delete what the seed made. A lesson, topic or image that a person changed is kept."""
+    """Delete what the seed made. What a person changed is kept."""
+    for values, _topic in read_episodes():
+        episode = Episode.objects.filter(slug=values["slug"]).first()
+        if episode and has_values(episode, values):
+            episode.delete()
+    reset_podcast_settings()
     for lesson in Lesson.objects.filter(slug__in=DATES):
         if is_unchanged(lesson):
             lesson.delete()
     names = {name_en: name_fa for name_fa, name_en in TOPICS}
-    for topic in Topic.objects.filter(name_en__in=names, lessons=None):
+    for topic in Topic.objects.filter(name_en__in=names, lessons=None, episodes=None):
         if topic.name_fa == names[topic.name_en]:
             topic.delete()
     MediaImage.objects.filter(name=IMAGE_NAME, **IMAGE_TEXTS).delete()

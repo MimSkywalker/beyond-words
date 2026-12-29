@@ -6,6 +6,7 @@ from django.contrib.sitemaps.views import sitemap
 from django.urls import include, path
 from django.views.generic import RedirectView, TemplateView
 
+from core.dev_media import serve_media
 from core.editor import markdown_preview
 from core.sitemaps import SITEMAPS
 from school.feeds import PodcastFeed
@@ -28,7 +29,7 @@ urlpatterns = [
 ]
 
 # Uploaded files. Empty when DEBUG is off: there the web server serves them.
-urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+urlpatterns += static(settings.MEDIA_URL, serve_media, document_root=settings.MEDIA_ROOT)
 
 urlpatterns += i18n_patterns(
     path("", include("core.urls")),

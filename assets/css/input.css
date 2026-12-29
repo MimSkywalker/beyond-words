@@ -1872,7 +1872,7 @@
     }
 
     /* An orange edge at the start, and the icon in a circle. */
-    :is(.callout-tip, .callout-success) {
+    :is(.callout-tip, .callout-reading, .callout-success) {
       background-color: color-mix(in srgb, var(--color-peach) 45%, var(--color-card));
       border-inline-start: 5px solid var(--color-orange);
       padding-inline-start: 4.5rem;
@@ -1913,6 +1913,10 @@
 
     .callout-tip {
       --icon: url("../vendor/lucide/lightbulb.svg");
+    }
+
+    .callout-reading {
+      --icon: url("../vendor/lucide/book-open.svg");
     }
 
     .callout-success {
@@ -1963,7 +1967,7 @@
       padding-block: 0;
 
       /* The circle of a tip is beside the closed title line, which is less high. */
-      &:is(.callout-tip, .callout-success) {
+      &:is(.callout-tip, .callout-reading, .callout-success) {
         &::before {
           inset-block-start: 0.75rem;
 

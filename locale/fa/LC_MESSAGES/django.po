@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 09:51+0330\n"
+"POT-Creation-Date: 2026-12-29 09:59+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -590,6 +590,11 @@ msgstr "راهنمایی"
 msgctxt "callout"
 msgid "Important"
 msgstr "مهم"
+
+#: core/markdown/callouts.py
+msgctxt "callout"
+msgid "Further reading"
+msgstr "برای مطالعهٔ بیشتر"
 
 #: core/markdown/callouts.py
 msgctxt "callout"
