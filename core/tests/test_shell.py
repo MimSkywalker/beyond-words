@@ -12,6 +12,7 @@ from django.utils import translation
 from contact.models import Service
 from core.models import SiteSettings
 from core.templatetags.icons import icon
+from school.platforms import PLATFORMS
 from tests.testapp.factories import ArticleFactory
 from tests.utils import fa
 
@@ -45,6 +46,8 @@ def test_every_icon_file_is_used_and_has_its_license():
     )
     # Fateme chooses these in the panel, so no template names them.
     used |= set(Service.Icon.values)
+    # The template of the podcast links takes the icon from this list.
+    used |= {platform.icon for platform in PLATFORMS}
     assert used == names
 
 
