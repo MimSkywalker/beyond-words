@@ -33,7 +33,8 @@ def test_rows_for_files_and_questions_can_be_added(admin_page, live_server):
         page.fill(f"[name={questions}-{number}-question_fa]", question)
         page.fill(f"[name={questions}-{number}-answer_fa]", "پاسخ")
     page.locator("#tabs-items a[href='#attachments']").click()
-    page.locator(".add-row:visible").click()
+    # Not simply the visible one: for a moment, that is still the button of the questions.
+    page.locator("#attachments-group .add-row").click()
     page.fill("[name=attachments-0-title_fa]", "جزوه")
     file = {"name": "handout.pdf", "mimeType": "application/pdf", "buffer": PDF}
     page.set_input_files("[name=attachments-0-file]", file)
