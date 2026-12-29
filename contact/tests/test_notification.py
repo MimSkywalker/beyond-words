@@ -243,5 +243,7 @@ def test_mail_server_that_never_answers(send, mail_port, caplog):
     start = monotonic()
     send()
     assert 1 <= monotonic() - start < 5
-    # The mail code of Python reports its timeout with this name.
-    assert_saved_and_logged(caplog, "SMTPServerDisconnected")
+    # Python has two names for this timeout. Usually it waits for the greeting of the server. On a
+    # busy computer the time can be over while the connection is still opening.
+    is_opening = "(TimeoutError)" in caplog.text
+    assert_saved_and_logged(caplog, "TimeoutError" if is_opening else "SMTPServerDisconnected")
