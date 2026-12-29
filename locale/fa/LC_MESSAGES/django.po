@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 20:50+0330\n"
+"POT-Creation-Date: 2026-12-28 14:16+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -310,11 +310,11 @@ msgstr "کد برای متن"
 msgid "Copy"
 msgstr "کپی"
 
-#: core/admin.py
+#: core/admin.py templates/components/share_links.html
 msgid "Copied"
 msgstr "کپی شد"
 
-#: core/admin.py
+#: core/admin.py templates/components/share_links.html
 msgid "Not copied"
 msgstr "کپی نشد"
 
@@ -518,6 +518,16 @@ msgstr "اسفند"
 #, python-format
 msgid "%(minutes)s min read"
 msgstr "%(minutes)s دقیقه"
+
+#: core/formatting.py
+#, python-format
+msgid "%(size)s KB"
+msgstr "%(size)s کیلوبایت"
+
+#: core/formatting.py
+#, python-format
+msgid "%(size)s MB"
+msgstr "%(size)s مگابایت"
 
 #: core/markdown/callouts.py
 msgctxt "callout"
@@ -877,6 +887,10 @@ msgid "Write the English text first, or uncheck this box."
 msgstr "اول متن انگلیسی را بنویسید یا این تیک را بردارید."
 
 #: core/models.py
+msgid "The English title or name needs Latin letters."
+msgstr "عنوان یا نام انگلیسی باید حروف لاتین داشته باشد."
+
+#: core/models.py school/models.py
 msgid "title"
 msgstr "عنوان"
 
@@ -917,10 +931,6 @@ msgid "If it is empty, the summary is used."
 msgstr "اگر خالی باشد، خلاصه به کار می‌رود."
 
 #: core/models.py
-msgid "The English title needs Latin letters."
-msgstr "عنوان انگلیسی باید حروف لاتین داشته باشد."
-
-#: core/models.py
 msgid "Shown"
 msgstr "نمایش داده می‌شود"
 
@@ -935,6 +945,86 @@ msgstr "نمایش داده نمی‌شود"
 #: core/models.py
 msgid "order"
 msgstr "ترتیب"
+
+#: core/models.py
+msgid "Made from the English name. Better not to change it later."
+msgstr "از روی نام انگلیسی ساخته می‌شود. بهتر است بعداً عوض نشود."
+
+#: core/models.py school/models.py
+msgid "topic"
+msgstr "موضوع"
+
+#: core/models.py
+msgid "topics"
+msgstr "موضوع‌ها"
+
+#: core/models.py
+msgid "first and last name"
+msgstr "نام و نام خانوادگی"
+
+#: core/models.py
+msgid "short role"
+msgstr "نقش کوتاه"
+
+#: core/models.py
+msgid "The line under the name, such as “Researcher and teacher”."
+msgstr "خط زیر نام، مثل «پژوهشگر و مدرس»."
+
+#: core/models.py
+msgid "field of study and degree"
+msgstr "رشته و مقطع"
+
+#: core/models.py
+msgid "university or workplace"
+msgstr "دانشگاه یا محل کار"
+
+#: core/models.py
+msgid "email"
+msgstr "ایمیل"
+
+#: core/models.py
+msgid "show the email on the site"
+msgstr "نمایش ایمیل در سایت"
+
+#: core/models.py
+msgid "Check this only if the author agrees."
+msgstr "فقط اگر نویسنده اجازه داده است، تیک بزنید."
+
+#: core/models.py school/models.py
+msgid "author"
+msgstr "نویسنده"
+
+#: core/models.py
+msgid "authors"
+msgstr "نویسنده‌ها"
+
+#: core/models.py
+msgid "question"
+msgstr "پرسش"
+
+#: core/models.py
+msgid "answer"
+msgstr "پاسخ"
+
+#: core/models.py
+msgid "You can use Markdown here, as in the text of the item."
+msgstr "این‌جا هم مثل متن مطلب می‌توانید از Markdown استفاده کنید."
+
+#: core/models.py
+msgid "frequently asked question"
+msgstr "سؤال متداول"
+
+#: core/models.py
+msgid "frequently asked questions"
+msgstr "سؤال‌های متداول"
+
+#: core/models.py
+msgid "finished task"
+msgstr "کار انجام‌شده"
+
+#: core/models.py
+msgid "finished tasks"
+msgstr "کارهای انجام‌شده"
 
 #: core/rerender.py
 msgid ""
@@ -966,6 +1056,27 @@ msgstr "مدرسهٔ زبان‌شناسی"
 #: core/sections.py
 msgid "Journal"
 msgstr "نشریه"
+
+#: core/sharing.py
+msgid "Telegram"
+msgstr "تلگرام"
+
+#: core/sharing.py
+msgid "WhatsApp"
+msgstr "واتس‌اپ"
+
+#: core/sharing.py
+msgid "X"
+msgstr "ایکس"
+
+#: core/sharing.py
+msgid "LinkedIn"
+msgstr "لینکدین"
+
+#: core/sharing.py templates/components/contact_icons.html
+#: templates/contact/contact.html
+msgid "Email"
+msgstr "ایمیل"
 
 #: core/unfold_texts.py
 msgid "Add row"
@@ -1592,6 +1703,30 @@ msgid ""
 "The two months do not match. Check the month and the year in both calendars."
 msgstr "این دو ماه با هم نمی‌خوانند. ماه و سال را در هر دو تقویم بررسی کنید."
 
+#: school/models.py
+msgid "lesson"
+msgstr "مطلب آموزشی"
+
+#: school/models.py
+msgid "lessons"
+msgstr "مطالب آموزشی"
+
+#: school/models.py
+msgid "PDF file"
+msgstr "فایل PDF"
+
+#: school/models.py
+msgid "Only PDF, up to 20 megabytes."
+msgstr "فقط PDF، حداکثر ۲۰ مگابایت."
+
+#: school/models.py
+msgid "file to download"
+msgstr "فایل دانلودی"
+
+#: school/models.py
+msgid "files to download"
+msgstr "فایل‌های دانلودی"
+
 #: templates/404.html
 msgid "Page not found"
 msgstr "صفحه پیدا نشد"
@@ -1616,7 +1751,7 @@ msgstr "از صفحهٔ اول ادامه دهید."
 msgid "Back to the homepage"
 msgstr "بازگشت به صفحهٔ اول"
 
-#: templates/404.html
+#: templates/404.html templates/school/lesson_list.html
 msgid "Lessons"
 msgstr "مطالب آموزشی"
 
@@ -1648,10 +1783,6 @@ msgid "Clear selection"
 msgstr "لغو انتخاب‌ها"
 
 #: templates/components/contact_icons.html templates/contact/contact.html
-msgid "Email"
-msgstr "ایمیل"
-
-#: templates/components/contact_icons.html templates/contact/contact.html
 msgid "Phone"
 msgstr "تلفن"
 
@@ -1671,6 +1802,17 @@ msgstr "فرمول، قابل پیمایش"
 msgid "Diagram, can be scrolled"
 msgstr "نمودار، قابل پیمایش"
 
+#: templates/components/content_meta.html
+#, python-format
+msgid "%(number)s word"
+msgid_plural "%(number)s words"
+msgstr[0] "%(number)s کلمه"
+msgstr[1] "%(number)s کلمه"
+
+#: templates/components/faq.html
+msgid "Frequently asked questions"
+msgstr "سؤال‌های متداول"
+
 #: templates/components/language_switch.html
 msgctxt "short name of a language"
 msgid "FA"
@@ -1680,6 +1822,26 @@ msgstr "فا"
 msgctxt "lost branch of the tree"
 msgid "?"
 msgstr "؟"
+
+#: templates/components/pagination.html
+msgid "Pages"
+msgstr "صفحه‌ها"
+
+#: templates/components/pagination.html
+msgid "Previous page"
+msgstr "صفحهٔ قبلی"
+
+#: templates/components/pagination.html
+msgid "Next page"
+msgstr "صفحهٔ بعدی"
+
+#: templates/components/share_links.html
+msgid "Share"
+msgstr "هم‌رسانی"
+
+#: templates/components/share_links.html
+msgid "Copy the link"
+msgstr "کپی لینک"
 
 #: templates/components/site_footer.html
 msgid "Footer menu"
@@ -1708,6 +1870,26 @@ msgstr "بستن منو"
 #: templates/components/site_header.html
 msgid "Main menu"
 msgstr "منوی اصلی"
+
+#: templates/components/text_stats.html
+msgid "minutes to read"
+msgstr "دقیقه مطالعه"
+
+#: templates/components/text_stats.html templates/core/styleguide.html
+msgid "words"
+msgstr "کلمه"
+
+#: templates/components/toc_box.html templates/core/styleguide.html
+#: templates/school/lesson_detail.html
+msgid "On this page"
+msgstr "در این مطلب"
+
+#: templates/components/toc_box.html
+#, python-format
+msgid "%(number)s section"
+msgid_plural "%(number)s sections"
+msgstr[0] "%(number)s بخش"
+msgstr[1] "%(number)s بخش"
 
 #: templates/contact/contact.html
 msgid "For collaboration or any question, please use the form on this page."
@@ -1835,12 +2017,12 @@ msgid "Title and button of a colored band"
 msgstr "عنوان و دکمهٔ نوار رنگی"
 
 #: templates/core/styleguide.html
-msgid "Sample text"
-msgstr "متن نمونه"
+msgid "Parts of a content page"
+msgstr "بخش‌های صفحهٔ یک مطلب"
 
 #: templates/core/styleguide.html
-msgid "words"
-msgstr "واژه"
+msgid "Sample text"
+msgstr "متن نمونه"
 
 #: templates/core/styleguide.html
 msgid "Table of contents"
@@ -1869,3 +2051,91 @@ msgstr "دانلود رزومه (PDF، فارسی)"
 #: templates/resume/resume.html
 msgid "View event page"
 msgstr "مشاهدهٔ صفحهٔ رویداد"
+
+#: templates/school/lesson_detail.html
+msgid "You are here"
+msgstr "جای شما در سایت"
+
+#: templates/school/lesson_detail.html
+msgid "Files to download"
+msgstr "فایل‌های دانلودی"
+
+#: templates/school/lesson_detail.html
+#, python-format
+msgid "PDF file, %(size)s"
+msgstr "فایل PDF‏، %(size)s"
+
+#: templates/school/lesson_detail.html
+#, python-format
+msgid "Download %(title)s"
+msgstr "دانلود %(title)s"
+
+#: templates/school/lesson_detail.html
+msgid "Download"
+msgstr "دانلود"
+
+#: templates/school/lesson_detail.html
+msgid "Previous and next lesson"
+msgstr "مطلب قبلی و بعدی"
+
+#: templates/school/lesson_detail.html
+msgid "Previous lesson"
+msgstr "مطلب قبلی"
+
+#: templates/school/lesson_detail.html
+msgid "Next lesson"
+msgstr "مطلب بعدی"
+
+#: templates/school/lesson_detail.html
+msgid "Related lessons"
+msgstr "مطالب مرتبط"
+
+#: templates/school/lesson_detail.html
+#, python-format
+msgid "All lessons on %(topic)s"
+msgstr "همهٔ مطالب %(topic)s"
+
+#: templates/school/lesson_list.html
+msgid "Lessons for getting to know linguistics step by step."
+msgstr "مطالب آموزشی برای آشنایی گام‌به‌گام با زبان‌شناسی."
+
+#: templates/school/lesson_list.html
+#, python-format
+msgid "%(number)s lesson"
+msgid_plural "%(number)s lessons"
+msgstr[0] "%(number)s مطلب"
+msgstr[1] "%(number)s مطلب"
+
+#: templates/school/lesson_list.html
+msgid "Topics"
+msgstr "موضوع‌ها"
+
+#: templates/school/lesson_list.html
+msgid "All"
+msgstr "همه"
+
+#: templates/school/lesson_list.html
+msgid "No lessons on this topic yet."
+msgstr "هنوز مطلبی در این موضوع منتشر نشده است."
+
+#: templates/school/lesson_list.html
+msgid "No lessons yet."
+msgstr "هنوز مطلبی منتشر نشده است."
+
+#: core/admin.py
+msgid ""
+"Best size: a horizontal picture of 1600 by 816 pixels. The edges of a square "
+"or tall picture are cut."
+msgstr ""
+"بهترین اندازه: تصویر افقی ۱۶۰۰ در ۸۱۶ پیکسل. از تصویر مربع یا بلند، لبه‌ها "
+"بریده می‌شود."
+
+#: templates/school/lesson_results.html
+#, python-format
+msgid "page %(number)s of %(total)s"
+msgstr "صفحهٔ %(number)s از %(total)s"
+
+#: templates/school/lesson_results.html
+msgctxt "between two parts of a message"
+msgid ", "
+msgstr "، "

@@ -2,8 +2,8 @@
 
 A bilingual (Persian and English) linguistics website, built with Django and PostgreSQL.
 
-The shared core, the page shell and the résumé are ready. The other sections (publications,
-linguistics school, journal and contact) are placeholder pages for now.
+The shared core, the page shell, the résumé, the contact page and the lessons of the linguistics
+school are ready. The other sections (publications and journal) are placeholder pages for now.
 
 ## Features
 
@@ -82,6 +82,9 @@ Run every command from the project folder.
 .venv/bin/pytest                       # all tests, one after another
 .venv/bin/python scripts/run_tests.py  # all tests in five parallel parts, two to three times faster
 ```
+
+On every push, GitHub runs the fast tests on Python 3.12 and PostgreSQL 14
+(`.github/workflows/tests.yml`).
 
 The parallel run needs about 2 GB of free memory. Each part has its own test database, which is
 deleted at the end, also after a failure or Ctrl+C. The output of the parts is in
@@ -182,6 +185,19 @@ In development, emails are printed in the terminal. To see them in a mail progra
 **In production, `EMAIL_HOST` and `DEFAULT_FROM_EMAIL` are required.** If one is missing, the site
 does not start, and the error names it. `.env.example` lists the other `EMAIL_` settings.
 
+## Sample lessons
+
+`school/sample_lessons/` has two lessons as Markdown files in the style of Obsidian. Run this once
+on the live site to add them as drafts:
+
+```bash
+.venv/bin/python manage.py create_sample_lessons
+```
+
+After that they are normal lessons, to edit, publish or delete in the admin. The command remembers
+that it ran: running it again changes nothing and never brings a deleted lesson back. A lesson or
+image that already has the same address or name is left alone.
+
 ## Demo data
 
 ```bash
@@ -189,7 +205,8 @@ does not start, and the error names it. `.env.example` lists the other `EMAIL_` 
 ```
 
 Use `--only <app>` for one app, and `--reset` to delete the demo data and create it again.
-It makes the site settings and three sample images. Images with the same names are kept.
+It makes the site settings, sample texts for the profile of the default author, and three sample
+images. Images with the same names are kept.
 Site settings that are already filled in are kept, but `--reset` replaces them with the demo values.
 
 For the résumé it makes invented items and one sample PDF file for each language, printed by the
@@ -202,6 +219,10 @@ hold a hidden demo mark, so edited items and uploaded files are kept.
 For the contact page it makes five sample messages. `--only contact --reset` deletes only messages
 that are exactly the same as a sample, whether they are read or not. It never touches the services
 or a real message. The page stays hidden until it is turned on in the site settings.
+
+For the school it makes six topics and twelve lessons, with the two sample lessons as published
+ones, questions, drawn covers and PDF files. `--only school --reset` deletes only lessons that are
+exactly as they were made, together with their files.
 
 The command refuses to run when `DEBUG` is off, unless `--allow-staging` is given.
 Never use that option on the live site.

@@ -2,6 +2,8 @@ import re
 import unicodedata
 
 from django.conf import settings
+from django.contrib.contenttypes.fields import GenericForeignKey
+from django.contrib.contenttypes.models import ContentType
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.db import models, transaction
@@ -280,7 +282,90 @@ class ContentQuerySet(PublishableQuerySet, EnglishVisibilityQuerySet):
     pass
 
 
-class ContentModel(TimeStampedModel, PublishableModel, EnglishVisibilityMixin):
+class SlugMixin:
+    """Make the address of an item from its English title or name. The model has a field `slug`."""
+
+    SLUG_SOURCE = "title_en"
+
+    @classmethod
+    def slug_from(cls, text):
+        max_length = cls._meta.get_field("slug").max_length
+        return slugify(text or "")[:max_length].strip("-")
+
+    def make_unique_slug(self):
+        base = self.slug_from(getattr(self, self.SLUG_SOURCE))
+        if not base:
+            raise ValueError("An English title with Latin letters is needed to make the slug.")
+        max_length = self._meta.get_field("slug").max_length
+        others = type(self)._default_manager.exclude(pk=self.pk)
+        slug, number = base, 1
+        while others.filter(slug=slug).exists():
+            number += 1
+            suffix = f"-{number}"
+            slug = base[: max_length - len(suffix)] + suffix
+        return slug
+
+    def clean(self):
+        super().clean()
+        source = getattr(self, self.SLUG_SOURCE)
+        if source and not self.slug and not slugify(source):
+            raise ValidationError(
+                {self.SLUG_SOURCE: _("The English title or name needs Latin letters.")}
+            )
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = self.make_unique_slug()
+        super().save(*args, **kwargs)
+
+
+class RenderedTextMixin:
+    """For a model with a Markdown text that is rendered into calculated fields when it is saved.
+
+    A subclass defines `render_texts(index)`, which fills the calculated fields.
+    """
+
+    MARKDOWN_FIELD = "body_md"
+    CALCULATED_FIELDS = ()
+
+    # Messages about the text, filled when it is rendered. The admin shows them.
+    text_warnings = ()
+
+    def save(self, *args, **kwargs):
+        update_fields = kwargs.get("update_fields")
+        if update_fields is None:
+            self.render_texts()
+        elif any(name.startswith(self.MARKDOWN_FIELD) for name in update_fields):
+            self.render_texts()
+            kwargs["update_fields"] = {*update_fields, *self.calculated_values()}
+        super().save(*args, **kwargs)
+
+    def render_markdown_field(self, index=None, current=None):
+        """Render the text of every language. Return {language: result}, and keep the warnings."""
+        # This module needs the models of this one.
+        from .finder import SiteFinder
+
+        finder, results = SiteFinder(current=current, index=index), {}
+        for language, _name in settings.LANGUAGES:
+            text = getattr(self, f"{self.MARKDOWN_FIELD}_{language}")
+            results[language] = render_markdown(text, language, finder)
+        warnings = [warning for result in results.values() for warning in result.warnings]
+        self.text_warnings = list({str(warning): warning for warning in warnings}.values())
+        return results
+
+    def calculated_values(self):
+        """Return the calculated fields as they are stored, with their column names."""
+        columns = [
+            f"{name}_{language}"
+            for name in self.CALCULATED_FIELDS
+            for language, _name in settings.LANGUAGES
+        ]
+        return {column: getattr(self, column) for column in columns}
+
+
+class ContentModel(
+    SlugMixin, RenderedTextMixin, TimeStampedModel, PublishableModel, EnglishVisibilityMixin
+):
     """Base of everything Fateme writes: lessons, articles, news and so on.
 
     A subclass must define `get_absolute_url()` and register its translations
@@ -327,9 +412,6 @@ class ContentModel(TimeStampedModel, PublishableModel, EnglishVisibilityMixin):
         "has_mermaid",
     )
 
-    # Messages about the text, filled when it is rendered. The admin shows them.
-    text_warnings = ()
-
     objects = ContentQuerySet.as_manager()
 
     class Meta:
@@ -339,64 +421,14 @@ class ContentModel(TimeStampedModel, PublishableModel, EnglishVisibilityMixin):
     def __str__(self):
         return self.title
 
-    def save(self, *args, **kwargs):
-        if not self.slug:
-            self.slug = self.make_unique_slug()
-        update_fields = kwargs.get("update_fields")
-        if update_fields is None:
-            self.render_texts()
-        elif any(name.startswith("body_md") for name in update_fields):
-            self.render_texts()
-            kwargs["update_fields"] = {*update_fields, *self.calculated_values()}
-        super().save(*args, **kwargs)
-
     def render_texts(self, index=None):
         """Fill the calculated fields of every language from its Markdown text."""
-        # These modules need the models of this one.
-        from .finder import SiteFinder
-
-        finder, warnings = SiteFinder(current=self, index=index), {}
-        for language, _name in settings.LANGUAGES:
-            result = render_markdown(getattr(self, f"body_md_{language}"), language, finder)
-            warnings.update({str(warning): warning for warning in result.warnings})
+        for language, result in self.render_markdown_field(index, current=self).items():
             values = {"body_html": result.html} | {
                 name: getattr(result, name) for name in self.CALCULATED_FIELDS[1:]
             }
             for name, value in values.items():
                 setattr(self, f"{name}_{language}", value)
-        self.text_warnings = list(warnings.values())
-
-    def calculated_values(self):
-        """Return the calculated fields as they are stored, with their column names."""
-        columns = [
-            f"{name}_{language}"
-            for name in self.CALCULATED_FIELDS
-            for language, _name in settings.LANGUAGES
-        ]
-        return {column: getattr(self, column) for column in columns}
-
-    def clean(self):
-        super().clean()
-        if self.title_en and not self.slug and not slugify(self.title_en):
-            raise ValidationError({"title_en": _("The English title needs Latin letters.")})
-
-    @classmethod
-    def slug_from(cls, title_en):
-        max_length = cls._meta.get_field("slug").max_length
-        return slugify(title_en or "")[:max_length].strip("-")
-
-    def make_unique_slug(self):
-        base = self.slug_from(self.title_en)
-        if not base:
-            raise ValueError("An English title with Latin letters is needed to make the slug.")
-        max_length = self._meta.get_field("slug").max_length
-        others = type(self)._default_manager.exclude(pk=self.pk)
-        slug, number = base, 1
-        while others.filter(slug=slug).exists():
-            number += 1
-            suffix = f"-{number}"
-            slug = base[: max_length - len(suffix)] + suffix
-        return slug
 
     # The translated fields never fall back to Persian here,
     # so these two only use text of the current language.
@@ -465,3 +497,127 @@ class OrderedItem(models.Model):
             for name in self.optional_texts
         )
         return self.EnglishStatus.INCOMPLETE if is_missing else self.EnglishStatus.SHOWN
+
+
+class Topic(SlugMixin, OrderedItem):
+    """A subject such as phonetics. Every section of the site uses the same list."""
+
+    SLUG_SOURCE = "name_en"
+    required_texts = ("name",)
+
+    name = models.CharField(_("name"), max_length=100)
+    slug = models.SlugField(
+        _("address"),
+        max_length=100,
+        unique=True,
+        blank=True,
+        help_text=_("Made from the English name. Better not to change it later."),
+    )
+
+    class Meta(OrderedItem.Meta):
+        verbose_name = _("topic")
+        verbose_name_plural = _("topics")
+
+
+class Author(SlugMixin, models.Model):
+    """A person whose name is on the texts. Authors have no account; Fateme enters them all."""
+
+    SLUG_SOURCE = "name_en"
+
+    name = models.CharField(_("first and last name"), max_length=150)
+    role = models.CharField(
+        _("short role"),
+        max_length=150,
+        blank=True,
+        help_text=_("The line under the name, such as “Researcher and teacher”."),
+    )
+    field_and_degree = models.CharField(_("field of study and degree"), max_length=200, blank=True)
+    workplace = models.CharField(_("university or workplace"), max_length=200, blank=True)
+    bio = models.TextField(_("short introduction"), blank=True)
+    photo = PreparedImageField(_("photo"), upload_to="authors", blank=True)
+    slug = models.SlugField(
+        _("address"),
+        max_length=100,
+        unique=True,
+        blank=True,
+        help_text=_("Made from the English name. Better not to change it later."),
+    )
+    email = models.EmailField(_("email"), blank=True)
+    show_email = models.BooleanField(
+        _("show the email on the site"),
+        default=False,
+        help_text=_("Check this only if the author agrees."),
+    )
+    telegram_url = models.URLField(_("Telegram link"), blank=True)
+    instagram_url = models.URLField(_("Instagram link"), blank=True)
+    linkedin_url = models.URLField(_("LinkedIn link"), blank=True)
+    google_scholar_url = models.URLField(_("Google Scholar link"), blank=True)
+    researchgate_url = models.URLField(_("ResearchGate link"), blank=True)
+
+    # Fateme. A migration makes this row, and new texts get it as their author.
+    is_default = models.BooleanField(editable=False, default=False)
+
+    class Meta:
+        verbose_name = _("author")
+        verbose_name_plural = _("authors")
+        ordering = ["-is_default", "name"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["is_default"],
+                condition=models.Q(is_default=True),
+                name="core_only_one_default_author",
+            ),
+        ]
+
+    def __str__(self):
+        return self.name
+
+    @classmethod
+    def get_default(cls):
+        return cls.objects.filter(is_default=True).first()
+
+    @property
+    def initial(self):
+        """The first letter of the name, shown when there is no photo."""
+        return self.name.strip()[:1]
+
+
+class FAQItem(RenderedTextMixin, OrderedItem):
+    """A question and its answer under any item of the site."""
+
+    MARKDOWN_FIELD = "answer"
+    CALCULATED_FIELDS = ("answer_html",)
+    required_texts = ("question", "answer")
+
+    content_type = models.ForeignKey(ContentType, on_delete=models.CASCADE)
+    object_id = models.PositiveBigIntegerField()
+    item = GenericForeignKey("content_type", "object_id")
+
+    question = models.CharField(_("question"), max_length=300)
+    answer = models.TextField(
+        _("answer"), help_text=_("You can use Markdown here, as in the text of the item.")
+    )
+    answer_html = models.TextField(editable=False, blank=True)
+
+    class Meta(OrderedItem.Meta):
+        verbose_name = _("frequently asked question")
+        verbose_name_plural = _("frequently asked questions")
+        indexes = [models.Index(fields=["content_type", "object_id"])]
+
+    def render_texts(self, index=None):
+        for language, result in self.render_markdown_field(index).items():
+            setattr(self, f"answer_html_{language}", result.html)
+
+
+class FinishedTask(models.Model):
+    """Remembers that a command ran, so that it never does its work a second time."""
+
+    name = models.CharField(max_length=100, unique=True)
+    finished_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("finished task")
+        verbose_name_plural = _("finished tasks")
+
+    def __str__(self):
+        return self.name

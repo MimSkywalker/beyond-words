@@ -37,5 +37,5 @@ class ContentSitemap(Sitemap):
         return item.updated_at
 
 
-# Every app adds its own sitemap here.
+# Every app adds its own sitemap here, in the `ready()` of its `AppConfig`.
 SITEMAPS = {"sections": SectionSitemap}

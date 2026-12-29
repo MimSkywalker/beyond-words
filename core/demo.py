@@ -8,7 +8,7 @@ from types import SimpleNamespace
 from django.core.files.base import ContentFile
 from PIL import Image, ImageDraw
 
-from .models import MediaImage, SiteSettings
+from .models import Author, MediaImage, SiteSettings
 
 PHOTO_NAME = "demo-portrait.png"
 
@@ -46,6 +46,17 @@ SETTINGS = {
     "show_contact": True,
 }
 
+
+# The migration makes the author with only her name. These are sample texts of the design.
+AUTHOR = {
+    "role_fa": "پژوهشگر و مدرس زبان‌شناسی",
+    "role_en": "Linguistics researcher and teacher",
+    "bio_fa": "دانشجوی کارشناسی ارشد زبان‌شناسی، علاقه‌مند به زبان‌شناسی شناختی و تحلیل گفتمان.",
+    "bio_en": (
+        "Master's student in linguistics, interested in cognitive linguistics and "
+        "discourse analysis."
+    ),
+}
 
 # The names say that these are samples, so that --reset can never delete a real image.
 IMAGES = {
@@ -99,6 +110,31 @@ def sample_cards(language):
             get_absolute_url="#",
         )
         for (label, title, summary), cover in zip(CARDS[language], [*covers, None], strict=True)
+    ]
+
+
+QUESTIONS = {
+    "fa": [
+        ("تفاوت آوا و حرف چیست؟", "حرف نشانهٔ نوشتاری است و آوا صدایی که می‌شنویم."),
+        ("آیا همهٔ زبان‌ها آواهای یکسانی دارند؟", "نه. هر زبان بخشی از آواها را به کار می‌برد."),
+    ],
+    "en": [
+        ("What is the difference between a sound and a letter?", "A letter is a written sign."),
+        ("Do all languages have the same sounds?", "No. Each language uses some of them."),
+    ],
+}
+
+
+def sample_author(language):
+    names = {name: AUTHOR[f"{name}_{language}"] for name in ["role", "bio"]}
+    name = SETTINGS[f"site_name_{language}"]
+    return SimpleNamespace(name=name, initial=name[0], photo=None, **names)
+
+
+def sample_questions(language):
+    return [
+        SimpleNamespace(question=question, answer_html=f"<p>{answer}</p>")
+        for question, answer in QUESTIONS[language]
     ]
 
 
@@ -187,8 +223,20 @@ def seed_settings():
     site_settings.save()
 
 
+def seed_author():
+    """Fill in the profile of the default author, unless a person wrote something in it."""
+    author = Author.get_default()
+    if author and not any(getattr(author, name) for name in AUTHOR):
+        Author.objects.filter(pk=author.pk).update(**AUTHOR)
+
+
+def reset_author():
+    Author.objects.filter(is_default=True, **AUTHOR).update(**dict.fromkeys(AUTHOR, ""))
+
+
 def seed():
     seed_images()
+    seed_author()
     return seed_settings()
 
 
@@ -197,6 +245,7 @@ def reset():
 
     The settings are deleted even if they are real: there is only one row to put the demo in.
     """
+    reset_author()
     for name in IMAGES:
         MediaImage.objects.filter(name=name).delete()
     SiteSettings.objects.all().delete()

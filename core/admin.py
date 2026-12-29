@@ -10,15 +10,15 @@ from django.urls import reverse
 from django.utils.html import format_html
 from django.utils.text import capfirst
 from django.utils.translation import gettext_lazy as _
-from modeltranslation.admin import TranslationAdmin
+from modeltranslation.admin import TranslationAdmin, TranslationGenericStackedInline
 from modeltranslation.fields import TranslationField
-from unfold.admin import ModelAdmin
+from unfold.admin import GenericStackedInline, ModelAdmin
 from unfold.decorators import action
 from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
 
 from .editor import MarkdownEditorWidget
 from .formatting import format_date, format_digits
-from .models import MediaImage, SiteSettings
+from .models import Author, FAQItem, MediaImage, SiteSettings, Topic
 from .rerender import rerender_content, rerender_links_after_commit
 from .sections import SECTIONS
 
@@ -228,13 +228,16 @@ class MediaImageAdmin(UpdateLinksMixin, LanguageLabelsMixin, ModelAdmin, Transla
 
 
 class ContentAdminForm(forms.ModelForm):
+    """For every model with an address that is made from its English title or name."""
+
     def clean(self):
         cleaned_data = super().clean()
+        model = self._meta.model
         is_new = self.instance.pk is None
         slug = cleaned_data.get("slug")
         # The browser fills the slug from the English title. Clear such a slug, so that
         # saving makes it again and adds a number if another item already has it.
-        if is_new and slug and slug == self._meta.model.slug_from(cleaned_data.get("title_en")):
+        if is_new and slug and slug == model.slug_from(cleaned_data.get(model.SLUG_SOURCE)):
             cleaned_data["slug"] = ""
         return cleaned_data
 
@@ -288,6 +291,12 @@ class ContentAdmin(UpdateLinksMixin, LanguageLabelsMixin, ModelAdmin, Translatio
                 language=db_field.language,
                 item=f"{self.model._meta.label_lower}:{pk}" if pk else "",
             )
+        if field and db_field.name == "cover":
+            # The ratio of the cards and of the top of a page.
+            field.help_text = _(
+                "Best size: a horizontal picture of 1600 by 816 pixels. The edges of a square or "
+                "tall picture are cut."
+            )
         return field
 
     @admin.display(description=_("publication date (Jalali)"), ordering="published_at")
@@ -307,6 +316,13 @@ class ContentAdmin(UpdateLinksMixin, LanguageLabelsMixin, ModelAdmin, Translatio
         super().save_model(request, obj, form, change)
         for warning in obj.text_warnings:
             messages.warning(request, warning)
+
+    def save_formset(self, request, form, formset, change):
+        """Show the messages about the texts under the item too, such as the answers."""
+        super().save_formset(request, form, formset, change)
+        for row in [*formset.new_objects, *(row for row, _fields in formset.changed_objects)]:
+            for warning in getattr(row, "text_warnings", ()):
+                messages.warning(request, warning)
 
 
 class OrderedItemAdmin(LanguageLabelsMixin, ModelAdmin, TranslationAdmin):
@@ -350,6 +366,73 @@ class OrderedItemAdmin(LanguageLabelsMixin, ModelAdmin, TranslationAdmin):
     @admin.display(description=_("in the English section"))
     def english_status_text(self, obj):
         return obj.english_status.label
+
+
+class OrderedInlineMixin(LanguageLabelsMixin):
+    """For the rows of an `OrderedItem` inside the form of another item.
+
+    They are sorted by dragging. A row without a number goes to the end when it is saved.
+    """
+
+    extra = 0
+    tab = True
+    ordering_field = "order"
+    hide_ordering_field = True
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if field and db_field.name == self.ordering_field:
+            field.required = False
+        return field
+
+
+class FAQInline(OrderedInlineMixin, GenericStackedInline, TranslationGenericStackedInline):
+    model = FAQItem
+    fields = ["question_fa", "answer_fa", "question_en", "answer_en", "order"]
+
+
+@admin.register(Topic)
+class TopicAdmin(OrderedItemAdmin):
+    menu_icon = "category"
+    form = ContentAdminForm
+    prepopulated_fields = {"slug": ("name_en",)}
+    list_texts = ["name"]
+    detail_fields = ["slug"]
+
+
+@admin.register(Author)
+class AuthorAdmin(LeftToRightMixin, LanguageLabelsMixin, ModelAdmin, TranslationAdmin):
+    menu_icon = "badge"
+    form = ContentAdminForm
+    prepopulated_fields = {"slug": ("name_en",)}
+    formfield_overrides = {models.URLField: {"assume_scheme": "https"}}
+    left_to_right_fields = ["email"]
+    list_display = ["name", "role"]
+    search_fields = ["name_fa", "name_en"]
+    fieldsets = [
+        (
+            _("Name and introduction"),
+            {"fields": ["name", "role", "field_and_degree", "workplace", "bio", "photo", "slug"]},
+        ),
+        (
+            _("Contact details"),
+            {
+                "fields": [
+                    ("email", "show_email"),
+                    "telegram_url",
+                    "instagram_url",
+                    "linkedin_url",
+                    "google_scholar_url",
+                    "researchgate_url",
+                ]
+            },
+        ),
+    ]
+
+    def has_delete_permission(self, request, obj=None):
+        """Fateme herself stays: new texts get her as their author."""
+        is_default = obj is not None and obj.is_default
+        return super().has_delete_permission(request, obj) and not is_default
 
 
 # There is one role on this site, so groups and single permissions only add noise.

@@ -1,0 +1,4 @@
+{% comment %} The headings of a text, from the field `toc`. Put it in a <nav> with a name. {% endcomment %}
+<ol class="toc" data-toc>
+  {% for heading in toc %}<li data-level="{{ heading.level }}"><a href="#{{ heading.id }}">{{ heading.title }}</a></li>{% endfor %}
+</ol>

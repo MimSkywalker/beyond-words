@@ -24,7 +24,7 @@ def test_sample_page(watched_page, live_server, width, language, assert_no_green
     expect(article.locator(".math-block .katex")).to_have_count(1)
     images = article.locator("figure img")
     expect(images).to_have_count(3)
-    column = article.locator("figure").first.bounding_box()["width"]
+    column = article.bounding_box()["width"]
     # Two images have a width in the text, such as ![[name|420]]. The last one has its own width.
     for image, wanted in zip(images.all(), [420, 360, 800], strict=True):
         image.scroll_into_view_if_needed()

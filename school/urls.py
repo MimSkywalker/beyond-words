@@ -1,9 +1,11 @@
 from django.urls import path
 
-from core.views import SectionPlaceholderView
+from .views import LessonDetailView, LessonListView
 
 app_name = "school"
 
 urlpatterns = [
-    path("", SectionPlaceholderView.as_view(section_key="school"), name="index"),
+    path("", LessonListView.as_view(), name="index"),
+    path("topic/<slug:slug>/", LessonListView.as_view(), name="topic"),
+    path("lessons/<slug:slug>/", LessonDetailView.as_view(), name="lesson"),
 ]

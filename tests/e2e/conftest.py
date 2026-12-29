@@ -15,8 +15,9 @@ expect.set_options(timeout=20_000)
 
 
 def is_cancelled(request):
-    """While you type, the editor itself stops a preview that is already old."""
-    return request.failure == "net::ERR_ABORTED" and request.url.endswith("/markdown-preview/")
+    """The editor stops an old preview while you type, and a list stops an old click."""
+    is_ours = request.url.endswith("/markdown-preview/") or "x-partial" in request.headers
+    return request.failure == "net::ERR_ABORTED" and is_ours
 
 
 @pytest.fixture

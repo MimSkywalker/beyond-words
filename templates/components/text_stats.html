@@ -1,0 +1,8 @@
+{% load formatting i18n %}
+{% comment %} The reading time and the number of words of an item. {% endcomment %}
+{% if item.word_count %}
+  <dl class="grid grid-cols-2 divide-x divide-gray rounded-xl color-band py-5 text-center">
+    <div class="flex flex-col-reverse px-3"><dt class="text-[16px] en:text-[18px]">{% translate "minutes to read" %}</dt><dd class="text-[26px] leading-10 font-bold en:text-[30px] en:font-semibold">{{ item.reading_time|site_number }}</dd></div>
+    <div class="flex flex-col-reverse px-3"><dt class="text-[16px] en:text-[18px]">{% translate "words" %}</dt><dd class="text-[26px] leading-10 font-bold en:text-[30px] en:font-semibold">{{ item.word_count|site_number }}</dd></div>
+  </dl>
+{% endif %}

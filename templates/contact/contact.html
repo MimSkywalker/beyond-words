@@ -8,7 +8,7 @@
 
 {% block content %}
   <div class="@container relative overflow-hidden color-band [--drawing:min(80cqw-160px,172px)] print:bg-transparent" data-band>
-    {% include "contact/bubbles.html" only %}
+    {% include "components/band_drawing.html" with shape="bubbles" only %}
     <div class="site-container relative flex flex-col justify-center pt-[54px] pb-8 lg:min-h-85 lg:py-14 print:min-h-0 print:p-0">
       <div class="lg:me-105 xl:me-110 print:me-0">
         <p class="hidden text-[30px] leading-tight font-bold print:block" data-print-name>{{ site.display_name }}</p>

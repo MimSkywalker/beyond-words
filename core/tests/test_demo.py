@@ -6,7 +6,7 @@ from django.core.management import call_command
 from PIL import Image
 
 from core import demo
-from core.models import MediaImage, SiteSettings
+from core.models import Author, MediaImage, SiteSettings
 
 pytestmark = pytest.mark.django_db
 
@@ -124,3 +124,12 @@ def test_contact_details_are_fake():
     assert set(re.sub(r"\D", "", demo.SETTINGS["phone"]).removeprefix("98")) == {"0"}
     urls = [value for name, value in demo.SETTINGS.items() if name.endswith("_url")]
     assert all(url.startswith("https://example.com/") for url in urls)
+
+
+def test_author_profile_is_filled_only_while_it_is_empty(seed_demo):
+    seed_demo()
+    author = Author.objects.get()
+    assert {name: getattr(author, name) for name in demo.AUTHOR} == demo.AUTHOR
+    Author.objects.update(role_fa="real")
+    seed_demo("--reset")
+    assert Author.objects.get().role_fa == "real"

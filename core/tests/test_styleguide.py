@@ -71,6 +71,8 @@ def test_page_shows_every_shared_component(client, demo_images, settings, langua
         assert piece in components, piece
     assert components.count('<article class="card') == 3
     assert components.count("<img") == 2
+    for piece in ["data-faq", "data-toc", "data-share-box", "data-author", "?page=2", "<dl"]:
+        assert piece in components, piece
 
 
 def test_cards_need_no_demo_images(client):

@@ -25,7 +25,7 @@ from tests.utils import fa
 
 pytestmark = [pytest.mark.django_db, pytest.mark.urls("tests.testapp.root_urls")]
 
-CORE_ITEMS = [fa("site settings"), fa("image library")]
+CORE_ITEMS = [fa(name) for name in ["site settings", "image library", "topics", "authors"]]
 LIST_URL = "/admin/testapp/article/"
 UPDATE_URL = f"{LIST_URL}update-all-texts/"
 # Only a programmer can cause these, so they stay in English.
@@ -57,7 +57,12 @@ def test_menu_has_the_order_of_the_site_and_no_groups(fateme):
     first, *middle, last = menu(response)
     assert first == (fa("Shared settings and content"), CORE_ITEMS)
     # The test app is not a section of the site, so it comes after the sections.
-    assert [title for title, _items in middle] == [fa("Résumé"), fa("Contact"), "Testapp"]
+    assert [title for title, _items in middle] == [
+        fa("Résumé"),
+        fa("Linguistics School"),
+        fa("Contact"),
+        "Testapp",
+    ]
     assert last[0] == fa("User account")
     assert len(last[1]) == 1
     # The start page has the same order.
@@ -82,7 +87,7 @@ def test_menu_marks_the_open_page_and_hides_what_is_not_allowed(client):
     user.user_permissions.add(Permission.objects.get(codename="view_mediaimage"))
     client.force_login(user)
     response = client.get(reverse("admin:core_mediaimage_changelist"))
-    assert menu(response) == [(fa("Shared settings and content"), CORE_ITEMS[1:])]
+    assert menu(response) == [(fa("Shared settings and content"), CORE_ITEMS[1:2])]
     assert response.context["sidebar_navigation"][0]["items"][0]["active"]
 
 

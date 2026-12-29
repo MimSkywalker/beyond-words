@@ -1,0 +1,17 @@
+{% load formatting i18n icons %}
+{% comment %} The contents above a text on a small screen: a closed box that opens without a script. {% endcomment %}
+<nav class="lg:hidden" aria-label="{% translate 'On this page' %}">
+  <details class="group card mb-9">
+    <summary class="flex min-h-[58px] cursor-pointer list-none items-center gap-3 px-4.5 -outline-offset-4 [&::-webkit-details-marker]:hidden">
+      {% icon "list" "size-5" %}
+      <span class="font-bold en:font-semibold">{% translate "On this page" %}</span>
+      <span class="text-[15px] text-text/80 en:text-[17px]">{% blocktranslate count count=toc|length with number=toc|length|site_digits trimmed %}
+        {{ number }} section
+      {% plural %}
+        {{ number }} sections
+      {% endblocktranslate %}</span>
+      {% icon "chevron-down" "ms-auto size-5 group-open:rotate-180" %}
+    </summary>
+    <div class="px-5 pt-1 pb-5">{% include "components/toc.html" %}</div>
+  </details>
+</nav>

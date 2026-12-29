@@ -1,0 +1,12 @@
+{% comment %}
+  The profile of an author: a wide card under a text, with the photo above the name on a phone.
+  Every empty field is left out.
+{% endcomment %}
+<section class="card flex flex-col items-center px-6 pt-5.5 pb-7 text-center md:flex-row md:gap-7 md:py-6 md:text-start lg:gap-8 lg:px-8 lg:py-7" data-author>
+  <span class="flex size-33 shrink-0 items-center justify-center rounded-full border-[1.5px] border-orange">{% include "components/author_photo.html" with classes="size-26 text-[44px]" %}</span>
+  <div class="min-w-0 max-md:mt-3.5">
+    <h2 class="text-[19px] leading-8 font-bold lg:text-[21px] en:text-[23px] en:font-semibold en:lg:text-[25px]">{{ author.name }}</h2>
+    {% if author.role %}<p class="text-[16px] leading-7 text-text/80 en:text-[18px]">{{ author.role }}</p>{% endif %}
+    {% if author.bio %}<p class="mt-2.5 text-pretty text-[16px] leading-8 max-md:mx-auto max-md:max-w-70 lg:text-[17px] en:text-[18px] en:leading-7 en:lg:text-[19px]">{{ author.bio }}</p>{% endif %}
+  </div>
+</section>

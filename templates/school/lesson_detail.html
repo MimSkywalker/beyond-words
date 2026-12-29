@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% load formatting i18n icons static %}
+{% comment %} Every part without content is left out together with its title. {% endcomment %}
+
+{% block title %}{{ lesson.page_title }} | {{ site.display_name }}{% endblock %}
+
+{% block meta %}
+  {% if lesson.meta_description %}<meta name="description" content="{{ lesson.meta_description }}">{% endif %}
+{% endblock %}
+
+{% block assets %}
+  {% include "components/content_assets.html" with has_math=has_math has_mermaid=has_mermaid only %}
+  <script src="{% static 'js/side-column.js' %}" defer></script>
+{% endblock %}
+
+{% block main_class %}flex-1 wrap-anywhere{% endblock %}
+
+{% block content %}
+  <div class="relative overflow-hidden color-band" data-band>
+    {# With a cover: the title beside the picture from "xl", and above it on smaller screens. #}
+    <div class="site-container relative z-1 {% if lesson.cover %}grid gap-y-7 py-8 lg:gap-y-10 lg:py-12 xl:grid-cols-[45fr_55fr] xl:items-center{% else %}flex flex-col justify-center pt-8 lg:min-h-[420px] lg:py-14 xl:min-h-125{% endif %}">
+      <div class="{% if lesson.cover %}min-w-0 xl:pe-10{% else %}lg:me-[410px] xl:me-[540px]{% endif %}"{% if lesson.cover %} data-beside-cover{% endif %}>
+        <nav class="flex flex-wrap items-center gap-2.5 text-[15px] lg:gap-3.5 lg:text-[17px] en:text-[18px] en:lg:text-[20px]" aria-label="{% translate 'You are here' %}">
+          <a href="{{ section.get_absolute_url }}" class="decoration-orange decoration-2 underline-offset-8 hover:underline">{{ section.label }}</a>
+          {% icon "chevron-right" "size-4 rtl:-scale-x-100" %}
+          <a href="{% url 'school:topic' lesson.topic.slug %}" class="rounded-full">{% include "components/label.html" with text=lesson.topic.name only %}</a>
+        </nav>
+        <div class="mt-4 text-pretty lg:mt-5">{% include "components/section_title.html" with title=lesson.title level=1 size="article" only %}</div>
+        {% if lesson.summary %}<p class="mt-4 max-w-155 text-pretty text-[17px] leading-8 lg:mt-5.5 lg:text-[20px] lg:leading-9.5 en:text-[19px] en:lg:text-[23px]{% if lesson.cover %} xl:mt-4 xl:text-[18px] xl:leading-8.5 en:xl:text-[21px]{% endif %}">{{ lesson.summary }}</p>{% endif %}
+        <div class="mt-4 flex flex-wrap items-center gap-x-7 gap-y-3 lg:mt-7{% if lesson.cover %} xl:mt-5 xl:gap-x-5{% endif %}">
+          <p class="flex items-center gap-2.5 max-lg:w-full">{% include "components/author_photo.html" with author=lesson.author classes="size-10 text-[18px] lg:size-11" %}{{ lesson.author.name }}</p>
+          {% include "components/content_meta.html" with item=lesson words=True only %}
+        </div>
+      </div>
+      {% if lesson.cover %}<img src="{{ lesson.cover.url }}" alt="" width="{{ lesson.cover.width }}" height="{{ lesson.cover.height }}" class="aspect-[400/204] w-full rounded-xl border border-gray object-cover" data-cover>{% endif %}
+    </div>
+    {% if not lesson.cover %}{% include "school/arch.html" only %}{% endif %}
+  </div>
+
+  <div class="site-container grid gap-y-12 pt-7 pb-14 {% if previous_lesson or next_lesson %}lg:grid-rows-[auto_auto_1fr]{% else %}lg:grid-rows-[auto_1fr]{% endif %} lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-x-10 lg:gap-y-16 lg:pt-18 lg:pb-22 xl:grid-cols-[minmax(0,1fr)_380px] xl:gap-x-20">
+    <div class="min-w-0">
+      {% if lesson.toc %}{% include "components/toc_box.html" with toc=lesson.toc only %}{% endif %}
+      {# Cleaned by core.markdown when the lesson was saved. #}
+      <article class="prose prose-lead">{{ lesson.body_html|safe }}</article>
+
+      {% if attachments %}
+        <section class="mt-14 lg:mt-18" data-files>
+          {% translate "Files to download" as title %}
+          {% include "components/section_title.html" with title=title only %}
+          <ul class="card mt-6 divide-y divide-border lg:mt-7.5">
+            {% for item in attachments %}
+              <li class="flex items-center gap-3.5 px-4 py-4.5 lg:gap-4.5 lg:px-6 lg:py-6">
+                <span class="flex size-[46px] shrink-0 items-center justify-center rounded-[10px] color-band lg:size-13">{% icon "file-text" "size-6" %}</span>
+                <div class="min-w-0 flex-1">
+                  <h3 class="text-[16px] leading-7 font-bold lg:text-[18px] en:text-[19px] en:font-semibold en:lg:text-[21px]">{{ item.title }}</h3>
+                  <p class="text-[15px] leading-6 text-text/80 lg:text-[16px] en:text-[17px] en:lg:text-[18px]">{% blocktranslate with size=item.size|file_size %}PDF file, {{ size }}{% endblocktranslate %}</p>
+                </div>
+                <a href="{{ item.file.url }}" download aria-label="{% blocktranslate with title=item.title %}Download {{ title }}{% endblocktranslate %}" class="flex size-[46px] shrink-0 items-center justify-center gap-2.5 rounded-full border border-text hover:bg-text/8 lg:w-auto lg:px-5.5">{% icon "download" "size-[18px]" %}<span class="max-lg:hidden">{% translate "Download" %}</span></a>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+
+      {% if questions %}<div class="mt-14 lg:mt-18">{% include "components/faq.html" with questions=questions json_ld=faq_json_ld only %}</div>{% endif %}
+    </div>
+
+    <aside class="min-w-0 lg:col-start-2 lg:row-start-1 {% if previous_lesson or next_lesson %}lg:row-span-3{% else %}lg:row-span-2{% endif %}">
+      <div class="side-column" data-side-column>
+        {% if lesson.toc %}
+          <nav class="side-contents card px-7 pt-4.5 pb-6.5 max-lg:hidden" aria-labelledby="toc-title">
+            <h2 id="toc-title" class="mb-3 text-[19px] leading-9 font-bold en:text-[21px] en:font-semibold">{% translate "On this page" %}</h2>
+            {% include "components/toc.html" with toc=lesson.toc only %}
+          </nav>
+        {% endif %}
+        <div class="max-lg:hidden">{% include "components/text_stats.html" with item=lesson only %}</div>
+        {% include "components/share_links.html" with links=share_links url=share_url only %}
+      </div>
+    </aside>
+
+    <div class="min-w-0 max-lg:-mt-8">{% include "components/author_box.html" with author=lesson.author only %}</div>
+
+    {% if previous_lesson or next_lesson %}
+      <nav class="grid content-start gap-3 max-lg:-mt-8 md:grid-cols-2 md:gap-6" aria-label="{% translate 'Previous and next lesson' %}">
+        {% if previous_lesson %}<a href="{{ previous_lesson.get_absolute_url }}" class="card px-4.5 py-4 hover:border-gray lg:px-6 lg:py-5" rel="prev"><span class="flex items-center gap-2.5 text-[15px] text-text/80 lg:text-[16px] en:text-[18px]">{% icon "arrow-right" "size-4 ltr:-scale-x-100" %}{% translate "Previous lesson" %}</span><span class="mt-1 block text-pretty leading-8 font-bold lg:text-[19px] en:font-semibold en:lg:text-[22px]">{{ previous_lesson.title }}</span></a>{% endif %}
+        {% if next_lesson %}<a href="{{ next_lesson.get_absolute_url }}" class="card px-4.5 py-4 text-end hover:border-gray md:col-start-2 lg:px-6 lg:py-5" rel="next"><span class="flex items-center justify-end gap-2.5 text-[15px] text-text/80 lg:text-[16px] en:text-[18px]">{% translate "Next lesson" %}{% icon "arrow-right" "size-4 rtl:-scale-x-100" %}</span><span class="mt-1 block text-pretty leading-8 font-bold lg:text-[19px] en:font-semibold en:lg:text-[22px]">{{ next_lesson.title }}</span></a>{% endif %}
+      </nav>
+    {% endif %}
+  </div>
+
+  {% if related_lessons %}
+    <section class="bg-gray/25" data-related>
+      <div class="site-container grid gap-y-6 pt-12 pb-14 lg:grid-cols-[1fr_auto] lg:gap-y-9 lg:pt-18 lg:pb-20">
+        {% translate "Related lessons" as title %}
+        {% include "components/section_title.html" with title=title only %}
+        <div class="grid gap-5 md:grid-cols-2 lg:col-span-2 lg:gap-x-6 xl:grid-cols-3 xl:gap-x-11">{% for item in related_lessons %}{% include "components/content_card.html" with label=item.topic.name level=3 %}{% endfor %}</div>
+        <a href="{% url 'school:topic' lesson.topic.slug %}" class="flex min-h-14 items-center justify-center gap-3.5 rounded-full border border-text px-5 hover:bg-text/8 lg:col-start-2 lg:row-start-1 lg:min-h-0 lg:self-end lg:rounded-none lg:border-0 lg:px-0 lg:pb-3 lg:decoration-orange lg:decoration-2 lg:underline-offset-8 lg:hover:bg-transparent lg:hover:underline">{% blocktranslate with topic=lesson.topic.name %}All lessons on {{ topic }}{% endblocktranslate %}{% icon "arrow-right" "size-[18px] rtl:-scale-x-100" %}</a>
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

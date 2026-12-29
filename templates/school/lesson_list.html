@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% include "school/lesson_list_title.html" %}{% endblock %}
+
+{% block assets %}
+  <script src="{% static 'js/topics.js' %}" defer></script>
+  <script src="{% static 'js/live-list.js' %}" defer></script>
+{% endblock %}
+
+{% block main_class %}flex-1 wrap-anywhere{% endblock %}
+
+{% block content %}
+  <div class="@container relative overflow-hidden color-band [--drawing:min(80cqw-160px,172px)]" data-band>
+    {% include "components/band_drawing.html" with shape="book" only %}
+    <div class="site-container relative flex flex-col justify-center pt-[42px] pb-8 lg:min-h-85 lg:py-14">
+      <div class="lg:me-105 xl:me-110">
+        <div class="pe-[calc(var(--drawing)-12px)] lg:pe-0">{% include "components/section_title.html" with title=section.label level=1 size="hero" only %}</div>
+        <p class="mt-9 max-w-125 text-pretty text-[17px] leading-8 lg:mt-5.5 lg:text-[20px] lg:leading-9.5 en:text-[19px] en:lg:text-[23px]">{% translate "Lessons for getting to know linguistics step by step." %}</p>
+      </div>
+    </div>
+  </div>
+
+  {% include "school/lesson_results.html" %}
+  <p class="sr-only" role="status" data-live-status></p>
+{% endblock %}
