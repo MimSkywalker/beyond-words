@@ -10,7 +10,8 @@
     <div class="mt-4 flex items-center gap-4 lg:mt-5 lg:gap-6">
       {% include "components/play_button.html" with classes="size-14 lg:size-16" title=episode.title only %}
       {% include "components/wave.html" %}
-      <span class="player-time player-ui lg:w-16 lg:text-end" dir="ltr" data-total>{{ episode.duration|duration_clock }}</span>
+      {# The whole time, and after the start the elapsed one. The width is fixed for the wave. #}
+      <span class="player-time player-ui w-14 shrink-0 text-end lg:w-16" dir="ltr" data-time>{{ episode.duration|duration_clock }}</span>
     </div>
     {% include "components/player_audio.html" %}
     {% include "components/player_status.html" %}

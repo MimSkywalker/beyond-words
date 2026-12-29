@@ -4,8 +4,10 @@ import re
 from datetime import UTC, datetime, timedelta
 
 import pytest
+from django.utils import translation
 from playwright.sync_api import expect
 
+from core.formatting import format_digits
 from core.models import SiteSettings
 from school.silent_mp3 import silent_mp3
 from school.tests.factories import EpisodeFactory
@@ -226,6 +228,42 @@ def test_only_one_episode_plays_and_an_error_stays_in_its_row(page, site):
     expect_state(players.nth(2), "error")
     expect(players.nth(2).locator("[data-file-link]")).to_be_visible()
     expect(players.nth(1).locator("[data-file-link]")).to_be_hidden()
+
+
+@pytest.mark.parametrize("language", ["fa", "en"])
+@pytest.mark.parametrize("screen", [390, 1440])
+def test_newest_episode_shows_the_elapsed_time_after_the_start(
+    page, site, episode, language, screen
+):
+    def digits(text):
+        with translation.override(language):
+            return format_digits(text)
+
+    page.set_viewport_size({"width": screen, "height": 900})
+    site.open(f"/{language}/school/podcast/")
+    player = page.locator("[data-latest] [data-player]")
+    time, button = player.locator("[data-time]"), player.locator("[data-toggle]")
+
+    def place_of_wave():
+        # From the edge of the card, because a click can scroll the page.
+        card, wave = player.bounding_box(), player.locator(".wave").bounding_box()
+        return wave["x"] - card["x"], wave["y"] - card["y"], wave["width"]
+
+    place = place_of_wave()
+    expect(time).to_have_text(digits("24:10"))
+    button.click()
+    expect(time).to_have_text(digits("00:01"))
+    assert place_of_wave() == pytest.approx(place, abs=0.1)
+    button.click()
+    expect_state(player, "paused")
+    # A pause does not bring the whole time back.
+    player.locator("[data-position]").press("ArrowRight")
+    expect(time).to_have_text(re.compile(digits("00:0") + digits("[67]")))
+    assert place_of_wave() == pytest.approx(place, abs=0.1)
+    # An episode of more than an hour has room too.
+    time.evaluate("(item, text) => (item.textContent = text)", digits("1:09:09"))
+    assert time.evaluate("(item) => item.scrollWidth <= item.clientWidth")
+    assert place_of_wave() == pytest.approx(place, abs=0.1)
 
 
 def test_another_page_of_the_list_stops_the_sound_and_its_buttons_work(page, site):

@@ -32,6 +32,9 @@
       this.slider = find("position");
       this.elapsed = find("elapsed");
       this.total = find("total");
+      // One place for both: the whole time, and from the first sound on the elapsed one.
+      this.time = find("time");
+      this.hasPlayed = false;
       this.message = find("message");
       this.fileLink = find("file-link");
       // From the database, until the file tells its real one.
@@ -55,7 +58,11 @@
 
     listenToAudio() {
       const listen = (name, action) => this.audio.addEventListener(name, action);
-      listen("playing", () => this.setState("playing"));
+      listen("playing", () => {
+        this.hasPlayed = true;
+        this.setState("playing");
+        this.show(this.audio.currentTime);
+      });
       listen("waiting", () => this.audio.paused || this.setState("loading"));
       listen("pause", () => this.state === "error" || this.setState("paused"));
       listen("ended", () => this.setState("paused"));
@@ -146,6 +153,7 @@
     show(position) {
       this.position = position;
       if (this.elapsed) this.elapsed.textContent = clock(position);
+      if (this.time) this.time.textContent = clock(this.hasPlayed ? position : Math.round(this.duration));
       const { slider } = this;
       if (!slider) return;
       slider.max = this.duration;
