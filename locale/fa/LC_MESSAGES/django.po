@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 09:40+0330\n"
+"POT-Creation-Date: 2026-12-29 09:46+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -850,7 +850,9 @@ msgid ""
 "Warning: everyone can read this address in the feed. Podcast apps send a "
 "code to it when you register the podcast. Leave it empty until an app asks "
 "for it."
-msgstr "هشدار: همه می‌توانند این نشانی را در فید ببینند. برنامه‌های پادکست هنگام ثبت پادکست یک کد به آن می‌فرستند. تا وقتی برنامه‌ای آن را نخواسته، خالی بگذارید."
+msgstr ""
+"هشدار: همه می‌توانند این نشانی را در فید ببینند. برنامه‌های پادکست هنگام ثبت "
+"پادکست یک کد به آن می‌فرستند. تا وقتی برنامه‌ای آن را نخواسته، خالی بگذارید."
 
 #: core/models.py
 msgid "podcast on Castbox"
@@ -1814,16 +1816,91 @@ msgid ""
 msgstr "این دو ماه با هم نمی‌خوانند. ماه و سال را در هر دو تقویم بررسی کنید."
 
 #: school/admin.py
+#, python-format
+msgid "%(problem)s You can also fill in the size and the duration by hand."
+msgstr "%(problem)s می‌توانید حجم و مدت را دستی هم وارد کنید."
+
+#: school/admin.py
+msgid "The size and the duration are filled in."
+msgstr "حجم و مدت پر شد."
+
+#: school/admin.py
+msgid ""
+"The size and the duration are filled in. The file does not say its duration, "
+"so it is an estimate. Please check it."
+msgstr "حجم و مدت پر شد. مدت در خود فایل نوشته نشده و این عدد تخمینی است. لطفاً آن را بررسی کنید."
+
+#: school/admin.py
+msgid "size and duration"
+msgstr "حجم و مدت"
+
+#: school/admin.py
+msgid "Reading the file…"
+msgstr "در حال خواندن فایل…"
+
+#: school/admin.py
+msgid ""
+"The answer did not arrive. Load the page again, or fill in the values by "
+"hand."
+msgstr "پاسخ نرسید. صفحه را دوباره باز کنید یا مقدارها را دستی وارد کنید."
+
+#: school/admin.py
+msgid "Read size and duration from the link"
+msgstr "خواندن حجم و مدت از لینک"
+
+#: school/admin.py
 msgid ""
 "The logo is smaller than 1400 pixels. The site shows it, but podcast apps "
 "will show the podcast cover for this episode."
-msgstr "لوگو کوچک‌تر از ۱۴۰۰ پیکسل است. سایت آن را نشان می‌دهد، ولی برنامه‌های پادکست برای این قسمت کاور پادکست را نشان می‌دهند."
+msgstr ""
+"لوگو کوچک‌تر از ۱۴۰۰ پیکسل است. سایت آن را نشان می‌دهد، ولی برنامه‌های پادکست "
+"برای این قسمت کاور پادکست را نشان می‌دهند."
 
 #: school/admin.py
 msgid ""
 "The link of the audio file starts with http://. Browsers may refuse to play "
 "it, so use a link that starts with https://."
-msgstr "لینک فایل صوتی با http:// شروع می‌شود. ممکن است مرورگرها آن را پخش نکنند؛ لینکی بگذارید که با https:// شروع شود."
+msgstr ""
+"لینک فایل صوتی با http:// شروع می‌شود. ممکن است مرورگرها آن را پخش نکنند؛ "
+"لینکی بگذارید که با https:// شروع شود."
+
+#: school/audio_probe.py
+msgid "This link cannot be used. It must start with https:// or http://."
+msgstr "این لینک قابل استفاده نیست. باید با https:// یا http:// شروع شود."
+
+#: school/audio_probe.py
+msgid "This link does not lead to a public site."
+msgstr "این لینک به یک سایت عمومی نمی‌رسد."
+
+#: school/audio_probe.py
+msgid ""
+"The site of the file did not answer. Check the link, or try again later."
+msgstr "سایت فایل پاسخ نداد. لینک را بررسی کنید یا بعداً دوباره تلاش کنید."
+
+#: school/audio_probe.py
+msgid "The site of the file is too slow. Try again later."
+msgstr "سایت فایل خیلی کند است. بعداً دوباره تلاش کنید."
+
+#: school/audio_probe.py
+msgid "This link leads from one address to another too many times."
+msgstr "این لینک بارها از یک نشانی به نشانی دیگر می‌رود."
+
+#: school/audio_probe.py
+msgid "There is no file at this link."
+msgstr "در این لینک فایلی نیست."
+
+#: school/audio_probe.py
+msgid "The site of the file does not tell the size of the file."
+msgstr "سایت فایل، حجم آن را اعلام نمی‌کند."
+
+#: school/audio_probe.py
+msgid "The sound starts too far from the start of this file."
+msgstr "صدا در این فایل خیلی دیر شروع می‌شود."
+
+#: school/audio_probe.py
+msgid ""
+"This is not an MP3 file. The link must open the file itself, and not a page."
+msgstr "این فایل MP3 نیست. لینک باید خود فایل را باز کند، نه یک صفحه را."
 
 #: school/models.py
 msgid "lesson"
@@ -1875,7 +1952,8 @@ msgstr "حجم فایل (بایت)"
 
 #: school/models.py
 msgid "Podcast apps need the exact size. The button above can read it."
-msgstr "برنامه‌های پادکست حجم دقیق را لازم دارند. دکمهٔ بالا می‌تواند آن را بخواند."
+msgstr ""
+"برنامه‌های پادکست حجم دقیق را لازم دارند. دکمهٔ بالا می‌تواند آن را بخواند."
 
 #: school/models.py
 msgid "episode logo"
@@ -1885,7 +1963,9 @@ msgstr "لوگوی قسمت"
 msgid ""
 "A square JPG or PNG image, best from 1400 to 3000 pixels on each side. If it "
 "is empty, the podcast cover is shown."
-msgstr "عکس مربع با قالب JPG یا PNG؛ بهتر است هر ضلع از ۱۴۰۰ تا ۳۰۰۰ پیکسل باشد. اگر خالی باشد، کاور پادکست نشان داده می‌شود."
+msgstr ""
+"عکس مربع با قالب JPG یا PNG؛ بهتر است هر ضلع از ۱۴۰۰ تا ۳۰۰۰ پیکسل باشد. اگر "
+"خالی باشد، کاور پادکست نشان داده می‌شود."
 
 #: school/models.py
 msgid "episode on Castbox"
