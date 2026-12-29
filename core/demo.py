@@ -1,7 +1,7 @@
 """Demo data of the core app. The contact details are fake, because this repository is public."""
 
 import math
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from io import BytesIO
 from types import SimpleNamespace
 
@@ -129,6 +129,21 @@ def sample_author(language):
     names = {name: AUTHOR[f"{name}_{language}"] for name in ["role", "bio"]}
     name = SETTINGS[f"site_name_{language}"]
     return SimpleNamespace(name=name, initial=name[0], photo=None, **names)
+
+
+def sample_episode(language):
+    title, label = {
+        "fa": ("نمونهٔ یک قسمت", "قسمت ۱"),
+        "en": ("A sample episode", "Episode 1"),
+    }[language]
+    return SimpleNamespace(
+        title=title,
+        label=label,
+        audio_url="https://example.com/audio.mp3",
+        duration=timedelta(minutes=24, seconds=10),
+        published_at=datetime(2026, 12, 7, 12, tzinfo=UTC),
+        get_absolute_url="#",
+    )
 
 
 def sample_questions(language):

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n static %}
+{% load i18n icons static %}
 
 {% block title %}{% include "school/podcast_title.html" %} | {{ site.display_name }}{% endblock %}
 
@@ -10,26 +10,41 @@
 
 {% block assets %}
   <script src="{% static 'js/live-list.js' %}" defer></script>
+  <script src="{% static 'js/audio-player.js' %}" defer></script>
 {% endblock %}
 
 {% block main_class %}flex-1 wrap-anywhere{% endblock %}
 
 {% block content %}
-  <div class="color-band" data-band>
-    <div class="site-container py-8 lg:py-14">
-      <nav aria-label="{% translate 'You are here' %}"><a href="{{ section.get_absolute_url }}">{{ section.label }}</a></nav>
-      <h1>{% include "school/podcast_title.html" %}</h1>
-      {% if site.podcast_description %}<p>{{ site.podcast_description }}</p>{% endif %}
-      {% include "school/platform_links.html" %}
+  <div class="@container relative overflow-hidden color-band [--drawing:min(80cqw-160px,172px)]" data-band>
+    {# The cover on a phone gets smaller with the band, so that the title keeps its space. #}
+    <div class="absolute end-0 top-0 aspect-[172/190] w-(--drawing) lg:aspect-auto lg:h-full lg:w-[465px] print:hidden" aria-hidden="true">
+      <span class="absolute -end-[25.6%] top-[39.5%] aspect-square w-[67.4%] rounded-full bg-gray lg:top-auto lg:-end-[230px] lg:-bottom-[230px] lg:w-[460px]"></span>
+      <span class="absolute -end-[74.4%] -top-[67.4%] aspect-square w-[148.8%] rounded-full border-[1.5px] border-orange lg:top-auto lg:-end-[286px] lg:-bottom-[286px] lg:w-[572px] lg:border-2"></span>
+      <span class="absolute end-[4.1%] top-[15.3%] aspect-square w-[90.7%] rounded-full border-[1.5px] border-orange lg:end-[135px] lg:top-[25px] lg:w-[330px] lg:border-2"></span>
+      {% if site.podcast_cover %}<img src="{{ site.podcast_cover.url }}" alt="" width="1400" height="1400" class="absolute end-[17.4%] top-[26.8%] w-[64%] rotate-5 rounded-[8%] object-cover rtl:-rotate-5 lg:end-[180px] lg:top-[70px] lg:w-60" data-podcast-cover>{% else %}<span class="absolute end-[17.4%] top-[26.8%] flex aspect-square w-[64%] rotate-5 items-center justify-center rounded-[8%] bg-peach rtl:-rotate-5 lg:end-[180px] lg:top-[70px] lg:w-60">{% icon "mic" "w-1/2 h-auto" %}</span>{% endif %}
+    </div>
+    <div class="site-container relative flex flex-col justify-center pt-8 pb-8 lg:min-h-95 lg:py-12">
+      <div class="lg:me-115">
+        <div class="pe-[calc(var(--drawing)-12px)] lg:pe-0">
+        <nav class="flex flex-wrap items-center gap-x-1.5 text-[15px] lg:gap-3.5 lg:text-[17px] en:text-[18px] en:lg:text-[20px]" aria-label="{% translate 'You are here' %}">
+          <a href="{{ section.get_absolute_url }}" class="decoration-orange decoration-2 underline-offset-8 hover:underline">{{ section.label }}</a>
+          {% icon "chevron-right" "size-4 rtl:-scale-x-100" %}
+          <span class="font-bold" aria-current="page">{% translate "Podcast" %}</span>
+        </nav>
+        <h1 class="section-title section-title-hero mt-2 max-lg:text-[35px] max-lg:leading-11 max-lg:en:text-[40px]">{% include "school/podcast_title.html" %}</h1>
+        </div>
+        {% if site.podcast_description %}<p class="mt-6 max-w-170 text-pretty text-[17px] leading-8 en:text-[19px] lg:mt-5 lg:text-[20px] lg:leading-9.5 en:lg:text-[23px]">{{ site.podcast_description }}</p>{% endif %}
+        <div class="mt-6">{% include "school/platform_links.html" %}</div>
+      </div>
     </div>
   </div>
 
   {% if latest %}
-    <section class="site-container pt-11" data-latest>
+    <section class="site-container pt-11 lg:pt-18" data-latest>
       {% translate "Latest episode" as title %}
       {% include "components/section_title.html" with title=title only %}
-      <div class="mt-7">{% include "school/episode_row.html" with episode=latest %}</div>
-      {% if latest.summary %}<p class="mt-3">{{ latest.summary }}</p>{% endif %}
+      <div class="mt-7 lg:mt-8">{% include "school/latest_episode.html" with episode=latest %}</div>
     </section>
   {% else %}
     <div class="site-container pt-11 pb-14"><p class="card px-5 py-12 text-center" data-empty>{% translate "No episodes yet." %}</p></div>

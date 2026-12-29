@@ -1,0 +1,2 @@
+{% comment %} The square logo of an episode, or the cover of the podcast. Only a decoration. {% endcomment %}
+{% if episode.cover %}<img src="{{ episode.cover.url }}" alt="" width="{{ episode.cover_side }}" height="{{ episode.cover_side }}" class="{{ classes }}" data-logo{% if lazy %} loading="lazy"{% endif %}>{% elif site.podcast_cover %}<img src="{{ site.podcast_cover.url }}" alt="" width="1400" height="1400" class="{{ classes }}" data-logo{% if lazy %} loading="lazy"{% endif %}>{% else %}{% include "components/no_cover.html" with classes=classes only %}{% endif %}

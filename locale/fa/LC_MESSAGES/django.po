@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 09:59+0330\n"
+"POT-Creation-Date: 2026-12-29 11:17+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -291,6 +291,7 @@ msgid "Social links"
 msgstr "شبکه‌های اجتماعی"
 
 #: core/admin.py templates/school/episode_detail.html
+#: templates/school/podcast.html
 msgid "Podcast"
 msgstr "پادکست"
 
@@ -2075,6 +2076,31 @@ msgstr "انتخاب هر %(total)s %(name)s"
 msgid "Clear selection"
 msgstr "لغو انتخاب‌ها"
 
+#: templates/components/audio_player.html
+#, python-format
+msgid "Player: %(title)s"
+msgstr "پخش‌کننده: %(title)s"
+
+#: templates/components/audio_player.html
+msgid "Playback speed"
+msgstr "سرعت پخش"
+
+#: templates/components/audio_player.html
+msgid "Volume"
+msgstr "بلندی صدا"
+
+#: templates/components/audio_player.html
+msgid "Back 15 seconds"
+msgstr "۱۵ ثانیه عقب"
+
+#: templates/components/audio_player.html
+msgid "Forward 30 seconds"
+msgstr "۳۰ ثانیه جلو"
+
+#: templates/components/audio_player.html
+msgid "Download the episode"
+msgstr "دانلود قسمت"
+
 #: templates/components/contact_icons.html templates/contact/contact.html
 msgid "Phone"
 msgstr "تلفن"
@@ -2127,6 +2153,36 @@ msgstr "صفحهٔ قبلی"
 #: templates/components/pagination.html
 msgid "Next page"
 msgstr "صفحهٔ بعدی"
+
+#: templates/components/play_button.html
+#, python-format
+msgid "Play %(title)s"
+msgstr "پخش %(title)s"
+
+#: templates/components/play_button.html
+#, python-format
+msgid "Pause %(title)s"
+msgstr "توقف %(title)s"
+
+#: templates/components/play_button.html
+msgid "Play"
+msgstr "پخش"
+
+#: templates/components/play_button.html
+msgid "Pause"
+msgstr "توقف"
+
+#: templates/components/player_status.html
+msgid "Loading…"
+msgstr "در حال بارگذاری…"
+
+#: templates/components/player_status.html
+msgid "The audio could not be loaded. Please try again."
+msgstr "فایل صوتی باز نشد. لطفاً دوباره تلاش کنید."
+
+#: templates/components/player_status.html
+msgid "Open the audio file"
+msgstr "باز کردن فایل صوتی"
 
 #: templates/components/share_links.html
 msgid "Share"
@@ -2183,6 +2239,15 @@ msgid "%(number)s section"
 msgid_plural "%(number)s sections"
 msgstr[0] "%(number)s بخش"
 msgstr[1] "%(number)s بخش"
+
+#: templates/components/wave.html
+msgid "Position in the episode"
+msgstr "جای پخش در قسمت"
+
+#: templates/components/wave.html
+#, python-brace-format
+msgid "{position} of {total}"
+msgstr "{position} از {total}"
 
 #: templates/contact/contact.html
 msgid "For collaboration or any question, please use the form on this page."
@@ -2345,14 +2410,14 @@ msgstr "دانلود رزومه (PDF، فارسی)"
 msgid "View event page"
 msgstr "مشاهدهٔ صفحهٔ رویداد"
 
+#: templates/school/all_episodes.html
+msgid "All episodes"
+msgstr "همهٔ قسمت‌ها"
+
 #: templates/school/episode_detail.html templates/school/lesson_detail.html
 #: templates/school/podcast.html
 msgid "You are here"
 msgstr "جای شما در سایت"
-
-#: templates/school/episode_detail.html
-msgid "Download the episode"
-msgstr "دانلود قسمت"
 
 #: templates/school/episode_detail.html
 msgid "About this episode"
@@ -2373,10 +2438,6 @@ msgstr "قسمت بعدی"
 #: templates/school/episode_detail.html
 msgid "Related episodes"
 msgstr "قسمت‌های مرتبط"
-
-#: templates/school/episode_detail.html templates/school/lesson_list.html
-msgid "All episodes"
-msgstr "همهٔ قسمت‌ها"
 
 #: templates/school/lesson_detail.html
 msgid "Files to download"
@@ -2463,13 +2524,17 @@ msgid "No lessons yet."
 msgstr "هنوز مطلبی منتشر نشده است."
 
 #: templates/school/platform_links.html
-#, python-format
-msgid "Listen on %(name)s"
-msgstr "شنیدن در %(name)s"
+msgid "Listen on"
+msgstr "شنیدن در"
 
 #: templates/school/platform_links.html
 msgid "RSS feed"
 msgstr "فید RSS"
+
+#: templates/school/platform_links.html
+#, python-format
+msgid "Listen on %(name)s"
+msgstr "شنیدن در %(name)s"
 
 #: templates/school/podcast.html
 msgid "Latest episode"

@@ -1,0 +1,2 @@
+{% comment %} The file of an episode. Without static/js/audio-player.js this is the whole player. {% endcomment %}
+<audio controls preload="none" src="{{ episode.audio_url }}" aria-label="{{ episode.title }}" data-duration="{{ episode.duration.total_seconds|floatformat:'0u' }}"></audio>

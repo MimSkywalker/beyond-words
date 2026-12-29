@@ -6,6 +6,7 @@
 {% block assets %}
   <script src="{% static 'js/topics.js' %}" defer></script>
   <script src="{% static 'js/live-list.js' %}" defer></script>
+  {% if episodes %}<script src="{% static 'js/audio-player.js' %}" defer></script>{% endif %}
 {% endblock %}
 
 {% block main_class %}flex-1 wrap-anywhere{% endblock %}
@@ -25,13 +26,13 @@
   <p class="sr-only" role="status" data-live-status></p>
 
   {% if episodes %}
-    <section class="site-container pb-14 lg:pb-23" data-podcast>
+    <section class="site-container grid gap-y-6 pb-14 lg:grid-cols-[1fr_auto] lg:gap-y-8 lg:pb-23" data-podcast>
       {% translate "Latest podcast episodes" as title %}
       {% include "components/section_title.html" with title=title only %}
-      <div class="mt-7 grid gap-3">
+      <div class="grid min-w-0 gap-3 lg:col-span-2 lg:gap-4">
         {% for episode in episodes %}{% include "school/episode_row.html" %}{% endfor %}
       </div>
-      <a href="{% url 'school:podcast' %}">{% translate "All episodes" %}</a>
+      {% include "school/all_episodes.html" %}
     </section>
   {% endif %}
 {% endblock %}

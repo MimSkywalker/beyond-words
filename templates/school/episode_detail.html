@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load formatting i18n %}
+{% load formatting i18n icons %}
 {% comment %} Every part without content is left out together with its title. {% endcomment %}
 
 {% block title %}{{ episode.page_title }} | {{ site.display_name }}{% endblock %}
@@ -16,46 +16,64 @@
 {% block main_class %}flex-1 wrap-anywhere{% endblock %}
 
 {% block content %}
-  <div class="color-band" data-band>
-    <div class="site-container py-8 lg:py-14">
-      <nav aria-label="{% translate 'You are here' %}"><a href="{{ section.get_absolute_url }}">{{ section.label }}</a> <a href="{% url 'school:podcast' %}">{% translate "Podcast" %}</a></nav>
-      {% include "components/section_title.html" with title=episode.title level=1 size="article" only %}
-      {% include "components/label.html" with text=episode.label only %}
-      {% include "components/content_meta.html" with item=episode only %}
-      <div class="card mt-7 p-5" data-player>
-        <audio class="w-full" controls preload="none" src="{{ episode.audio_url }}" aria-label="{{ episode.title }}"></audio>
-        <a href="{{ episode.audio_url }}" target="_blank" rel="noopener" data-download>{% translate "Download the episode" %}</a>
+  {# The player sits on the edge of the band. #}
+  <div class="relative">
+    <div class="absolute inset-x-0 top-0 -bottom-23 overflow-hidden color-band lg:-bottom-[103px]" aria-hidden="true" data-band>
+      <span class="absolute -end-45 -bottom-45 size-90 rounded-full bg-gray lg:-end-[290px] lg:-bottom-[290px] lg:size-[580px]"></span>
+      <span class="absolute -end-54 -bottom-54 size-108 rounded-full border-[1.5px] border-orange lg:-end-[350px] lg:-bottom-[350px] lg:size-[700px] lg:border-2"></span>
+      <div class="absolute inset-x-0 bottom-21 mx-auto size-75 lg:inset-x-auto lg:end-[90px] lg:top-[-28px] lg:bottom-auto lg:size-[472px] lg:max-xl:[zoom:0.75]">
+        <span class="absolute inset-0 rounded-full border-[1.5px] border-orange lg:border-2"></span>
+        {% include "school/episode_logo.html" with classes="absolute start-[15%] top-[15%] w-[70%] rotate-5 rounded-[6.5%] rtl:-rotate-5 lg:start-[18.2%] lg:top-[18.2%] lg:w-[63.6%] aspect-square object-cover" %}
+        <span class="absolute -start-12 bottom-[63px] hidden size-25 rounded-full border-[1.5px] border-text/45 lg:block"></span>
+        <span class="absolute -start-[34px] bottom-[77px] hidden size-18 rounded-full border-[1.5px] border-text/45 lg:block"></span>
+        <span class="absolute -start-5 bottom-[91px] hidden size-11 rounded-full border-[1.5px] border-text/45 lg:block"></span>
+      </div>
+    </div>
+    <div class="site-container relative pt-7 pb-75 lg:min-h-[397px] lg:pt-20 lg:pb-12">
+      <div class="lg:me-[400px] xl:me-[500px]">
+        <nav class="flex flex-wrap items-center gap-2.5 text-[15px] lg:gap-3.5 lg:text-[17px] en:text-[18px] en:lg:text-[20px]" aria-label="{% translate 'You are here' %}">
+          <a href="{{ section.get_absolute_url }}" class="decoration-orange decoration-2 underline-offset-8 hover:underline">{{ section.label }}</a>
+          {% icon "chevron-right" "size-4 rtl:-scale-x-100" %}
+          <a href="{% url 'school:podcast' %}" class="decoration-orange decoration-2 underline-offset-8 hover:underline">{% translate "Podcast" %}</a>
+        </nav>
+        <div class="mt-3 text-pretty lg:mt-4">{% include "components/section_title.html" with title=episode.title level=1 size="article" only %}</div>
+        <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 lg:mt-7 lg:gap-x-5.5">{% include "components/label.html" with text=episode.label shape="square" only %}{% include "components/content_meta.html" with item=episode only %}</div>
       </div>
     </div>
   </div>
+  <div class="site-container relative">{% include "components/audio_player.html" %}</div>
 
-  <div class="site-container grid gap-y-12 pt-11 pb-14">
+  <div class="site-container grid gap-y-12 pt-12 pb-14 lg:grid-cols-[minmax(0,1fr)_300px] lg:grid-rows-[auto_auto_1fr] lg:gap-x-10 lg:gap-y-16 lg:pt-16 lg:pb-22 xl:grid-cols-[minmax(0,1fr)_380px] xl:gap-x-20">
     {% if episode.body_html %}
-      <section>
+      <section class="min-w-0 lg:col-start-1" data-about>
         {% translate "About this episode" as title %}
         {% include "components/section_title.html" with title=title only %}
         {# Cleaned by core.markdown when the episode was saved. #}
-        <article class="prose prose-lead mt-6">{{ episode.body_html|safe }}</article>
+        <article class="prose prose-lead mt-5">{{ episode.body_html|safe }}</article>
       </section>
     {% endif %}
-    {% include "school/platform_links.html" %}
-    {% include "components/share_links.html" with links=share_links url=share_url only %}
-    {% if questions %}{% include "components/faq.html" with questions=questions json_ld=faq_json_ld only %}{% endif %}
+    <aside class="min-w-0 lg:col-start-2 lg:row-span-3 lg:row-start-1">
+      <div class="side-column">
+        {% include "school/platform_links.html" with boxed=True %}
+        {% include "components/share_links.html" with links=share_links url=share_url only %}
+      </div>
+    </aside>
+    {% if questions %}<div class="min-w-0 lg:col-start-1">{% include "components/faq.html" with questions=questions json_ld=faq_json_ld only %}</div>{% endif %}
     {% if previous_episode or next_episode %}
-      <nav aria-label="{% translate 'Previous and next episode' %}">
-        {% if previous_episode %}<a href="{{ previous_episode.get_absolute_url }}" rel="prev">{% translate "Previous episode" %}: {{ previous_episode.title }}</a>{% endif %}
-        {% if next_episode %}<a href="{{ next_episode.get_absolute_url }}" rel="next">{% translate "Next episode" %}: {{ next_episode.title }}</a>{% endif %}
+      <nav class="grid content-start gap-3 max-lg:-mt-8 md:grid-cols-2 md:gap-6 lg:col-start-1" aria-label="{% translate 'Previous and next episode' %}">
+        {% if previous_episode %}<a href="{{ previous_episode.get_absolute_url }}" class="card flex items-center gap-4 px-4.5 py-4 hover:border-gray lg:px-6 lg:py-5.5" rel="prev">{% include "school/episode_logo.html" with episode=previous_episode classes="size-16 shrink-0 rounded-lg border border-border object-cover" lazy=True %}<span class="min-w-0"><span class="flex items-center gap-2.5 text-[15px] text-text/80 lg:text-[16px] en:text-[18px]">{% icon "arrow-right" "size-4 ltr:-scale-x-100" %}{% translate "Previous episode" %}</span><span class="block text-pretty leading-8 font-bold lg:text-[19px] en:font-semibold en:lg:text-[22px]">{{ previous_episode.title }}</span></span></a>{% endif %}
+        {% if next_episode %}<a href="{{ next_episode.get_absolute_url }}" class="card flex items-center justify-end gap-4 px-4.5 py-4 text-end hover:border-gray md:col-start-2 lg:px-6 lg:py-5.5" rel="next"><span class="min-w-0"><span class="flex items-center justify-end gap-2.5 text-[15px] text-text/80 lg:text-[16px] en:text-[18px]">{% translate "Next episode" %}{% icon "arrow-right" "size-4 rtl:-scale-x-100" %}</span><span class="block text-pretty leading-8 font-bold lg:text-[19px] en:font-semibold en:lg:text-[22px]">{{ next_episode.title }}</span></span>{% include "school/episode_logo.html" with episode=next_episode classes="size-16 shrink-0 rounded-lg border border-border object-cover" lazy=True %}</a>{% endif %}
       </nav>
     {% endif %}
   </div>
 
   {% if related_episodes %}
     <section class="bg-gray/25" data-related>
-      <div class="site-container grid gap-y-6 pt-12 pb-14">
+      <div class="site-container grid gap-y-6 pt-12 pb-14 lg:grid-cols-[1fr_auto] lg:gap-y-9 lg:pt-18 lg:pb-20">
         {% translate "Related episodes" as title %}
         {% include "components/section_title.html" with title=title only %}
-        <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{% for item in related_episodes %}{% include "components/content_card.html" with label=item.label level=3 %}{% endfor %}</div>
-        <a href="{% url 'school:podcast' %}">{% translate "All episodes" %}</a>
+        <div class="grid gap-5 md:grid-cols-2 lg:col-span-2 lg:gap-x-6 xl:grid-cols-3 xl:gap-x-11">{% for item in related_episodes %}{% include "components/content_card.html" with label=item.label level=3 square=True %}{% endfor %}</div>
+        {% include "school/all_episodes.html" %}
       </div>
     </section>
   {% endif %}

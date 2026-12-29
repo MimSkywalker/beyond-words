@@ -37,7 +37,7 @@ def test_site_css_loads_nothing_from_other_sites():
     fonts = [url for url in urls if url.startswith(("../fonts/shabnam/", "../fonts/eb-garamond/"))]
     # Two Shabnam files, two files in two parts of EB Garamond, and Shabnam again for code.
     assert len(fonts) == 7
-    icons = set(urls) - set(fonts)
+    icons = set(urls) - set(fonts) - {"../images/wave.svg"}
     assert icons
     for icon in icons:
         assert re.fullmatch(r"\.\./vendor/lucide/[a-z-]+\.svg", icon)

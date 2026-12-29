@@ -1,9 +1,10 @@
 {% comment %}
   One item of a list. "label" is the name of its topic, if it has one. "level" is the level of its
-  title: 2, or 3 under the title of a section.
+  title: 2, or 3 under the title of a section. An item with square=True is an episode: its whole logo
+  is shown, or the cover of the podcast.
 {% endcomment %}
 <article class="card relative flex flex-col">
-  {% if item.cover %}<img src="{{ item.cover.url }}" alt="" width="{{ item.cover.width }}" height="{{ item.cover.height }}" loading="lazy" class="aspect-[400/204] w-full object-cover">{% else %}{% include "components/no_cover.html" with classes="aspect-[400/204] w-full" only %}{% endif %}
+  {% if item.cover %}<img src="{{ item.cover.url }}" alt="" width="{{ item.cover.width }}" height="{{ item.cover.height }}" loading="lazy" class="aspect-[400/204] w-full {% if square %}bg-peach object-contain{% else %}object-cover{% endif %}">{% elif square and site.podcast_cover %}<img src="{{ site.podcast_cover.url }}" alt="" width="1400" height="1400" loading="lazy" class="aspect-[400/204] w-full bg-peach object-contain">{% else %}{% include "components/no_cover.html" with classes="aspect-[400/204] w-full" only %}{% endif %}
   <div class="flex flex-1 flex-col px-5.5 pb-5.5">
     {% if label %}<div class="relative -mt-4">{% include "components/label.html" with text=label only %}</div>{% endif %}
     <{% if level == 3 %}h3{% else %}h2{% endif %} class="{% if label %}mt-3{% else %}mt-5{% endif %} text-pretty text-[21px] leading-normal font-bold lg:text-[24px] en:text-[24px] en:font-semibold en:lg:text-[24px]"><a href="{{ item.get_absolute_url }}" class="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-text">{{ item.title }}</a></{% if level == 3 %}h3{% else %}h2{% endif %}>

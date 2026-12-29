@@ -7,7 +7,7 @@ from django.urls import reverse
 from django.utils.translation import get_language
 from django.views.generic import TemplateView
 
-from .demo import sample_author, sample_cards, sample_questions
+from .demo import sample_author, sample_cards, sample_episode, sample_questions
 from .editor import MarkdownEditorWidget
 from .faq import faq_json_ld
 from .finder import SiteFinder
@@ -40,6 +40,7 @@ class StyleguideView(TemplateView):
             palette=PALETTE,
             cards=sample_cards(language),
             author=sample_author(language),
+            episode=sample_episode(language),
             questions=questions,
             faq_json_ld=faq_json_ld(questions),
             page_obj=Paginator(range(3), 1).page(1),

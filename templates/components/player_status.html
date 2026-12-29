@@ -1,0 +1,7 @@
+{% load i18n icons %}
+{% comment %} What the player tells about the file: that it is loading, or that it did not open. {% endcomment %}
+<div class="player-status player-ui" data-player-status>
+  {% icon "circle-alert" "size-5" %}
+  <p role="status" data-message data-loading="{% translate 'Loading…' %}" data-error="{% translate 'The audio could not be loaded. Please try again.' %}"></p>
+  <a href="{{ episode.audio_url }}" target="_blank" rel="noopener" class="underlined-link" data-file-link hidden>{% translate "Open the audio file" %}</a>
+</div>

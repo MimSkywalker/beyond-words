@@ -1,0 +1,25 @@
+{% load formatting i18n icons static %}
+{% comment %}
+  The large player of an episode, with static/js/audio-player.js. It goes from left to right in both
+  languages, like the players that people know. Without the script it is the player of the browser.
+{% endcomment %}
+<div class="player player-full card" dir="ltr" role="group" aria-label="{% blocktranslate with title=episode.title %}Player: {{ title }}{% endblocktranslate %}" data-player data-state="paused">
+  {% include "components/player_audio.html" %}
+  {% include "components/wave.html" %}
+  <span class="player-time player-ui" data-elapsed>{{ "00:00"|site_digits }}</span>
+  <span class="player-time player-total player-ui" data-total>{{ episode.duration|duration_clock }}</span>
+  <div class="player-controls">
+    <div class="flex items-center gap-4 player-ui">
+      <button type="button" class="speed-button" data-speed aria-label="{% translate 'Playback speed' %}: {{ '1'|site_digits }}" data-label="{% translate 'Playback speed' %}"><span dir="ltr">{{ "1"|site_digits }}×</span></button>
+      <span class="hidden items-center gap-4 lg:flex">{% icon "volume-2" "size-6" %}<input type="range" class="volume" min="0" max="100" value="100" step="5" autocomplete="off" aria-label="{% translate 'Volume' %}" data-volume></span>
+    </div>
+    <div class="flex items-center gap-7 player-ui max-sm:contents">
+      {% translate "Back 15 seconds" as back %}{% include "components/skip_button.html" with seconds=-15 number=15 label=back only %}
+      {% include "components/play_button.html" with classes="size-17 max-[22rem]:size-14 lg:size-19" only %}
+      {% translate "Forward 30 seconds" as forward %}{% include "components/skip_button.html" with seconds=30 number=30 label=forward only %}
+    </div>
+    <a href="{{ episode.audio_url }}" target="_blank" rel="noopener" class="flex size-11 items-center justify-center gap-2.5 justify-self-end rounded-full text-[17px] hover:bg-text/8 en:text-[19px] lg:h-[46px] lg:w-auto lg:border lg:border-text lg:px-5.5" dir="auto" data-download>{% icon "download" "size-[22px] lg:size-[18px]" %}<span class="max-lg:sr-only">{% translate "Download the episode" %}</span></a>
+  </div>
+  <div class="player-message" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">{% include "components/player_status.html" %}</div>
+</div>
+<script src="{% static 'js/audio-player.js' %}" defer></script>

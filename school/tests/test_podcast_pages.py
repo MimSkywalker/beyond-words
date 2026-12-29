@@ -8,7 +8,7 @@ from core.models import SiteSettings
 from core.tests.test_sitemap_and_robots import read_sitemap
 from tests.utils import fa
 
-from .factories import EpisodeFactory, FAQFactory, LessonFactory, TopicFactory
+from .factories import EpisodeFactory, FAQFactory, LessonFactory, TopicFactory, image_file
 
 pytestmark = pytest.mark.django_db
 
@@ -157,7 +157,7 @@ def test_empty_parts_are_left_out(client):
     ]
     assert not [title for title in titles if fa(title) in page]
     # Without other platforms there is only the feed.
-    links = re.search(r"<ul data-platforms>.*?</ul>", page, re.DOTALL)[0]
+    links = re.search(r"<ul [^>]*data-platforms>.*?</ul>", page, re.DOTALL)[0]
     assert re.findall(r'href="([^"]+)"', links) == ["/podcast/feed.xml"]
     assert fa("Share") in page
 
@@ -194,7 +194,7 @@ def test_school_page_shows_the_three_newest_episodes(client):
         response = client.get(path)
         page = response.content.decode()
         assert list(response.context["episodes"]) == episodes[:3]
-        assert page.count("data-episode>") == 3
+        assert page.count('<article class="player') == 3
         assert intro in page
         assert 'href="/fa/school/podcast/"' in page
     # Another topic or page of the lessons does not change the podcast.
@@ -236,3 +236,38 @@ def test_text_can_link_to_an_episode():
     EpisodeFactory(title_fa="زبان چیست؟", slug="what-is-language")
     lesson = LessonFactory(body_md_fa="[[زبان چیست؟]]")
     assert 'href="/fa/school/podcast/what-is-language/"' in lesson.body_html_fa
+
+
+def test_text_of_an_episode_can_link_to_a_lesson_and_another_episode():
+    options = {"show_in_english": True, "body_md_en": "Text"}
+    LessonFactory(title_fa="سازه", title_en="Constituent", slug="constituent", translated=True)
+    EpisodeFactory(title_fa="زبان چیست؟", title_en="Language", slug="language", **options)
+    options["body_md_en"] = "[[Constituent]] [[Language|the first one]]"
+    episode = EpisodeFactory(body_md_fa="[[سازه]] [[زبان چیست؟]]", **options)
+    for language in ["fa", "en"]:
+        html = getattr(episode, f"body_html_{language}")
+        assert f'href="/{language}/school/lessons/constituent/"' in html
+        assert f'href="/{language}/school/podcast/language/"' in html
+
+
+def test_player_and_its_texts_are_in_the_language_of_the_page(client):
+    episode = EpisodeFactory(show_in_english=True, body_md_en="Text", duration=timedelta(0, 4210))
+    persian = episode_page(client, episode).content.decode()
+    english = episode_page(client, episode, "en").content.decode()
+    for page in [persian, english]:
+        # From left to right in both languages.
+        assert re.search(r'<div class="player player-full[^>]* dir="ltr"', page)
+        assert 'data-duration="4210"' in page and 'max="4210"' in page
+    assert "۱:۱۰:۱۰" in persian and "1:10:10" in english
+    for text in ["Play", "Back 15 seconds", "Playback speed", "Volume", "Position in the episode"]:
+        assert f'aria-label="{fa(text)}' in persian and f'aria-label="{text}' in english
+
+
+def test_episode_without_a_logo_shows_the_cover_of_the_podcast(client):
+    make_episodes(3)
+    page = client.get("/fa/school/podcast/").content.decode()
+    assert "data-logo" not in page and page.count("data-no-cover") == 3
+    SiteSettings(show_school=True, podcast_cover=image_file((1400, 1400))).save()
+    cover = SiteSettings.load().podcast_cover.url
+    # The band, the newest one and the two rows.
+    assert client.get("/fa/school/podcast/").content.decode().count(cover) == 4

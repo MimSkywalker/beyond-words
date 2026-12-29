@@ -17,7 +17,7 @@
     <div class="outline-none" tabindex="-1" data-live-start>{% include "components/section_title.html" with title=title only %}</div>
     <p class="shrink-0 pb-4 text-[16px] lg:text-[17px] en:text-[18px] en:lg:text-[20px]" data-count>{{ count_text }}</p>
   </div>
-  <div class="mt-7 grid gap-3" data-episodes>
+  <div class="mt-7 grid gap-3 lg:mt-8 lg:gap-4" data-episodes>
     {% for episode in episodes %}{% include "school/episode_row.html" %}{% endfor %}
   </div>
   {% include "components/pagination.html" %}
