@@ -1,4 +1,4 @@
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from io import BytesIO
 
 import factory
@@ -6,7 +6,7 @@ from django.core.files.base import ContentFile
 from PIL import Image
 
 from core.models import Author, FAQItem, Topic
-from school.models import Lesson
+from school.models import Episode, Lesson
 
 
 def default_author():
@@ -16,10 +16,10 @@ def default_author():
     )
 
 
-def image_file(size=(800, 408)):
+def image_file(size=(800, 408), file_format="PNG"):
     file = BytesIO()
-    Image.new("RGB", size, "#bec5ca").save(file, "PNG")
-    return ContentFile(file.getvalue(), name="cover.png")
+    Image.new("RGB", size, "#bec5ca").save(file, file_format)
+    return ContentFile(file.getvalue(), name=f"cover.{file_format.lower()}")
 
 
 class TopicFactory(factory.django.DjangoModelFactory):
@@ -43,6 +43,26 @@ class LessonFactory(factory.django.DjangoModelFactory):
     body_md_fa = "متن فارسی"
     status = Lesson.Status.PUBLISHED
     published_at = datetime(2026, 12, 9, 12, tzinfo=UTC)
+
+    class Params:
+        translated = factory.Trait(show_in_english=True, body_md_en="English text")
+
+
+class EpisodeFactory(factory.django.DjangoModelFactory):
+    """A published episode that is written in Persian only."""
+
+    class Meta:
+        model = Episode
+
+    number = factory.Sequence(lambda number: number + 1)
+    title_fa = factory.Sequence(lambda number: f"عنوان {number}")
+    title_en = factory.Sequence(lambda number: f"Episode title {number}")
+    body_md_fa = "متن فارسی"
+    audio_url = factory.Sequence(lambda number: f"https://audio.example.com/{number}.mp3")
+    duration = timedelta(minutes=24, seconds=10)
+    file_size = 23_200_000
+    status = Episode.Status.PUBLISHED
+    published_at = datetime(2026, 12, 7, 12, tzinfo=UTC)
 
     class Params:
         translated = factory.Trait(show_in_english=True, body_md_en="English text")

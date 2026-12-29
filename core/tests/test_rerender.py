@@ -133,9 +133,9 @@ def test_deleting_selected_items_removes_the_links_to_them(send, target, reader)
 
 def test_section_flag_updates_the_links(send, target, reader):
     url = reverse("admin:core_sitesettings_change", args=[1])
-    send(url, {"show_resume": "on"})
+    send(url, {"show_resume": "on", "podcast_category": "Education"})
     assert html(reader) == "<p>نحو</p>\n"
-    send(url, {"show_journal": "on"})
+    send(url, {"show_journal": "on", "podcast_category": "Education"})
     assert LINK.format("target") in html(reader)
 
 
@@ -175,7 +175,10 @@ def runs(monkeypatch):
 
 def test_changes_that_no_link_can_show_start_nothing(send, runs, target):
     send(admin_url(target), article_data(target, summary_fa="خلاصه", body_md_fa="متن تازه"))
-    send(reverse("admin:core_sitesettings_change", args=[1]), {"show_journal": "on", "phone": "1"})
+    send(
+        reverse("admin:core_sitesettings_change", args=[1]),
+        {"show_journal": "on", "phone": "1", "podcast_category": "Education"},
+    )
     assert runs == []
     send(admin_url(target), article_data(target, title_fa="تازه"))
     assert len(runs) == 1

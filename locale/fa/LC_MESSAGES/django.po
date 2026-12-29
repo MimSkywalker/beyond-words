@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 14:16+0330\n"
+"POT-Creation-Date: 2026-12-29 09:40+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -291,6 +291,10 @@ msgid "Social links"
 msgstr "شبکه‌های اجتماعی"
 
 #: core/admin.py
+msgid "Podcast"
+msgstr "پادکست"
+
+#: core/admin.py
 msgid "Site sections"
 msgstr "بخش‌های سایت"
 
@@ -321,6 +325,14 @@ msgstr "کپی نشد"
 #: core/admin.py
 msgid "Publishing"
 msgstr "انتشار"
+
+#: core/admin.py
+msgid ""
+"Best size: a horizontal picture of 1600 by 816 pixels. The edges of a square "
+"or tall picture are cut."
+msgstr ""
+"بهترین اندازه: تصویر افقی ۱۶۰۰ در ۸۱۶ پیکسل. از تصویر مربع یا بلند، لبه‌ها "
+"بریده می‌شود."
 
 #: core/admin.py
 msgid "publication date (Jalali)"
@@ -688,6 +700,31 @@ msgid "The image “{url}” is not on this site, so it is not shown."
 msgstr "عکس «{url}» روی این سایت نیست؛ برای همین نمایش داده نمی‌شود."
 
 #: core/models.py
+msgctxt "podcast category"
+msgid "Education"
+msgstr "آموزش"
+
+#: core/models.py
+msgid "Education: courses"
+msgstr "آموزش: دوره‌ها"
+
+#: core/models.py
+msgid "Education: language learning"
+msgstr "آموزش: یادگیری زبان"
+
+#: core/models.py
+msgid "Science"
+msgstr "علم"
+
+#: core/models.py
+msgid "Science: social sciences"
+msgstr "علم: علوم اجتماعی"
+
+#: core/models.py
+msgid "Society and culture"
+msgstr "جامعه و فرهنگ"
+
+#: core/models.py
 msgid "site name"
 msgstr "نام سایت"
 
@@ -777,6 +814,61 @@ msgid "ResearchGate link"
 msgstr "لینک ریسرچ‌گیت"
 
 #: core/models.py
+msgid "podcast name"
+msgstr "نام پادکست"
+
+#: core/models.py
+msgid "If it is empty, the name of the linguistics school is used."
+msgstr "اگر خالی باشد، نام «مدرسهٔ زبان‌شناسی» به کار می‌رود."
+
+#: core/models.py
+msgid "podcast description"
+msgstr "توضیح پادکست"
+
+#: core/models.py
+msgid "One or two sentences, for the podcast page and the podcast apps."
+msgstr "یک یا دو جمله، برای صفحهٔ پادکست و برنامه‌های پادکست."
+
+#: core/models.py
+msgid "podcast cover"
+msgstr "کاور پادکست"
+
+#: core/models.py
+msgid "A square JPG or PNG image, from 1400 to 3000 pixels on each side."
+msgstr "عکس مربع با قالب JPG یا PNG؛ هر ضلع از ۱۴۰۰ تا ۳۰۰۰ پیکسل."
+
+#: core/models.py
+msgid "podcast category"
+msgstr "دستهٔ پادکست"
+
+#: core/models.py
+msgid "email of the podcast owner"
+msgstr "ایمیل صاحب پادکست"
+
+#: core/models.py
+msgid ""
+"Warning: everyone can read this address in the feed. Podcast apps send a "
+"code to it when you register the podcast. Leave it empty until an app asks "
+"for it."
+msgstr "هشدار: همه می‌توانند این نشانی را در فید ببینند. برنامه‌های پادکست هنگام ثبت پادکست یک کد به آن می‌فرستند. تا وقتی برنامه‌ای آن را نخواسته، خالی بگذارید."
+
+#: core/models.py
+msgid "podcast on Castbox"
+msgstr "پادکست در Castbox"
+
+#: core/models.py
+msgid "podcast on Telegram"
+msgstr "پادکست در تلگرام"
+
+#: core/models.py
+msgid "podcast on Apple Podcasts"
+msgstr "پادکست در Apple Podcasts"
+
+#: core/models.py
+msgid "podcast on Spotify"
+msgstr "پادکست در Spotify"
+
+#: core/models.py
 msgid "show the résumé"
 msgstr "نمایش رزومه"
 
@@ -799,6 +891,10 @@ msgstr "نمایش صفحهٔ ارتباط با من"
 #: core/models.py
 msgid "site settings"
 msgstr "تنظیمات سایت"
+
+#: core/models.py core/sections.py school/apps.py
+msgid "Linguistics School"
+msgstr "مدرسهٔ زبان‌شناسی"
 
 #: core/models.py
 msgid "created at"
@@ -1049,15 +1145,11 @@ msgstr "رزومه"
 msgid "Publications"
 msgstr "آثار علمی"
 
-#: core/sections.py school/apps.py
-msgid "Linguistics School"
-msgstr "مدرسهٔ زبان‌شناسی"
-
 #: core/sections.py
 msgid "Journal"
 msgstr "نشریه"
 
-#: core/sharing.py
+#: core/sharing.py school/platforms.py
 msgid "Telegram"
 msgstr "تلگرام"
 
@@ -1364,6 +1456,24 @@ msgstr "این فایل PDF نیست."
 msgid "This PDF file is not complete. Save it again and upload the new file."
 msgstr ""
 "این فایل PDF کامل نیست. دوباره آن را ذخیره کنید و فایل تازه را بارگذاری کنید."
+
+#: core/validators.py
+#, python-format
+msgid "The image is too small. Each side must be at least %(limit)s pixels."
+msgstr "عکس کوچک است. هر ضلع باید دست‌کم %(limit)s پیکسل باشد."
+
+#: core/validators.py
+msgid "The image must be a JPG or PNG file."
+msgstr "قالب عکس باید JPG یا PNG باشد."
+
+#: core/validators.py
+msgid "The image must be square: its width and height must be the same."
+msgstr "عکس باید مربع باشد: عرض و ارتفاع آن باید یکی باشد."
+
+#: core/validators.py
+#, python-format
+msgid "The image is too large. Each side can be at most %(limit)s pixels."
+msgstr "عکس بزرگ است. هر ضلع حداکثر می‌تواند %(limit)s پیکسل باشد."
 
 #: core/wikilinks.py
 #, python-brace-format
@@ -1703,6 +1813,18 @@ msgid ""
 "The two months do not match. Check the month and the year in both calendars."
 msgstr "این دو ماه با هم نمی‌خوانند. ماه و سال را در هر دو تقویم بررسی کنید."
 
+#: school/admin.py
+msgid ""
+"The logo is smaller than 1400 pixels. The site shows it, but podcast apps "
+"will show the podcast cover for this episode."
+msgstr "لوگو کوچک‌تر از ۱۴۰۰ پیکسل است. سایت آن را نشان می‌دهد، ولی برنامه‌های پادکست برای این قسمت کاور پادکست را نشان می‌دهند."
+
+#: school/admin.py
+msgid ""
+"The link of the audio file starts with http://. Browsers may refuse to play "
+"it, so use a link that starts with https://."
+msgstr "لینک فایل صوتی با http:// شروع می‌شود. ممکن است مرورگرها آن را پخش نکنند؛ لینکی بگذارید که با https:// شروع شود."
+
 #: school/models.py
 msgid "lesson"
 msgstr "مطلب آموزشی"
@@ -1726,6 +1848,80 @@ msgstr "فایل دانلودی"
 #: school/models.py
 msgid "files to download"
 msgstr "فایل‌های دانلودی"
+
+#: school/models.py
+msgid "episode number"
+msgstr "شمارهٔ قسمت"
+
+#: school/models.py
+msgid "link of the audio file"
+msgstr "لینک فایل صوتی"
+
+#: school/models.py
+msgid "The direct link of the MP3 file. It usually ends with .mp3."
+msgstr "لینک مستقیم فایل MP3. معمولاً به .mp3 ختم می‌شود."
+
+#: school/models.py
+msgid "duration"
+msgstr "مدت"
+
+#: school/models.py
+msgid "Hours, minutes and seconds, such as <span dir=\"ltr\">0:24:10</span>."
+msgstr "ساعت، دقیقه و ثانیه، مثل <span dir=\"ltr\">0:24:10</span>."
+
+#: school/models.py
+msgid "file size (bytes)"
+msgstr "حجم فایل (بایت)"
+
+#: school/models.py
+msgid "Podcast apps need the exact size. The button above can read it."
+msgstr "برنامه‌های پادکست حجم دقیق را لازم دارند. دکمهٔ بالا می‌تواند آن را بخواند."
+
+#: school/models.py
+msgid "episode logo"
+msgstr "لوگوی قسمت"
+
+#: school/models.py
+msgid ""
+"A square JPG or PNG image, best from 1400 to 3000 pixels on each side. If it "
+"is empty, the podcast cover is shown."
+msgstr "عکس مربع با قالب JPG یا PNG؛ بهتر است هر ضلع از ۱۴۰۰ تا ۳۰۰۰ پیکسل باشد. اگر خالی باشد، کاور پادکست نشان داده می‌شود."
+
+#: school/models.py
+msgid "episode on Castbox"
+msgstr "این قسمت در Castbox"
+
+#: school/models.py
+msgid "episode on Telegram"
+msgstr "این قسمت در تلگرام"
+
+#: school/models.py
+msgid "episode on Apple Podcasts"
+msgstr "این قسمت در Apple Podcasts"
+
+#: school/models.py
+msgid "episode on Spotify"
+msgstr "این قسمت در Spotify"
+
+#: school/models.py
+msgid "podcast episode"
+msgstr "قسمت پادکست"
+
+#: school/models.py
+msgid "podcast episodes"
+msgstr "قسمت‌های پادکست"
+
+#: school/models.py
+msgid "A published episode needs its audio file."
+msgstr "قسمت منتشرشده باید فایل صوتی داشته باشد."
+
+#: school/models.py
+msgid "The duration must be at least one second."
+msgstr "مدت باید دست‌کم یک ثانیه باشد."
+
+#: school/models.py
+msgid "Fill this in before publishing the episode."
+msgstr "پیش از انتشار قسمت، این را پر کنید."
 
 #: templates/404.html
 msgid "Page not found"
@@ -1751,7 +1947,7 @@ msgstr "از صفحهٔ اول ادامه دهید."
 msgid "Back to the homepage"
 msgstr "بازگشت به صفحهٔ اول"
 
-#: templates/404.html templates/school/lesson_list.html
+#: templates/404.html templates/school/lesson_results.html
 msgid "Lessons"
 msgstr "مطالب آموزشی"
 
@@ -2099,36 +2295,12 @@ msgstr "همهٔ مطالب %(topic)s"
 msgid "Lessons for getting to know linguistics step by step."
 msgstr "مطالب آموزشی برای آشنایی گام‌به‌گام با زبان‌شناسی."
 
-#: templates/school/lesson_list.html
+#: templates/school/lesson_results.html
 #, python-format
 msgid "%(number)s lesson"
 msgid_plural "%(number)s lessons"
 msgstr[0] "%(number)s مطلب"
 msgstr[1] "%(number)s مطلب"
-
-#: templates/school/lesson_list.html
-msgid "Topics"
-msgstr "موضوع‌ها"
-
-#: templates/school/lesson_list.html
-msgid "All"
-msgstr "همه"
-
-#: templates/school/lesson_list.html
-msgid "No lessons on this topic yet."
-msgstr "هنوز مطلبی در این موضوع منتشر نشده است."
-
-#: templates/school/lesson_list.html
-msgid "No lessons yet."
-msgstr "هنوز مطلبی منتشر نشده است."
-
-#: core/admin.py
-msgid ""
-"Best size: a horizontal picture of 1600 by 816 pixels. The edges of a square "
-"or tall picture are cut."
-msgstr ""
-"بهترین اندازه: تصویر افقی ۱۶۰۰ در ۸۱۶ پیکسل. از تصویر مربع یا بلند، لبه‌ها "
-"بریده می‌شود."
 
 #: templates/school/lesson_results.html
 #, python-format
@@ -2139,3 +2311,19 @@ msgstr "صفحهٔ %(number)s از %(total)s"
 msgctxt "between two parts of a message"
 msgid ", "
 msgstr "، "
+
+#: templates/school/lesson_results.html
+msgid "Topics"
+msgstr "موضوع‌ها"
+
+#: templates/school/lesson_results.html
+msgid "All"
+msgstr "همه"
+
+#: templates/school/lesson_results.html
+msgid "No lessons on this topic yet."
+msgstr "هنوز مطلبی در این موضوع منتشر نشده است."
+
+#: templates/school/lesson_results.html
+msgid "No lessons yet."
+msgstr "هنوز مطلبی منتشر نشده است."

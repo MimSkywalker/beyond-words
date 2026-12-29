@@ -2,11 +2,16 @@ from modeltranslation.translator import register, translator
 
 from core.translation import ContentTranslationOptions, ordered_item_options
 
-from .models import Lesson, LessonAttachment
+from .models import Episode, Lesson, LessonAttachment
 
 
 @register(Lesson)
 class LessonTranslationOptions(ContentTranslationOptions):
+    pass
+
+
+@register(Episode)
+class EpisodeTranslationOptions(ContentTranslationOptions):
     pass
 
 
