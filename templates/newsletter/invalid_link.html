@@ -1,14 +1,14 @@
 {% extends "newsletter/page.html" %}
-{% load i18n %}
+{% load i18n icons %}
 
 {% block heading %}{% translate "This link is not valid" %}{% endblock %}
 
-{% block content %}
-  <div class="card mx-auto max-w-180 px-5 py-12 text-center" data-newsletter-card>
-    <h1 class="text-[26px] font-bold en:font-semibold">{% translate "This link is not valid" %}</h1>
-    <p class="mt-4">{% translate "It may have been used before, or its time may be over. Please subscribe to the newsletter again." %}</p>
-    {% url "core:home" as url %}
-    {% translate "Back to the homepage" as text %}
-    <p class="mt-6">{% include "components/button.html" with url=url text=text only %}</p>
-  </div>
+{% block icon %}{% icon "link-2-off" "size-9 stroke-[1.75] lg:size-12" %}{% endblock %}
+
+{% block card %}
+  <h1>{% translate "This link is not valid" %}</h1>
+  <p>{% translate "It may have been used before, or its time may be over. Please subscribe to the newsletter again." %}</p>
+  {% url "core:home" as url %}
+  {% translate "Back to the homepage" as text %}
+  {% include "components/button.html" with url=url text=text only %}
 {% endblock %}

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load content i18n static %}
+{% load content i18n icons static %}
 
 {% block meta %}
   {% if site.intro %}<meta name="description" content="{{ site.intro }}">{% endif %}
@@ -9,54 +9,69 @@
   {% if episodes %}<script src="{% static 'js/audio-player.js' %}" defer></script>{% endif %}
 {% endblock %}
 
+{% block main_class %}flex-1 wrap-anywhere{% endblock %}
+
 {% block content %}
-  <div data-hero>
-    <h1 class="section-title">{% firstof site.hero_title site.display_name as title %}{{ title|orange_word }}</h1>
-    {% if site.hero_subtitle %}<p class="mt-8 text-[1.2em] leading-relaxed">{{ site.hero_subtitle }}</p>{% endif %}
-    {% if show_resume %}
-      {% url "resume:index" as resume_url %}
-      {% translate "About me" as text %}
-      <p class="mt-8">{% include "components/button.html" with url=resume_url text=text arrow=True only %}</p>
-    {% endif %}
+  <div class="hero color-band" data-hero>
+    {% include "components/hero_drawing.html" only %}
+    <div class="site-container relative w-full">
+      <h1 class="hero-title">{% firstof site.hero_title site.display_name as title %}{{ title|orange_word }}</h1>
+      {% if site.hero_subtitle %}<p class="hero-subtitle">{{ site.hero_subtitle }}</p>{% endif %}
+      <div class="hero-line"></div>
+      {% if show_resume %}
+        {% url "resume:index" as resume_url %}
+        {% translate "About me" as text %}
+        <p class="mt-6.5 lg:mt-9">{% include "components/button.html" with url=resume_url text=text arrow=True only %}</p>
+      {% endif %}
+    </div>
   </div>
 
   {% if introduction %}
-    <div class="mt-8 flex items-center gap-5" data-introduction>
-      {% if site.photo or introduction.initial %}{% include "components/author_photo.html" with author=site initial=introduction.initial classes="size-20" %}{% endif %}
-      <div>
-        {% if introduction.first_line %}<p class="font-bold">{{ introduction.first_line }}</p>{% endif %}
-        {% if introduction.second_line %}<p>{{ introduction.second_line }}</p>{% endif %}
+    <div class="border-b border-border" data-introduction>
+      <div class="site-container flex items-center gap-4 py-[27px] lg:gap-6 lg:py-6.5">
+        {% if site.photo or introduction.initial %}{% include "components/author_photo.html" with author=site initial=introduction.initial classes="size-18 text-[32px] lg:size-21 lg:text-[36px] en:text-[36px] en:lg:text-[40px]" %}{% endif %}
+        <div class="min-w-0">
+          {% if introduction.first_line %}<p class="text-pretty text-[18px] leading-7.5 font-bold lg:text-[24px] lg:leading-9 en:text-[22px] en:font-semibold en:lg:text-[27px]">{{ introduction.first_line }}</p>{% endif %}
+          {% if introduction.second_line %}<p class="text-[15px] leading-6.5 text-text/85 lg:text-[18px] lg:leading-8 en:text-[18px] en:lg:text-[20px]">{{ introduction.second_line }}</p>{% endif %}
+        </div>
       </div>
     </div>
   {% endif %}
 
-  {% if lessons %}
-    <section class="mt-14" data-lessons>
-      {% translate "Latest Lessons" as title %}
-      {% include "components/section_title.html" with title=title only %}
-      <p class="mt-4"><a href="{% url 'school:index' %}" class="underline">{% translate "View all" %}</a></p>
-      <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {% for item in lessons %}{% include "components/content_card.html" with label=item.topic.name level=3 %}{% endfor %}
-      </div>
-    </section>
-  {% endif %}
+  {# The gap between the parts stays right when one of them is missing. #}
+  <div class="site-container grid gap-12 pt-11.5 pb-10 lg:gap-16 lg:pt-15 lg:pb-11 en:lg:pt-16.5">
+    {% if lessons %}
+      <section class="min-w-0" data-lessons>
+        {% translate "Latest Lessons" as title %}
+        <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-3">
+          {% include "components/section_title.html" with title=title only %}
+          <a href="{% url 'school:index' %}" class="mt-1.5 inline-flex items-center gap-3 text-[16px] leading-7.5 decoration-orange decoration-2 underline-offset-8 hover:underline lg:mt-3.5 lg:text-[17px] en:text-[19px] en:lg:text-[21px]">{% translate "View all" %}{% icon "arrow-right" "size-4 rtl:-scale-x-100" %}</a>
+        </div>
+        <div class="mt-6.5 grid gap-5.5 md:grid-cols-2 lg:mt-8 lg:grid-cols-3 lg:gap-6 xl:gap-11">
+          {% for item in lessons %}{% include "components/content_card.html" with label=item.topic.name level=3 %}{% endfor %}
+        </div>
+      </section>
+    {% endif %}
 
-  {% if episodes %}
-    <section class="mt-14" data-podcast>
-      {% blocktranslate asvar title with name=site.podcast_title trimmed %}
-        Latest Episodes of the {{ name }} Podcast
-      {% endblocktranslate %}
-      {% include "components/section_title.html" with title=title only %}
-      <div class="mt-8 grid gap-3">
-        {% for episode in episodes %}{% include "school/episode_row.html" %}{% endfor %}
-      </div>
-    </section>
-  {% endif %}
+    {% if episodes %}
+      <section class="min-w-0" data-podcast>
+        {% blocktranslate asvar title with name=site.podcast_title trimmed %}
+          Latest Episodes of the {{ name }} Podcast
+        {% endblocktranslate %}
+        <div class="text-balance">{% include "components/section_title.html" with title=title only %}</div>
+        <div class="mt-6.5 grid gap-3 lg:mt-8 lg:gap-4">
+          {% for episode in episodes %}{% include "school/episode_row.html" with hide_date=True %}{% endfor %}
+        </div>
+      </section>
+    {% endif %}
 
-  <section class="mt-14" data-newsletter>
-    {% translate "Stay Updated" as title %}
-    {% include "components/section_title.html" with title=title only %}
-    <p class="mt-6">{% translate "Receive news of new lessons and resources by email." %}</p>
-    <div class="mt-6">{% include "newsletter/form.html" with form=newsletter_form %}</div>
-  </section>
+    <section class="min-w-0 rounded-xl border border-gray bg-gray/50 px-5 py-6 lg:flex lg:items-center lg:justify-between lg:gap-8 lg:px-9 lg:py-8" data-newsletter>
+      <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3.5 lg:gap-x-5.5">
+        {% icon "mail" "size-9 stroke-1 lg:row-span-2 lg:size-11.5" %}
+        <h2 class="text-[20px] leading-9 font-bold lg:self-end lg:text-[23px] en:text-[24px] en:font-semibold en:lg:text-[26px]">{% translate "Stay Updated" %}</h2>
+        <p class="col-span-2 mt-2 text-balance text-[16px] leading-7.5 text-text/90 lg:col-span-1 lg:mt-0 lg:self-start lg:text-[17px] en:text-[19px] en:lg:text-[20px]">{% translate "Receive news of new lessons and resources by email." %}</p>
+      </div>
+      <div class="mt-4 shrink-0 lg:mt-0">{% include "newsletter/form.html" with form=newsletter_form %}</div>
+    </section>
+  </div>
 {% endblock %}

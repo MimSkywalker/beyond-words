@@ -24,5 +24,9 @@ def validate_marked_word(text):
 def render_marked(text):
     """Return safe HTML with the marked part in <em>. Marks in a wrong place are left out."""
     if parts := split_marked(text):
-        return format_html("{}<em>{}</em>{}", *parts)
+        before, marked, after = parts
+        # The orange word stays on one line with the next word, as in the designs.
+        if after.startswith(" "):
+            after = f"\u00a0{after.lstrip(' ')}"
+        return format_html("{}<em>{}</em>{}", before, marked, after)
     return format_html("{}", text.replace(MARK, ""))

@@ -6,7 +6,9 @@ class NewsletterForm(forms.Form):
     email = forms.EmailField(
         label=_("Your email address"),
         max_length=254,
-        widget=forms.EmailInput(attrs={"autocomplete": "email", "dir": "ltr"}),
+        widget=forms.EmailInput(
+            attrs={"autocomplete": "email", "dir": "ltr", "placeholder": _("Your email address")}
+        ),
         error_messages={
             "required": _("Please enter your email address."),
             "invalid": _("This email address is not valid. Please check it."),

@@ -1,8 +1,8 @@
 {% load i18n %}
 {% comment %} The sign-up form, on the homepage and on its own page. It works without JavaScript. {% endcomment %}
-<form method="post" action="{% url 'core:newsletter' %}" class="flex flex-wrap items-end gap-4" novalidate>
+<form method="post" action="{% url 'core:newsletter' %}" class="relative flex flex-col gap-3 sm:flex-row sm:items-start lg:gap-4" novalidate>
   {% csrf_token %}
-  {% include "contact/field.html" with field=form.email only %}
+  {% include "components/field.html" with field=form.email hidden_label=True classes="flex-1 lg:w-68 xl:w-91.5" only %}
   <div class="sr-only" aria-hidden="true">{{ form.more_info.label_tag }} {{ form.more_info }}</div>
-  <button type="submit" class="button button-primary button-square">{% translate "Subscribe" %}</button>
+  <button type="submit" class="button button-primary button-square shrink-0">{% translate "Subscribe" %}</button>
 </form>

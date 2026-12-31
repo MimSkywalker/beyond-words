@@ -11,6 +11,8 @@
 @source not "../../templates/unfold";
 /* An email has its styles on its own elements. */
 @source not "../../templates/contact/email.html";
+@source not "../../templates/newsletter/email_*.html";
+@source not "../../templates/newsletter/*_email.html";
 
 /* The font paths are relative to static/css/site.css. */
 @font-face {
@@ -534,6 +536,202 @@
 
       @variant lg {
         font-size: 1.3125rem;
+      }
+    }
+  }
+
+  /*
+   * The top of the homepage. The drawing stays at the bottom, on the left in Persian and on the
+   * right in English, and what is wider than the window is cut. From "lg" everything gets
+   * smaller together with the window, so that the title never touches the tree of the drawing.
+   */
+  .hero {
+    min-height: 850px;
+    overflow: hidden;
+    /* The orange lines may pass behind the text, but the arch may not. */
+    padding-block: 42px 390px;
+    position: relative;
+
+    @variant lg {
+      align-items: center;
+      display: flex;
+      min-height: min(60.42vw, 870px);
+      padding-block: 40px 48px;
+    }
+
+    .button-outline {
+      /* The color of the band, so that the arc does not go through the text. */
+      background-color: color-mix(in srgb, var(--color-gray) 50%, var(--color-card));
+
+      &:hover {
+        background-color: color-mix(in srgb, var(--color-gray) 72%, var(--color-card));
+      }
+    }
+  }
+
+  .hero-drawing {
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    position: absolute;
+
+    svg {
+      overflow: visible;
+      width: min(100vw, 390px);
+
+      @variant lg {
+        width: min(100vw, 1440px);
+      }
+    }
+
+    @variant en {
+      transform: scaleX(-1);
+    }
+  }
+
+  .hero-title {
+    font-size: 2.875rem;
+    font-weight: 700;
+    line-height: 1.36;
+    max-width: 9em;
+    text-wrap: balance;
+
+    em {
+      color: var(--color-orange);
+      font-style: normal;
+    }
+
+    @variant lg {
+      font-size: min(5vw, 4.5rem);
+      line-height: 1.25;
+    }
+
+    @variant en {
+      font-size: 3rem;
+      font-weight: 500;
+      line-height: 1.12;
+
+      em {
+        font-style: italic;
+      }
+
+      @variant lg {
+        font-size: min(5.42vw, 4.875rem);
+        line-height: 1.12;
+      }
+    }
+  }
+
+  .hero-subtitle {
+    font-size: 1.125rem;
+    line-height: 2.125rem;
+    margin-block-start: 1.25rem;
+    max-width: 22rem;
+    text-wrap: balance;
+
+    @variant lg {
+      font-size: min(1.67vw, 1.5rem);
+      line-height: 1.75;
+      margin-block-start: 1rem;
+      max-width: 22em;
+    }
+
+    @variant en {
+      font-size: 1.375rem;
+
+      @variant lg {
+        font-size: min(1.83vw, 1.65rem);
+        line-height: 1.6;
+        margin-block-start: 1.625rem;
+        max-width: 17.5em;
+        text-wrap: wrap;
+      }
+    }
+  }
+
+  .hero-line {
+    background-color: var(--color-orange);
+    border-radius: 2px;
+    height: 4px;
+    margin-block-start: 1.25rem;
+    width: 68px;
+
+    @variant lg {
+      margin-block-start: 1.75rem;
+      width: 88px;
+    }
+  }
+
+  /* A page of the newsletter: a title, a text and one button in a card. */
+  .newsletter-card {
+    padding: 2.5rem 1.25rem;
+    position: relative;
+    text-align: center;
+    width: min(100%, 720px);
+
+    @variant lg {
+      padding: 4rem 2.5rem 3.75rem;
+    }
+
+    h1 {
+      font-size: 1.5625rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-block-start: 1.25rem;
+      text-wrap: balance;
+
+      @variant lg {
+        font-size: 2.125rem;
+        margin-block-start: 1.75rem;
+      }
+
+      @variant en {
+        font-size: 1.8125rem;
+        font-weight: 600;
+
+        @variant lg {
+          font-size: 2.375rem;
+        }
+      }
+    }
+
+    h1 + p {
+      font-size: 1.0625rem;
+      line-height: 2;
+      margin-block-start: 0.5rem;
+      max-width: 26.25rem;
+      text-wrap: balance;
+
+      @variant lg {
+        font-size: 1.1875rem;
+        line-height: 37px;
+        margin-block-start: 0.75rem;
+      }
+
+      @variant en {
+        font-size: 1.25rem;
+        line-height: 1.6;
+      }
+    }
+
+    p ~ :is(.button, form) {
+      margin-block-start: 1.5rem;
+
+      @variant lg {
+        margin-block-start: 1.75rem;
+      }
+    }
+
+    /* On a phone the drawing of the corner reaches this button. */
+    .button-outline:not(:hover) {
+      background-color: var(--color-card);
+    }
+
+    .button:not(.button-square) {
+      font-size: 1.125rem;
+      min-height: 56px;
+
+      @variant en {
+        font-size: 1.25rem;
       }
     }
   }

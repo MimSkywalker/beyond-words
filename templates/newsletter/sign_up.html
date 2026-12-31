@@ -1,18 +1,18 @@
 {% extends "newsletter/page.html" %}
-{% load i18n %}
+{% load i18n icons %}
 
 {% block heading %}{% translate "Stay Updated" %}{% endblock %}
 
-{% block content %}
-  <div class="card mx-auto max-w-180 px-5 py-12 text-center" data-newsletter-card>
-    <h1 class="text-[26px] font-bold en:font-semibold">{% translate "Stay Updated" %}</h1>
-    <p class="mt-4">{% translate "Receive news of new lessons and resources by email." %}</p>
-    <div class="mt-6 text-start">
-      {% if is_limited %}
-        {% translate "Too many tries. Please try again in an hour." as text %}
-        {% include "contact/notice.html" with text=text focus=True only %}
-      {% endif %}
-      {% include "newsletter/form.html" %}
-    </div>
+{% block icon %}{% icon "mail" "size-9 stroke-[1.75] lg:size-12" %}{% endblock %}
+
+{% block card %}
+  <h1>{% translate "Stay Updated" %}</h1>
+  <p>{% translate "Receive news of new lessons and resources by email." %}</p>
+  <div class="mt-6 w-full max-w-120 text-start">
+    {% if is_limited %}
+      {% translate "Too many tries. Please try again in an hour." as text %}
+      {% include "components/notice.html" with text=text focus=True only %}
+    {% endif %}
+    {% include "newsletter/form.html" %}
   </div>
 {% endblock %}

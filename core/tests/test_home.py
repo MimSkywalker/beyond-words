@@ -48,7 +48,7 @@ def get_titles(page, name):
 @pytest.mark.parametrize(
     ("text", "html"),
     [
-        ("a ==b c== d", "a <em>b c</em> d"),
+        ("a ==b c== d e", "a <em>b c</em>\u00a0d e"),
         ("==a==", "<em>a</em>"),
         ("plain", "plain"),
         ("<b> ==<i>==", "&lt;b&gt; <em>&lt;i&gt;</em>"),
@@ -76,7 +76,7 @@ def test_marks_in_a_wrong_place_are_an_error_in_the_panel(client, text):
 @pytest.mark.parametrize("language", ["fa", "en"])
 def test_main_sentence_has_its_orange_word_in_both_languages(read, language):
     page = read(language, hero_title_fa="زبان، ==بیش== از", hero_title_en="It is ==more== than")
-    expected = {"fa": "زبان، <em>بیش</em> از", "en": "It is <em>more</em> than"}
+    expected = {"fa": "زبان، <em>بیش</em>\u00a0از", "en": "It is <em>more</em>\u00a0than"}
     assert f">{expected[language]}</h1>" in page
 
 

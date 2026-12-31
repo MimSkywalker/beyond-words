@@ -63,6 +63,20 @@
     </div>
   </section>
 
+  <section class="mt-16 lg:mt-23" data-fields>
+    {% translate "Form fields" as fields_title %}
+    {% include "components/section_title.html" with title=fields_title level=2 only %}
+    <div class="mt-8 max-w-180">
+      {% translate "Too many tries. Please try again in an hour." as notice_text %}
+      {% include "components/notice.html" with text=notice_text only %}
+      <div class="grid items-start gap-5 md:grid-cols-2">
+        {% include "components/field.html" with field=sample_form.email optional=True only %}
+        {% include "components/field.html" with field=wrong_form.email only %}
+        {% include "components/field.html" with field=hidden_label_form.email hidden_label=True only %}
+      </div>
+    </div>
+  </section>
+
   <section class="mt-16 lg:mt-23" data-content-parts>
     {% translate "Parts of a content page" as parts_title %}
     {% include "components/section_title.html" with title=parts_title level=2 only %}

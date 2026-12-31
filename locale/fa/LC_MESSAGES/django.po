@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 09:06+0330\n"
+"POT-Creation-Date: 2026-12-31 10:18+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2458,6 +2458,10 @@ msgstr[1] "%(number)s کلمه"
 msgid "Frequently asked questions"
 msgstr "سؤال‌های متداول"
 
+#: templates/components/field.html
+msgid "(optional)"
+msgstr "(اختیاری)"
+
 #: templates/components/language_switch.html
 msgctxt "short name of a language"
 msgid "FA"
@@ -2636,10 +2640,6 @@ msgstr "باز کردن در پنل"
 msgid "If the button does not work, open this link:"
 msgstr "اگر دکمه کار نمی‌کند، این پیوند را باز کنید:"
 
-#: templates/contact/field.html
-msgid "(optional)"
-msgstr "(اختیاری)"
-
 #: templates/core/admin_order_hint.html
 msgid ""
 "To change the order, drag a row by the handle at its start, then press "
@@ -2726,6 +2726,14 @@ msgid "Title and button of a colored band"
 msgstr "عنوان و دکمهٔ نوار رنگی"
 
 #: templates/core/styleguide.html
+msgid "Form fields"
+msgstr "فیلدهای فرم"
+
+#: templates/core/styleguide.html templates/newsletter/sign_up.html
+msgid "Too many tries. Please try again in an hour."
+msgstr "تعداد تلاش‌ها بیش از حد مجاز است. لطفاً یک ساعت دیگر دوباره تلاش کنید."
+
+#: templates/core/styleguide.html
 msgid "Parts of a content page"
 msgstr "بخش‌های صفحهٔ یک مطلب"
 
@@ -2805,7 +2813,7 @@ msgstr ""
 "برای کامل شدن عضویت، روی آن پیوند بزنید. اگر ایمیل را نمی‌بینید، پوشهٔ هرزنامه "
 "را هم نگاه کنید."
 
-#: templates/newsletter/confirm.html
+#: templates/newsletter/confirm.html templates/newsletter/confirm_email.html
 msgid "One step to go"
 msgstr "یک قدم تا عضویت"
 
@@ -2816,6 +2824,10 @@ msgstr "برای تأیید عضویت در خبرنامه، دکمهٔ زیر �
 #: templates/newsletter/confirm.html templates/newsletter/confirm_email.html
 msgid "Confirm subscription"
 msgstr "تأیید عضویت"
+
+#: templates/newsletter/confirm_email.html
+msgid "To receive the newsletter, confirm your email."
+msgstr "برای دریافت خبرنامه، ایمیل‌تان را تأیید کنید."
 
 #: templates/newsletter/confirm_email.html
 #, python-format
@@ -2878,6 +2890,10 @@ msgid_plural "This newsletter goes to %(number)s subscribers."
 msgstr[0] "این خبرنامه برای %(number)s عضو فرستاده می‌شود."
 msgstr[1] "این خبرنامه برای %(number)s عضو فرستاده می‌شود."
 
+#: templates/newsletter/email_base.html
+msgid "Newsletter"
+msgstr "خبرنامه"
+
 #: templates/newsletter/form.html
 msgid "Subscribe"
 msgstr "عضویت"
@@ -2917,10 +2933,6 @@ msgstr "این ایمیل را چون عضو خبرنامهٔ %(name)s هستی�
 #: templates/newsletter/newsletter_email.txt
 msgid "View in browser"
 msgstr "دیدن در مرورگر"
-
-#: templates/newsletter/sign_up.html
-msgid "Too many tries. Please try again in an hour."
-msgstr "تعداد تلاش‌ها بیش از حد مجاز است. لطفاً یک ساعت دیگر دوباره تلاش کنید."
 
 #: templates/newsletter/unsubscribe.html
 msgid "Unsubscribe from the newsletter"

@@ -1,13 +1,13 @@
 {% extends "newsletter/page.html" %}
-{% load i18n %}
+{% load i18n icons %}
 
 {% block heading %}{% translate "Unsubscribe from the newsletter" %}{% endblock %}
 
-{% block content %}
-  <div class="card mx-auto max-w-180 px-5 py-12 text-center" data-newsletter-card>
-    <h1 class="text-[26px] font-bold en:font-semibold">{% translate "Unsubscribe from the newsletter" %}</h1>
-    <p class="mt-4">{% translate "Press the button to stop receiving the newsletter." %}</p>
-    {# No CSRF token: mail services send this request themselves, see UnsubscribeView. #}
-    <form method="post" class="mt-6"><button type="submit" class="button button-primary button-square">{% translate "Unsubscribe" %}</button></form>
-  </div>
+{% block icon %}{% icon "mail-x" "size-9 stroke-[1.75] lg:size-12" %}{% endblock %}
+
+{% block card %}
+  <h1>{% translate "Unsubscribe from the newsletter" %}</h1>
+  <p>{% translate "Press the button to stop receiving the newsletter." %}</p>
+  {# No CSRF token: mail services send this request themselves, see UnsubscribeView. #}
+  <form method="post"><button type="submit" class="button button-primary button-square">{% translate "Unsubscribe" %}</button></form>
 {% endblock %}

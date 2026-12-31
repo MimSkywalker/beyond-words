@@ -1,7 +1,24 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% comment %} The base of every page of the newsletter: one card, and nothing for search engines. {% endcomment %}
+{% comment %}
+  The base of every page of the newsletter: one card in the middle, and nothing for search engines.
+  A page fills in "heading" for the browser tab, "icon" and "card".
+{% endcomment %}
 
 {% block title %}{% block heading %}{% endblock %} | {{ site.display_name }}{% endblock %}
 
 {% block meta %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block main_class %}site-container flex w-full flex-1 items-center justify-center py-10 wrap-anywhere lg:pt-22 lg:pb-24{% endblock %}
+
+{% block content %}
+  <div class="card newsletter-card" data-newsletter-card>
+    {# The drawings are for a left-to-right page, and Persian mirrors them. #}
+    <svg class="absolute start-0 top-0 w-24 overflow-visible rtl:-scale-x-100 lg:w-37.5" viewBox="0 0 150 150" aria-hidden="true"><circle cx="20" cy="18" r="130" class="fill-none stroke-orange" stroke-width="1.5" vector-effect="non-scaling-stroke" /></svg>
+    <svg class="absolute end-0 bottom-0 w-24 rtl:-scale-x-100 lg:w-37.5" viewBox="0 0 150 150" aria-hidden="true"><circle cx="150" cy="150" r="150" class="fill-peach/60" /><circle cx="150" cy="150" r="76" class="fill-gray/80" /></svg>
+    <div class="relative flex flex-col items-center">
+      <span class="flex size-20 items-center justify-center rounded-full bg-peach lg:size-26">{% block icon %}{% endblock %}</span>
+      {% block card %}{% endblock %}
+    </div>
+  </div>
+{% endblock %}

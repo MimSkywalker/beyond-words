@@ -12,6 +12,7 @@ from .editor import MarkdownEditorWidget
 from .faq import faq_json_ld
 from .finder import SiteFinder
 from .markdown import render_markdown
+from .newsletter.forms import NewsletterForm
 from .sharing import share_links
 
 SAMPLES = settings.BASE_DIR / "core/demo_data"
@@ -44,6 +45,9 @@ class StyleguideView(TemplateView):
             questions=questions,
             faq_json_ld=faq_json_ld(questions),
             page_obj=Paginator(range(3), 1).page(1),
+            sample_form=NewsletterForm(auto_id="sample_%s"),
+            wrong_form=NewsletterForm({"email": "name@"}, auto_id="wrong_%s"),
+            hidden_label_form=NewsletterForm(auto_id="hidden_label_%s"),
             share_url=address,
             share_links=share_links(address, "Styleguide"),
             login_url=f"{reverse('admin:login')}?next={self.request.path}",
