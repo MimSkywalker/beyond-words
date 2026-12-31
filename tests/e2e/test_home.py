@@ -80,7 +80,9 @@ def test_main_sentence(open_home, language):
     expect(parts[2]).to_have_css("background-color", ORANGE)
 
 
-@pytest.mark.parametrize("width", [320, 390, 768, 1024, 1440, 1920])
+@pytest.mark.parametrize(
+    "width", [320, 390, 430, 600, 640, 700, 764, 768, 820, 912, 1023, 1024, 1440, 1920]
+)
 @LANGUAGES
 def test_drawing_and_text_at_every_width(open_home, language, width):
     page = open_home(language, width)
@@ -89,13 +91,13 @@ def test_drawing_and_text_at_every_width(open_home, language, width):
     drawing = page.locator("[data-hero-drawing]")
     expect(drawing).to_have_attribute("aria-hidden", "true")
     large, small = drawing.locator("[data-size=large]"), drawing.locator("[data-size=small]")
-    is_large = width >= 1024
+    is_large = width >= 640
     expect(large).to_be_visible(visible=is_large)
     expect(small).to_be_visible(visible=not is_large)
     if not is_large:
         assert hero["height"] == 850
-    elif width >= 1440:
-        assert hero["height"] == 870
+    else:
+        assert hero["height"] == pytest.approx(min(width * 870 / 1440, 870), abs=2)
     # At the bottom: on the left in Persian, and mirrored on the right in English.
     box = (large if is_large else small).bounding_box()
     assert bottom(box) == pytest.approx(bottom(hero), abs=1)
@@ -118,12 +120,13 @@ def test_drawing_and_text_at_every_width(open_home, language, width):
             }"""
         )
         if is_large:
-            tree = 697 * scale
+            tree = 697 * scale + 8
             assert text["left"] > tree if language == "fa" else text["right"] < width - tree
         else:
             assert text["bottom"] < bottom(hero) - 700 * scale
+    assert get_distance_to_arc(page) > 10
     title = page.locator("h1").bounding_box()
-    edge = (width - side) / 2 + (74 if width >= 1280 else 40 if is_large else 20)
+    edge = (width - side) / 2 + (74 if width >= 1280 else 40 if width >= 1024 else 20)
     start = width - title["x"] - title["width"] if language == "fa" else title["x"]
     assert start == pytest.approx(edge, abs=1)
 
@@ -138,6 +141,45 @@ def test_no_piece_of_the_arc_is_left_in_the_corner(open_home, language, width):
     assert corner.getcolors() == [(1600, corner.getpixel((0, 0)))]
     # The end of the arc is there when the whole arc fits, so that it never stops in the middle.
     expect(page.locator(".hero-arc-end")).to_be_visible(visible=width == 1920)
+
+
+def get_distance_to_arc(page):
+    """Return the space between the short line under the subtitle and the long arc."""
+    return page.evaluate(
+        """() => {
+            const visible = (element) => element.getClientRects().length > 0;
+            const arc = [...document.querySelectorAll(".hero-arc")].find(visible);
+            const matrix = arc.getScreenCTM();
+            const center = new DOMPoint(980, 298).matrixTransform(matrix);
+            const radius = 546 * Math.abs(matrix.a);
+            const line = document.querySelector(".hero-line");
+            const {left, right, top, bottom} = line.getBoundingClientRect();
+            const distances = [];
+            for (let x = left; x <= right; x += 1) {
+                for (const y of [top, bottom]) {
+                    distances.push(Math.abs(Math.hypot(x - center.x, y - center.y) - radius));
+                }
+            }
+            return Math.min(...distances);
+        }"""
+    )
+
+
+@pytest.mark.parametrize("width", [600, 640, 700, 768, 1023])
+@LANGUAGES
+def test_cards_and_newsletter_on_a_tablet(open_home, language, width):
+    page = open_home(language, width)
+    tops = {card.bounding_box()["y"] for card in page.locator("[data-lessons] article").all()}
+    assert len(tops) == (1 if width >= 640 else 3)
+    # Nothing comes out of its card.
+    assert page.evaluate(
+        """() => [...document.querySelectorAll("[data-lessons] article, [data-newsletter]")]
+            .every((box) => box.scrollWidth <= box.clientWidth)"""
+    )
+    title = page.locator("[data-newsletter] h2").bounding_box()
+    form = page.locator("[data-newsletter] form").bounding_box()
+    is_one_row = form["y"] < bottom(title) and title["y"] < bottom(form)
+    assert is_one_row == (width >= 700)
 
 
 @LANGUAGES

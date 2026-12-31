@@ -47,7 +47,7 @@
           {% include "components/section_title.html" with title=title only %}
           <a href="{% url 'school:index' %}" class="mt-1.5 inline-flex items-center gap-3 text-[16px] leading-7.5 decoration-orange decoration-2 underline-offset-8 hover:underline lg:mt-3.5 lg:text-[17px] en:text-[19px] en:lg:text-[21px]">{% translate "View all" %}{% icon "arrow-right" "size-4 rtl:-scale-x-100" %}</a>
         </div>
-        <div class="mt-6.5 grid gap-5.5 md:grid-cols-2 lg:mt-8 lg:grid-cols-3 lg:gap-6 xl:gap-11">
+        <div class="mt-6.5 grid gap-5.5 sm:grid-cols-3 sm:gap-4 sm:max-lg:[&_article>div]:px-4 lg:mt-8 lg:gap-6 xl:gap-11">
           {% for item in lessons %}{% include "components/content_card.html" with label=item.topic.name level=3 %}{% endfor %}
         </div>
       </section>
@@ -65,13 +65,13 @@
       </section>
     {% endif %}
 
-    <section class="min-w-0 rounded-xl border border-gray bg-gray/50 px-5 py-6 lg:flex lg:items-center lg:justify-between lg:gap-8 lg:px-9 lg:py-8" data-newsletter>
+    <section class="min-w-0 rounded-xl border border-gray bg-gray/50 px-5 py-6 min-[700px]:flex min-[700px]:items-center min-[700px]:justify-between min-[700px]:gap-6 lg:gap-8 lg:px-9 lg:py-8" data-newsletter>
       <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3.5 lg:gap-x-5.5">
         {% icon "mail" "size-9 stroke-1 lg:row-span-2 lg:size-11.5" %}
         <h2 class="text-[20px] leading-9 font-bold lg:self-end lg:text-[23px] en:text-[24px] en:font-semibold en:lg:text-[26px]">{% translate "Stay Updated" %}</h2>
         <p class="col-span-2 mt-2 text-balance text-[16px] leading-7.5 text-text/90 lg:col-span-1 lg:mt-0 lg:self-start lg:text-[17px] en:text-[19px] en:lg:text-[20px]">{% translate "Receive news of new lessons and resources by email." %}</p>
       </div>
-      <div class="mt-4 shrink-0 lg:mt-0">{% include "newsletter/form.html" with form=newsletter_form %}</div>
+      <div class="mt-4 shrink-0 min-[700px]:mt-0">{% include "newsletter/form.html" with form=newsletter_form %}</div>
     </section>
   </div>
 {% endblock %}

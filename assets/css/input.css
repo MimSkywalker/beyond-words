@@ -542,8 +542,8 @@
 
   /*
    * The top of the homepage. The drawing stays at the bottom, on the left in Persian and on the
-   * right in English, and what is wider than the window is cut. From "lg" everything gets
-   * smaller together with the window, so that the title never touches the tree of the drawing.
+   * right in English, and what is wider than the window is cut. From "sm" the text is beside the
+   * drawing, and everything gets smaller together with the window, so that the title never touches the tree of the drawing.
    */
   .hero {
     min-height: 850px;
@@ -552,10 +552,17 @@
     padding-block: 42px 390px;
     position: relative;
 
-    @variant lg {
+    /* What is left beside the tree of the drawing, which ends at 697 of its 1440 pixels. */
+    --hero-text: calc(100vw * 743 / 1440 - 2.75rem);
+
+    @variant sm {
       align-items: center;
       display: flex;
       min-height: min(60.42vw, 870px);
+      padding-block: 32px 40px;
+    }
+
+    @variant lg {
       padding-block: 40px 48px;
     }
 
@@ -578,9 +585,15 @@
       overflow: visible;
       width: min(100vw, 390px);
 
-      @variant lg {
+      @variant sm {
         width: min(100vw, 1440px);
       }
+    }
+
+    /* On a wide phone the long arc moves with the edge of the window. So it is always at the same
+       distance from the text, and never touches the short line. */
+    circle.hero-arc {
+      translate: calc(max(0px, 100vw - 390px) * 760 / 390);
     }
 
     @variant en {
@@ -607,8 +620,8 @@
       font-style: normal;
     }
 
-    @variant lg {
-      font-size: min(5vw, 4.5rem);
+    @variant sm {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
       line-height: 1.25;
     }
 
@@ -621,8 +634,8 @@
         font-style: italic;
       }
 
-      @variant lg {
-        font-size: min(5.42vw, 4.875rem);
+      @variant sm {
+        font-size: clamp(2.5rem, 5.42vw, 4.875rem);
         line-height: 1.12;
       }
     }
@@ -635,21 +648,25 @@
     max-width: 22rem;
     text-wrap: balance;
 
-    @variant lg {
-      font-size: min(1.67vw, 1.5rem);
+    @variant sm {
+      font-size: clamp(1.0625rem, 1.67vw, 1.5rem);
       line-height: 1.75;
       margin-block-start: 1rem;
-      max-width: 22em;
+      max-width: min(22em, var(--hero-text));
     }
 
     @variant en {
       font-size: 1.375rem;
 
-      @variant lg {
-        font-size: min(1.83vw, 1.65rem);
+      @variant sm {
+        font-size: clamp(1.1875rem, 1.83vw, 1.65rem);
         line-height: 1.6;
+        margin-block-start: 1rem;
+        max-width: min(17.5em, var(--hero-text));
+      }
+
+      @variant lg {
         margin-block-start: 1.625rem;
-        max-width: 17.5em;
         text-wrap: wrap;
       }
     }
