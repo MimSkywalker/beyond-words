@@ -195,17 +195,27 @@ def test_podcast(watched_page, live_server, width, name, path, language):
     check_snapshot(page.locator("main"), f"{name}-{language}-{width}")
 
 
-@pytest.mark.usefixtures("demo_school")
-@pytest.mark.parametrize("language", ["fa", "en"])
-def test_home(watched_page, live_server, width, language):
+def check_home(page, live_server, language, width):
     remove_photo()
-    page = watched_page
     page.goto(f"{live_server.url}/{language}/", wait_until="networkidle")
     for image in page.locator("main img").all():
         image.scroll_into_view_if_needed()
         expect(image).not_to_have_js_property("naturalWidth", 0)
     page.evaluate("scrollTo(0, 0)")
     check_snapshot(page.locator("main"), f"home-{language}-{width}")
+
+
+@pytest.mark.usefixtures("demo_school")
+@pytest.mark.parametrize("language", ["fa", "en"])
+def test_home(watched_page, live_server, width, language):
+    check_home(watched_page, live_server, language, width)
+
+
+@pytest.mark.usefixtures("demo_school")
+@pytest.mark.parametrize("language", ["fa", "en"])
+def test_home_on_a_tablet(watched_page, live_server, language):
+    watched_page.set_viewport_size({"width": 768, "height": 1024})
+    check_home(watched_page, live_server, language, 768)
 
 
 @pytest.mark.parametrize("language", ["fa", "en"])
