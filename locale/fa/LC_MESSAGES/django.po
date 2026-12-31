@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 11:17+0330\n"
+"POT-Creation-Date: 2026-12-31 10:18+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -61,7 +61,8 @@ msgstr "تلفن فرستنده"
 msgid "received at"
 msgstr "زمان دریافت"
 
-#: contact/admin.py contact/models.py core/models.py
+#: contact/admin.py contact/models.py core/models.py core/newsletter/admin.py
+#: core/newsletter/export.py
 msgid "status"
 msgstr "وضعیت"
 
@@ -86,7 +87,7 @@ msgstr "موضوع پیام"
 msgid "Please select a subject."
 msgstr "موضوع پیام را انتخاب کنید."
 
-#: contact/forms.py
+#: contact/forms.py core/newsletter/forms.py
 msgid "Leave this field empty"
 msgstr "این فیلد را خالی بگذارید"
 
@@ -110,11 +111,11 @@ msgstr "متن پیام"
 msgid "Please enter your name."
 msgstr "نام خود را بنویسید."
 
-#: contact/forms.py
+#: contact/forms.py core/newsletter/forms.py
 msgid "Please enter your email address."
 msgstr "نشانی ایمیل خود را بنویسید."
 
-#: contact/forms.py
+#: contact/forms.py core/newsletter/forms.py
 msgid "This email address is not valid. Please check it."
 msgstr "نشانی ایمیل درست نیست؛ آن را بررسی کنید."
 
@@ -283,6 +284,15 @@ msgid "Homepage"
 msgstr "صفحهٔ اول"
 
 #: core/admin.py
+msgid ""
+"The two lines about you on the homepage come from your profile: open "
+"“authors” in the menu, choose your name, and change the name, the short role "
+"and the field of study."
+msgstr ""
+"دو خط معرفی شما در صفحهٔ اول از پروفایل‌تان می‌آید: در منو «نویسنده‌ها» را باز "
+"کنید، نام خود را انتخاب کنید و نام، نقش کوتاه و رشته و مقطع را تغییر دهید."
+
+#: core/admin.py
 msgid "Contact details"
 msgstr "اطلاعات تماس"
 
@@ -290,8 +300,9 @@ msgstr "اطلاعات تماس"
 msgid "Social links"
 msgstr "شبکه‌های اجتماعی"
 
-#: core/admin.py templates/school/episode_detail.html
-#: templates/school/podcast.html
+#: core/admin.py templates/newsletter/newsletter_email.html
+#: templates/newsletter/newsletter_email.txt
+#: templates/school/episode_detail.html templates/school/podcast.html
 msgid "Podcast"
 msgstr "پادکست"
 
@@ -353,8 +364,8 @@ msgstr "نشانی یک مطلب منتشرشده عوض شد. لینک‌های
 msgid "The English page shows this item when these are filled in: %s"
 msgstr "این مورد وقتی در صفحهٔ انگلیسی می‌آید که این‌ها پر شده باشند: %s"
 
-#: core/admin.py core/formatting.py resume/demo_data/resume_pdf.html
-#: templates/resume/resume.html
+#: core/admin.py core/formatting.py core/home.py core/newsletter/admin.py
+#: resume/demo_data/resume_pdf.html templates/resume/resume.html
 msgid ", "
 msgstr "، "
 
@@ -546,6 +557,12 @@ msgstr "%(size)s کیلوبایت"
 #, python-format
 msgid "%(size)s MB"
 msgstr "%(size)s مگابایت"
+
+#: core/hero.py
+msgid "Put == once before and once after the orange word, such as ==word==."
+msgstr ""
+"علامت == را یک بار پیش از واژهٔ نارنجی و یک بار پس از آن بگذارید، مانند "
+"==واژه==."
 
 #: core/markdown/callouts.py
 msgctxt "callout"
@@ -752,12 +769,31 @@ msgid "short introduction"
 msgstr "معرفی کوتاه"
 
 #: core/models.py
+msgid ""
+"Only for search engines: they can show it under the address of the site. "
+"Visitors do not see it on the homepage."
+msgstr ""
+"فقط برای موتورهای جستجو: می‌توانند آن را زیر نشانی سایت نشان دهند. "
+"بازدیدکننده‌ها آن را در صفحهٔ اول نمی‌بینند."
+
+#: core/models.py
 msgid "photo"
 msgstr "عکس"
 
 #: core/models.py
+msgid "Shown on the homepage and in the résumé."
+msgstr "در صفحهٔ اول و رزومه نشان داده می‌شود."
+
+#: core/models.py
 msgid "homepage main sentence"
 msgstr "جملهٔ اصلی صفحهٔ اول"
+
+#: core/models.py
+msgid ""
+"To make one word orange, write two equal signs on each side of it, such as "
+"<span dir=\"ltr\">==word==</span>."
+msgstr ""
+"برای نارنجی شدن یک واژه، دو علامت مساوی در هر طرف آن بنویسید، مانند ==واژه==."
 
 #: core/models.py
 msgid "homepage second sentence"
@@ -880,6 +916,16 @@ msgstr "پادکست در Apple Podcasts"
 #: core/models.py
 msgid "podcast on Spotify"
 msgstr "پادکست در Spotify"
+
+#: core/models.py
+msgid "show the podcast on the homepage"
+msgstr "نمایش پادکست در صفحهٔ اول"
+
+#: core/models.py
+msgid ""
+"Only for the homepage. The podcast pages, the menu and the feed do not "
+"change."
+msgstr "فقط برای صفحهٔ اول. صفحه‌های پادکست، منو و فید تغییری نمی‌کنند."
 
 #: core/models.py
 msgid "show the résumé"
@@ -1084,10 +1130,15 @@ msgid "field of study and degree"
 msgstr "رشته و مقطع"
 
 #: core/models.py
+msgid ""
+"In your own profile, this is also the second line about you on the homepage."
+msgstr "در پروفایل خودتان، این متن خط دوم معرفی شما در صفحهٔ اول هم هست."
+
+#: core/models.py
 msgid "university or workplace"
 msgstr "دانشگاه یا محل کار"
 
-#: core/models.py
+#: core/models.py core/newsletter/admin.py core/newsletter/export.py
 msgid "email"
 msgstr "ایمیل"
 
@@ -1134,6 +1185,286 @@ msgstr "کار انجام‌شده"
 #: core/models.py
 msgid "finished tasks"
 msgstr "کارهای انجام‌شده"
+
+#: core/models.py
+msgid "use of a form"
+msgstr "استفاده از فرم"
+
+#: core/models.py
+msgid "uses of forms"
+msgstr "استفاده از فرم‌ها"
+
+#: core/models.py
+msgid "Not confirmed"
+msgstr "تأییدنشده"
+
+#: core/models.py
+msgid "Confirmed"
+msgstr "تأییدشده"
+
+#: core/models.py
+msgid "Unsubscribed"
+msgstr "لغوشده"
+
+#: core/models.py core/newsletter/export.py templates/newsletter/dialog.html
+msgid "newsletter language"
+msgstr "زبان خبرنامه"
+
+#: core/models.py core/newsletter/admin.py core/newsletter/export.py
+msgid "signed up at"
+msgstr "زمان عضویت"
+
+#: core/models.py core/newsletter/admin.py core/newsletter/export.py
+msgid "confirmed at"
+msgstr "زمان تأیید"
+
+#: core/models.py core/newsletter/admin.py core/newsletter/export.py
+msgid "unsubscribed at"
+msgstr "زمان لغو"
+
+#: core/models.py
+msgid "newsletter subscriber"
+msgstr "عضو خبرنامه"
+
+#: core/models.py
+msgid "newsletter subscribers"
+msgstr "عضوهای خبرنامه"
+
+#: core/models.py
+msgid "Being sent"
+msgstr "در حال ارسال"
+
+#: core/models.py
+msgctxt "newsletter"
+msgid "Sent"
+msgstr "ارسال‌شده"
+
+#: core/models.py
+msgid "language"
+msgstr "زبان"
+
+#: core/models.py
+msgid "Only the subscribers of this language get it."
+msgstr "فقط عضوهای همین زبان آن را دریافت می‌کنند."
+
+#: core/models.py
+msgid "email subject"
+msgstr "موضوع ایمیل"
+
+#: core/models.py
+msgid "short summary"
+msgstr "خلاصهٔ کوتاه"
+
+#: core/models.py
+msgid "One sentence under the title. You can leave it empty."
+msgstr "یک جمله زیر عنوان. می‌توانید آن را خالی بگذارید."
+
+#: core/models.py
+msgid ""
+"You can use Markdown for paragraphs, headings, bold text, lists and links. "
+"Mail programs do not show pictures in the text, formulas and diagrams."
+msgstr ""
+"می‌توانید از Markdown برای پاراگراف، تیتر، متن پررنگ، فهرست و پیوند استفاده "
+"کنید. برنامه‌های ایمیل عکسِ داخل متن، فرمول و نمودار را نشان نمی‌دهند."
+
+#: core/models.py school/models.py
+msgid "lessons"
+msgstr "مطالب آموزشی"
+
+#: core/models.py school/models.py
+msgid "podcast episodes"
+msgstr "قسمت‌های پادکست"
+
+#: core/models.py core/newsletter/admin.py
+msgid "sending started at"
+msgstr "آغاز ارسال"
+
+#: core/models.py core/newsletter/admin.py
+msgid "sending finished at"
+msgstr "پایان ارسال"
+
+#: core/models.py
+msgid "newsletter"
+msgstr "خبرنامه"
+
+#: core/models.py
+msgid "newsletters"
+msgstr "خبرنامه‌ها"
+
+#: core/models.py
+msgid "Waiting"
+msgstr "در انتظار"
+
+#: core/models.py
+msgid "Leaving now"
+msgstr "در حال فرستادن"
+
+#: core/models.py
+msgctxt "email"
+msgid "Sent"
+msgstr "ارسال‌شده"
+
+#: core/models.py
+msgid "Failed"
+msgstr "ناموفق"
+
+#: core/models.py
+msgid "Not certain"
+msgstr "نامعلوم"
+
+#: core/models.py
+msgid "Left out (unsubscribed)"
+msgstr "کنار گذاشته‌شده (لغو عضویت)"
+
+#: core/models.py
+msgid "sent email"
+msgstr "ایمیل فرستاده‌شده"
+
+#: core/models.py
+msgid "sent emails"
+msgstr "ایمیل‌های فرستاده‌شده"
+
+#: core/newsletter/admin.py
+msgid "This newsletter was already sent, so nothing was sent now."
+msgstr "این خبرنامه پیش‌تر ارسال شده است و اکنون چیزی فرستاده نشد."
+
+#: core/newsletter/admin.py templates/newsletter/dialog.html
+msgid "Nothing was sent: this language has no confirmed subscriber."
+msgstr "چیزی فرستاده نشد: این زبان هیچ عضو تأییدشده‌ای ندارد."
+
+#: core/newsletter/admin.py
+msgid "Nothing was sent. Readers cannot open these items:"
+msgstr "چیزی فرستاده نشد. خواننده‌ها نمی‌توانند این موردها را باز کنند:"
+
+#: core/newsletter/admin.py
+msgid "Download the list (CSV)"
+msgstr "دانلود فهرست (CSV)"
+
+#: core/newsletter/admin.py
+#, python-format
+msgid "These are not in the English section: %s"
+msgstr "این موردها در بخش انگلیسی نیستند: %s"
+
+#: core/newsletter/admin.py
+msgid "Sending"
+msgstr "ارسال"
+
+#: core/newsletter/admin.py
+msgid "Send a test to myself"
+msgstr "ارسال آزمایشی به خودم"
+
+#: core/newsletter/admin.py
+msgid "The last saved version is sent. Save your changes first."
+msgstr "آخرین نسخهٔ ذخیره‌شده فرستاده می‌شود. نخست تغییرها را ذخیره کنید."
+
+#: core/newsletter/admin.py
+msgid "Send"
+msgstr "ارسال"
+
+#: core/newsletter/admin.py templates/newsletter/dialog.html
+msgid "Write your email in your user account first. Nothing was sent."
+msgstr "نخست ایمیل خود را در حساب کاربری‌تان بنویسید. چیزی فرستاده نشد."
+
+#: core/newsletter/admin.py
+#, python-format
+msgid "The test was not sent, because of a problem with the mail server (%s)."
+msgstr "ایمیل آزمایشی به دلیل مشکلی در سرور ایمیل فرستاده نشد (%s)."
+
+#: core/newsletter/admin.py
+#, python-format
+msgid "The test was sent to %s."
+msgstr "ایمیل آزمایشی به %s فرستاده شد."
+
+#: core/newsletter/admin.py
+msgid "Send to all"
+msgstr "ارسال به همه"
+
+#: core/newsletter/admin.py
+msgid ""
+"The last saved version is sent. After this, the newsletter cannot be "
+"changed, stopped or sent again."
+msgstr ""
+"آخرین نسخهٔ ذخیره‌شده فرستاده می‌شود. پس از این، خبرنامه را نمی‌توان تغییر داد، "
+"متوقف کرد یا دوباره فرستاد."
+
+#: core/newsletter/admin.py
+#, python-format
+msgid "The newsletter is in the queue for %(count)s subscriber."
+msgid_plural "The newsletter is in the queue for %(count)s subscribers."
+msgstr[0] "خبرنامه برای %(count)s عضو در صف ارسال است."
+msgstr[1] "خبرنامه برای %(count)s عضو در صف ارسال است."
+
+#: core/newsletter/admin.py
+msgid "Try the failed ones again"
+msgstr "تلاش دوباره برای ناموفق‌ها"
+
+#: core/newsletter/admin.py
+msgid ""
+"Only the failed emails go back to the queue. People who unsubscribed are "
+"left out. An address that was refused less than an hour ago waits until the "
+"hour is over."
+msgstr ""
+"فقط ایمیل‌های ناموفق به صف برمی‌گردند. کسانی که عضویت را لغو کرده‌اند کنار "
+"گذاشته می‌شوند. نشانی‌ای که کمتر از یک ساعت پیش رد شده، تا پایان آن ساعت منتظر "
+"می‌ماند."
+
+#: core/newsletter/admin.py
+msgid "Try again"
+msgstr "تلاش دوباره"
+
+#: core/newsletter/admin.py
+#, python-format
+msgid "%(count)s email is in the queue again."
+msgid_plural "%(count)s emails are in the queue again."
+msgstr[0] "%(count)s ایمیل دوباره در صف است."
+msgstr[1] "%(count)s ایمیل دوباره در صف است."
+
+#: core/newsletter/admin.py
+msgid "emails"
+msgstr "ایمیل‌ها"
+
+#: core/newsletter/admin.py
+msgid "in the browser"
+msgstr "در مرورگر"
+
+#: core/newsletter/admin.py
+msgid "See the newsletter"
+msgstr "دیدن خبرنامه"
+
+#: core/newsletter/emails.py
+msgid "Confirm your subscription"
+msgstr "یک قدم تا عضویت"
+
+#: core/newsletter/emails.py
+msgid "You are already subscribed"
+msgstr "شما از پیش عضو خبرنامه هستید"
+
+#: core/newsletter/emails.py
+#, python-format
+msgid "Test: %(subject)s"
+msgstr "آزمایشی: %(subject)s"
+
+#: core/newsletter/forms.py
+msgid "Your email address"
+msgstr "نشانی ایمیل شما"
+
+#: core/newsletter/items.py
+msgid "the linguistics school is turned off"
+msgstr "مدرسهٔ زبان‌شناسی خاموش است"
+
+#: core/newsletter/items.py
+msgid "it is not published"
+msgstr "منتشر نشده است"
+
+#: core/newsletter/items.py
+msgid "it is not in the English section"
+msgstr "در بخش انگلیسی نیست"
+
+#: core/newsletter/text.py
+msgid ""
+"Pictures, tables, formulas, diagrams and boxes in the text do not work in an "
+"email."
+msgstr "عکس، جدول، فرمول، نمودار و کادر در متنِ ایمیل کار نمی‌کنند."
 
 #: core/rerender.py
 msgid ""
@@ -1920,10 +2251,6 @@ msgid "lesson"
 msgstr "مطلب آموزشی"
 
 #: school/models.py
-msgid "lessons"
-msgstr "مطالب آموزشی"
-
-#: school/models.py
 msgid "PDF file"
 msgstr "فایل PDF"
 
@@ -2001,10 +2328,6 @@ msgid "podcast episode"
 msgstr "قسمت پادکست"
 
 #: school/models.py
-msgid "podcast episodes"
-msgstr "قسمت‌های پادکست"
-
-#: school/models.py
 msgid "A published episode needs its audio file."
 msgstr "قسمت منتشرشده باید فایل صوتی داشته باشد."
 
@@ -2041,11 +2364,14 @@ msgstr "از صفحهٔ اول ادامه دهید یا مطالب آموزشی 
 msgid "Continue from the homepage."
 msgstr "از صفحهٔ اول ادامه دهید."
 
-#: templates/404.html templates/500.html
+#: templates/404.html templates/500.html templates/newsletter/check_email.html
+#: templates/newsletter/confirmed.html templates/newsletter/invalid_link.html
 msgid "Back to the homepage"
 msgstr "بازگشت به صفحهٔ اول"
 
-#: templates/404.html templates/school/lesson_results.html
+#: templates/404.html templates/newsletter/newsletter_email.html
+#: templates/newsletter/newsletter_email.txt
+#: templates/school/lesson_results.html
 msgid "Lessons"
 msgstr "مطالب آموزشی"
 
@@ -2131,6 +2457,10 @@ msgstr[1] "%(number)s کلمه"
 #: templates/components/faq.html
 msgid "Frequently asked questions"
 msgstr "سؤال‌های متداول"
+
+#: templates/components/field.html
+msgid "(optional)"
+msgstr "(اختیاری)"
 
 #: templates/components/language_switch.html
 msgctxt "short name of a language"
@@ -2306,13 +2636,9 @@ msgstr "برای پاسخ به فرستنده، به همین ایمیل پاس�
 msgid "Open in the panel"
 msgstr "باز کردن در پنل"
 
-#: templates/contact/email.html
+#: templates/contact/email.html templates/newsletter/confirm_email.html
 msgid "If the button does not work, open this link:"
 msgstr "اگر دکمه کار نمی‌کند، این پیوند را باز کنید:"
-
-#: templates/contact/field.html
-msgid "(optional)"
-msgstr "(اختیاری)"
 
 #: templates/core/admin_order_hint.html
 msgid ""
@@ -2321,6 +2647,31 @@ msgid ""
 msgstr ""
 "برای تغییر ترتیب، هر ردیف را از دستگیرهٔ ابتدای آن بکشید و جابه‌جا کنید، بعد "
 "دکمهٔ «ذخیره» را بزنید."
+
+#: templates/core/home.html
+msgid "About me"
+msgstr "آشنایی با من"
+
+#: templates/core/home.html
+msgid "Latest Lessons"
+msgstr "آخرین مطالب آموزشی"
+
+#: templates/core/home.html
+msgid "View all"
+msgstr "مشاهدهٔ همه"
+
+#: templates/core/home.html
+#, python-format
+msgid "Latest Episodes of the %(name)s Podcast"
+msgstr "تازه‌ترین قسمت‌های پادکست %(name)s"
+
+#: templates/core/home.html templates/newsletter/sign_up.html
+msgid "Stay Updated"
+msgstr "از تازه‌ها باخبر شوید"
+
+#: templates/core/home.html templates/newsletter/sign_up.html
+msgid "Receive news of new lessons and resources by email."
+msgstr "خبر مطالب و منابع تازه را در ایمیل‌تان دریافت کنید."
 
 #: templates/core/section_placeholder.html
 msgid "This section is being prepared."
@@ -2375,6 +2726,14 @@ msgid "Title and button of a colored band"
 msgstr "عنوان و دکمهٔ نوار رنگی"
 
 #: templates/core/styleguide.html
+msgid "Form fields"
+msgstr "فیلدهای فرم"
+
+#: templates/core/styleguide.html templates/newsletter/sign_up.html
+msgid "Too many tries. Please try again in an hour."
+msgstr "تعداد تلاش‌ها بیش از حد مجاز است. لطفاً یک ساعت دیگر دوباره تلاش کنید."
+
+#: templates/core/styleguide.html
 msgid "Parts of a content page"
 msgstr "بخش‌های صفحهٔ یک مطلب"
 
@@ -2397,6 +2756,207 @@ msgstr "متنی را از Obsidian اینجا بچسبانید. در این ص�
 #: templates/core/styleguide.html
 msgid "Log in to the admin to try the editors."
 msgstr "برای امتحان کردن ویرایشگرها وارد بخش مدیریت شوید."
+
+#: templates/newsletter/already_email.html
+#: templates/newsletter/already_email.txt
+#: templates/newsletter/confirm_email.html
+#: templates/newsletter/confirm_email.txt
+msgid "Hello,"
+msgstr "سلام،"
+
+#: templates/newsletter/already_email.html
+#: templates/newsletter/already_email.txt
+#, python-format
+msgid ""
+"This address already receives the newsletter of %(name)s, in this language: "
+"%(language)s. You do not need to do anything."
+msgstr ""
+"این نشانی از پیش عضو خبرنامهٔ %(name)s است و خبرنامه را به این زبان دریافت "
+"می‌کند: %(language)s. لازم نیست کاری انجام دهید."
+
+#: templates/newsletter/already_email.html
+#: templates/newsletter/already_email.txt
+#, python-format
+msgid ""
+"To receive it in the other language (%(language)s), first unsubscribe, and "
+"then sign up again on this page:"
+msgstr ""
+"برای دریافت خبرنامه به زبان دیگر (%(language)s)، نخست عضویت را لغو کنید و "
+"سپس در این صفحه دوباره عضو شوید:"
+
+#: templates/newsletter/already_email.html
+#: templates/newsletter/already_email.txt
+#: templates/newsletter/newsletter_email.html
+#: templates/newsletter/newsletter_email.txt
+#: templates/newsletter/unsubscribe.html
+msgid "Unsubscribe"
+msgstr "لغو عضویت"
+
+#: templates/newsletter/check_email.html
+msgid "Confirm your email"
+msgstr "ایمیل‌تان را تأیید کنید"
+
+#: templates/newsletter/check_email.html
+#, python-format
+msgid "We sent a confirmation link to <bdi dir=\"ltr\">%(address)s</bdi>."
+msgstr "پیوند تأیید را به <bdi dir=\"ltr\">%(address)s</bdi> فرستادیم."
+
+#: templates/newsletter/check_email.html
+msgid "We sent a confirmation link to your email address."
+msgstr "پیوند تأیید را به ایمیل شما فرستادیم."
+
+#: templates/newsletter/check_email.html
+msgid ""
+"Open the link to finish subscribing. If you do not see the email, please "
+"also check your spam folder."
+msgstr ""
+"برای کامل شدن عضویت، روی آن پیوند بزنید. اگر ایمیل را نمی‌بینید، پوشهٔ هرزنامه "
+"را هم نگاه کنید."
+
+#: templates/newsletter/confirm.html templates/newsletter/confirm_email.html
+msgid "One step to go"
+msgstr "یک قدم تا عضویت"
+
+#: templates/newsletter/confirm.html
+msgid "Press the button to confirm your subscription to the newsletter."
+msgstr "برای تأیید عضویت در خبرنامه، دکمهٔ زیر را بزنید."
+
+#: templates/newsletter/confirm.html templates/newsletter/confirm_email.html
+msgid "Confirm subscription"
+msgstr "تأیید عضویت"
+
+#: templates/newsletter/confirm_email.html
+msgid "To receive the newsletter, confirm your email."
+msgstr "برای دریافت خبرنامه، ایمیل‌تان را تأیید کنید."
+
+#: templates/newsletter/confirm_email.html
+#, python-format
+msgid ""
+"This address was entered to subscribe to the newsletter of %(name)s. To "
+"finish, press the button below."
+msgstr ""
+"این نشانی برای عضویت در خبرنامهٔ %(name)s ثبت شده است. برای کامل شدن عضویت، "
+"دکمهٔ زیر را بزنید."
+
+#: templates/newsletter/confirm_email.html
+#: templates/newsletter/confirm_email.txt
+msgid ""
+"If you did not ask for this, please ignore this email. Without a "
+"confirmation, no newsletter is sent."
+msgstr ""
+"اگر شما این درخواست را نداده‌اید، این ایمیل را نادیده بگیرید. بدون تأیید، "
+"خبرنامه‌ای فرستاده نمی‌شود."
+
+#: templates/newsletter/confirm_email.txt
+#, python-format
+msgid ""
+"This address was entered to subscribe to the newsletter of %(name)s. To "
+"finish, open this link:"
+msgstr ""
+"این نشانی برای عضویت در خبرنامهٔ %(name)s ثبت شده است. برای کامل شدن عضویت، "
+"این پیوند را باز کنید:"
+
+#: templates/newsletter/confirmed.html
+msgid "Your subscription is confirmed"
+msgstr "عضویت شما تأیید شد"
+
+#: templates/newsletter/confirmed.html
+msgid ""
+"From now on, news of new lessons and episodes will reach your email. You can "
+"unsubscribe at any time."
+msgstr ""
+"از این پس، خبر مطالب و قسمت‌های تازه به ایمیل‌تان می‌رسد. هر زمان بخواهید "
+"می‌توانید عضویت را لغو کنید."
+
+#: templates/newsletter/confirmed.html
+msgid "View lessons"
+msgstr "دیدن مطالب آموزشی"
+
+#: templates/newsletter/dialog.html
+msgid "The test goes to this address:"
+msgstr "ایمیل آزمایشی به این نشانی می‌رود:"
+
+#: templates/newsletter/dialog.html
+#, python-format
+msgid "%(number)s failed email will be tried again."
+msgid_plural "%(number)s failed emails will be tried again."
+msgstr[0] "برای %(number)s ایمیل ناموفق دوباره تلاش می‌شود."
+msgstr[1] "برای %(number)s ایمیل ناموفق دوباره تلاش می‌شود."
+
+#: templates/newsletter/dialog.html
+#, python-format
+msgid "This newsletter goes to %(number)s subscriber."
+msgid_plural "This newsletter goes to %(number)s subscribers."
+msgstr[0] "این خبرنامه برای %(number)s عضو فرستاده می‌شود."
+msgstr[1] "این خبرنامه برای %(number)s عضو فرستاده می‌شود."
+
+#: templates/newsletter/email_base.html
+msgid "Newsletter"
+msgstr "خبرنامه"
+
+#: templates/newsletter/form.html
+msgid "Subscribe"
+msgstr "عضویت"
+
+#: templates/newsletter/invalid_link.html
+msgid "This link is not valid"
+msgstr "این پیوند معتبر نیست"
+
+#: templates/newsletter/invalid_link.html
+msgid ""
+"It may have been used before, or its time may be over. Please subscribe to "
+"the newsletter again."
+msgstr ""
+"شاید پیش‌تر استفاده شده یا مهلتش گذشته باشد. لطفاً دوباره در خبرنامه عضو شوید."
+
+#: templates/newsletter/newsletter_email.html
+msgid "Read the lesson"
+msgstr "خواندن مطلب"
+
+#: templates/newsletter/newsletter_email.html
+msgid "Listen to the episode"
+msgstr "شنیدن قسمت"
+
+#: templates/newsletter/newsletter_email.html
+msgid "See all lessons"
+msgstr "دیدن همهٔ مطالب"
+
+#: templates/newsletter/newsletter_email.html
+#: templates/newsletter/newsletter_email.txt
+#, python-format
+msgid ""
+"You received this email because you are subscribed to the newsletter of "
+"%(name)s."
+msgstr "این ایمیل را چون عضو خبرنامهٔ %(name)s هستید دریافت کرده‌اید."
+
+#: templates/newsletter/newsletter_email.html
+#: templates/newsletter/newsletter_email.txt
+msgid "View in browser"
+msgstr "دیدن در مرورگر"
+
+#: templates/newsletter/unsubscribe.html
+msgid "Unsubscribe from the newsletter"
+msgstr "لغو عضویت در خبرنامه"
+
+#: templates/newsletter/unsubscribe.html
+msgid "Press the button to stop receiving the newsletter."
+msgstr "برای این‌که دیگر خبرنامه را دریافت نکنید، دکمهٔ زیر را بزنید."
+
+#: templates/newsletter/unsubscribed.html
+msgid "You have been unsubscribed"
+msgstr "عضویت شما لغو شد"
+
+#: templates/newsletter/unsubscribed.html
+msgid ""
+"You will not receive any more emails from this newsletter. If this was a "
+"mistake, you can subscribe again."
+msgstr ""
+"دیگر ایمیلی از این خبرنامه دریافت نمی‌کنید. اگر اشتباهی پیش آمده، می‌توانید "
+"دوباره عضو شوید."
+
+#: templates/newsletter/unsubscribed.html
+msgid "Subscribe again"
+msgstr "عضویت دوباره"
 
 #: templates/resume/resume.html
 msgid "Download résumé (PDF)"

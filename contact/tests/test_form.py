@@ -12,9 +12,9 @@ from django.db import connection, connections, transaction
 from django.test import Client, RequestFactory
 from django.utils import timezone
 
-from contact.client_ip import get_client_ip, hash_ip, parse_ip
-from contact.limit import lock_key
 from contact.models import ContactMessage, Service
+from core.client_ip import get_client_ip, hash_ip, parse_ip
+from core.limit import lock_key
 from core.models import SiteSettings
 from tests.utils import fa
 

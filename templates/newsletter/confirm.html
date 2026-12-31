@@ -1,0 +1,12 @@
+{% extends "newsletter/page.html" %}
+{% load i18n icons %}
+
+{% block heading %}{% translate "One step to go" %}{% endblock %}
+
+{% block icon %}{% icon "mail-check" "size-9 stroke-[1.75] lg:size-12" %}{% endblock %}
+
+{% block card %}
+  <h1>{% translate "One step to go" %}</h1>
+  <p>{% translate "Press the button to confirm your subscription to the newsletter." %}</p>
+  <form method="post">{% csrf_token %}<button type="submit" class="button button-primary button-square">{% translate "Confirm subscription" %}</button></form>
+{% endblock %}

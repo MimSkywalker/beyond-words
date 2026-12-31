@@ -1,5 +1,7 @@
 import re
+import secrets
 import unicodedata
+import uuid
 
 from django.conf import settings
 from django.contrib.contenttypes.fields import GenericForeignKey
@@ -16,6 +18,7 @@ from django.utils.translation import gettext, pgettext_lazy
 from django.utils.translation import gettext_lazy as _
 
 from .fields import PreparedImageField
+from .hero import validate_marked_word
 from .markdown import render_markdown
 from .markdown.links import IMAGE_NAME
 from .validators import validate_podcast_cover
@@ -46,9 +49,30 @@ class SiteSettings(models.Model):
     tagline = models.CharField(
         _("tagline"), max_length=200, blank=True, help_text=_("The short line under the site name.")
     )
-    intro = models.TextField(_("short introduction"), blank=True)
-    photo = PreparedImageField(_("photo"), upload_to="site", blank=True)
-    hero_title = models.CharField(_("homepage main sentence"), max_length=200, blank=True)
+    intro = models.TextField(
+        _("short introduction"),
+        blank=True,
+        help_text=_(
+            "Only for search engines: they can show it under the address of the site. "
+            "Visitors do not see it on the homepage."
+        ),
+    )
+    photo = PreparedImageField(
+        _("photo"),
+        upload_to="site",
+        blank=True,
+        help_text=_("Shown on the homepage and in the résumé."),
+    )
+    hero_title = models.CharField(
+        _("homepage main sentence"),
+        max_length=200,
+        blank=True,
+        validators=[validate_marked_word],
+        help_text=_(
+            "To make one word orange, write two equal signs on each side of it, such as "
+            '<span dir="ltr">==word==</span>.'
+        ),
+    )
     hero_subtitle = models.CharField(_("homepage second sentence"), max_length=300, blank=True)
     footer_text = models.CharField(_("footer text"), max_length=200, blank=True)
 
@@ -119,6 +143,14 @@ class SiteSettings(models.Model):
     podcast_telegram_url = models.URLField(_("podcast on Telegram"), blank=True)
     podcast_apple_podcasts_url = models.URLField(_("podcast on Apple Podcasts"), blank=True)
     podcast_spotify_url = models.URLField(_("podcast on Spotify"), blank=True)
+
+    show_podcast_on_home = models.BooleanField(
+        _("show the podcast on the homepage"),
+        default=True,
+        help_text=_(
+            "Only for the homepage. The podcast pages, the menu and the feed do not change."
+        ),
+    )
 
     show_resume = models.BooleanField(_("show the résumé"), default=False)
     show_publications = models.BooleanField(_("show the publications"), default=False)
@@ -586,7 +618,12 @@ class Author(SlugMixin, models.Model):
         blank=True,
         help_text=_("The line under the name, such as “Researcher and teacher”."),
     )
-    field_and_degree = models.CharField(_("field of study and degree"), max_length=200, blank=True)
+    field_and_degree = models.CharField(
+        _("field of study and degree"),
+        max_length=200,
+        blank=True,
+        help_text=_("In your own profile, this is also the second line about you on the homepage."),
+    )
     workplace = models.CharField(_("university or workplace"), max_length=200, blank=True)
     bio = models.TextField(_("short introduction"), blank=True)
     photo = PreparedImageField(_("photo"), upload_to="authors", blank=True)
@@ -676,3 +713,144 @@ class FinishedTask(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class FormTry(models.Model):
+    """One use of a public form, only to count them for an hour. See `core.limit`."""
+
+    form = models.CharField(max_length=20)
+    # A keyed code. The address itself is never stored.
+    ip_hash = models.CharField(max_length=64)
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        verbose_name = _("use of a form")
+        verbose_name_plural = _("uses of forms")
+        indexes = [models.Index(fields=["form", "ip_hash", "created_at"], name="core_form_limit")]
+
+    def __str__(self):
+        return self.form
+
+
+def new_token():
+    """Return a secret part for a link, which nobody can guess."""
+    return secrets.token_urlsafe(32)
+
+
+class Subscriber(models.Model):
+    """An email address for the newsletter. Only a confirmed one gets it."""
+
+    class Status(models.TextChoices):
+        WAITING = "waiting", _("Not confirmed")
+        CONFIRMED = "confirmed", _("Confirmed")
+        UNSUBSCRIBED = "unsubscribed", _("Unsubscribed")
+
+    # Always in small letters, so that one address cannot be here twice.
+    email = models.EmailField(_("email"), unique=True)
+    language = models.CharField(_("newsletter language"), max_length=2, choices=settings.LANGUAGES)
+    status = models.CharField(
+        _("status"), max_length=12, choices=Status.choices, default=Status.WAITING
+    )
+    created_at = models.DateTimeField(_("signed up at"), default=timezone.now, editable=False)
+    confirmed_at = models.DateTimeField(_("confirmed at"), null=True, editable=False)
+    unsubscribed_at = models.DateTimeField(_("unsubscribed at"), null=True, editable=False)
+    # The last use of the form with this address, and the last email that it sent.
+    requested_at = models.DateTimeField(default=timezone.now, editable=False)
+    last_email_at = models.DateTimeField(null=True, editable=False)
+    # Stored and not signed, so that old emails keep their links when the secret key changes.
+    token = models.CharField(max_length=43, unique=True, default=new_token, editable=False)
+    confirm_token = models.CharField(max_length=43, unique=True, null=True, editable=False)  # noqa: DJ001
+
+    class Meta:
+        verbose_name = _("newsletter subscriber")
+        verbose_name_plural = _("newsletter subscribers")
+        ordering = ["-created_at", "-pk"]
+
+    def __str__(self):
+        return self.email
+
+
+class Newsletter(TimeStampedModel):
+    """One newsletter. After "Send to all" nobody can change it."""
+
+    class Status(models.TextChoices):
+        DRAFT = "draft", _("Draft")
+        QUEUED = "queued", _("Being sent")
+        SENT = "sent", pgettext_lazy("newsletter", "Sent")
+
+    language = models.CharField(
+        _("language"),
+        max_length=2,
+        choices=settings.LANGUAGES,
+        default="fa",
+        help_text=_("Only the subscribers of this language get it."),
+    )
+    subject = models.CharField(_("email subject"), max_length=200)
+    summary = models.CharField(
+        _("short summary"),
+        max_length=300,
+        blank=True,
+        help_text=_("One sentence under the title. You can leave it empty."),
+    )
+    body_md = models.TextField(
+        _("text"),
+        help_text=_(
+            "You can use Markdown for paragraphs, headings, bold text, lists and links. "
+            "Mail programs do not show pictures in the text, formulas and diagrams."
+        ),
+    )
+    # Names and not classes, because the school uses the models of this file.
+    lessons = models.ManyToManyField("school.Lesson", blank=True, verbose_name=_("lessons"))
+    episodes = models.ManyToManyField(
+        "school.Episode", blank=True, verbose_name=_("podcast episodes")
+    )
+    status = models.CharField(
+        _("status"), max_length=10, choices=Status.choices, default=Status.DRAFT, editable=False
+    )
+    # The address of "view in browser". Nobody can guess it.
+    public_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    queued_at = models.DateTimeField(_("sending started at"), null=True, editable=False)
+    finished_at = models.DateTimeField(_("sending finished at"), null=True, editable=False)
+
+    class Meta:
+        verbose_name = _("newsletter")
+        verbose_name_plural = _("newsletters")
+        ordering = ["-created_at", "-pk"]
+
+    def __str__(self):
+        return self.subject
+
+
+class Delivery(models.Model):
+    """One newsletter for one subscriber. There is only one row, so nobody gets it twice."""
+
+    class Status(models.TextChoices):
+        WAITING = "waiting", _("Waiting")
+        # Saved before the email leaves. After a crash, nobody knows if it did.
+        SENDING = "sending", _("Leaving now")
+        SENT = "sent", pgettext_lazy("email", "Sent")
+        FAILED = "failed", _("Failed")
+        UNCERTAIN = "uncertain", _("Not certain")
+        SKIPPED = "skipped", _("Left out (unsubscribed)")
+
+    newsletter = models.ForeignKey(Newsletter, on_delete=models.CASCADE, related_name="deliveries")
+    # Empty after a subscriber is deleted. The numbers stay right without the address.
+    subscriber = models.ForeignKey(
+        Subscriber, on_delete=models.SET_NULL, null=True, related_name="deliveries"
+    )
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.WAITING)
+    tries = models.PositiveSmallIntegerField(default=0)
+    # The last try. The hourly limit counts these.
+    tried_at = models.DateTimeField(null=True, db_index=True)
+
+    class Meta:
+        verbose_name = _("sent email")
+        verbose_name_plural = _("sent emails")
+        constraints = [
+            models.UniqueConstraint(
+                fields=["newsletter", "subscriber"], name="core_one_email_for_each_subscriber"
+            ),
+        ]
+
+    def __str__(self):
+        return self.get_status_display()

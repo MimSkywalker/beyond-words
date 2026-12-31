@@ -1,0 +1,14 @@
+{% extends "newsletter/page.html" %}
+{% load i18n icons %}
+
+{% block heading %}{% translate "You have been unsubscribed" %}{% endblock %}
+
+{% block icon %}{% icon "mail-x" "size-9 stroke-[1.75] lg:size-12" %}{% endblock %}
+
+{% block card %}
+  <h1>{% translate "You have been unsubscribed" %}</h1>
+  <p>{% translate "You will not receive any more emails from this newsletter. If this was a mistake, you can subscribe again." %}</p>
+  {% url "core:newsletter" as url %}
+  {% translate "Subscribe again" as text %}
+  {% include "components/button.html" with url=url text=text only %}
+{% endblock %}

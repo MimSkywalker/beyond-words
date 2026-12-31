@@ -3,7 +3,7 @@
 from django.core.exceptions import ImproperlyConfigured
 
 from .base import *  # noqa: F403
-from .base import STORAGES, env
+from .base import SITE_URL, STORAGES, env
 
 DEBUG = False
 ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS")
@@ -12,6 +12,11 @@ ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS")
 for name in ["EMAIL_HOST", "DEFAULT_FROM_EMAIL"]:
     if not env(name, default="").strip():
         raise ImproperlyConfigured(f"{name} is missing. Production needs it in .env to send email.")
+
+# With http://, every link in an email would be redirected, and the one-click request of a mail
+# service to unsubscribe a person would be lost.
+if not env("SITE_URL", default="").strip() or not SITE_URL.startswith("https://"):
+    raise ImproperlyConfigured("SITE_URL is missing. Production needs it with https:// in .env.")
 
 SECURE_SSL_REDIRECT = True
 SESSION_COOKIE_SECURE = True

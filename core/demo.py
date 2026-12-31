@@ -9,6 +9,7 @@ from django.core.files.base import ContentFile
 from PIL import Image, ImageDraw
 
 from .models import Author, MediaImage, SiteSettings
+from .newsletter import demo as newsletter
 
 PHOTO_NAME = "demo-portrait.png"
 
@@ -25,8 +26,8 @@ SETTINGS = {
         "I am a master's student in linguistics. I read and write about syntax, semantics and "
         "the relation between language and mind, and I teach the basics of linguistics."
     ),
-    "hero_title_fa": "زبان، بیش از واژه‌هاست.",
-    "hero_title_en": "Language is more than words.",
+    "hero_title_fa": "زبان، ==بیش== از واژه‌هاست.",
+    "hero_title_en": "Language is ==more== than words.",
     "hero_subtitle_fa": "پلی میان ذهن‌ها، آینهٔ فرهنگ و پنجره‌ای رو به جهان.",
     "hero_subtitle_en": "A bridge between minds, a mirror of culture, and a window to the world.",
     "footer_text_fa": "زبان · ذهن · جامعه",
@@ -51,6 +52,8 @@ SETTINGS = {
 AUTHOR = {
     "role_fa": "پژوهشگر و مدرس زبان‌شناسی",
     "role_en": "Linguistics researcher and teacher",
+    "field_and_degree_fa": "دانشجوی کارشناسی ارشد زبان‌شناسی",
+    "field_and_degree_en": "M.A. student in Linguistics",
     "bio_fa": "دانشجوی کارشناسی ارشد زبان‌شناسی، علاقه‌مند به زبان‌شناسی شناختی و تحلیل گفتمان.",
     "bio_en": (
         "Master's student in linguistics, interested in cognitive linguistics and "
@@ -252,15 +255,17 @@ def reset_author():
 def seed():
     seed_images()
     seed_author()
+    newsletter.seed()
     return seed_settings()
 
 
 def reset():
-    """Delete the demo images and the site settings.
+    """Delete the demo images, the demo newsletters and the site settings.
 
     The settings are deleted even if they are real: there is only one row to put the demo in.
     """
     reset_author()
+    newsletter.reset()
     for name in IMAGES:
         MediaImage.objects.filter(name=name).delete()
     SiteSettings.objects.all().delete()

@@ -6,7 +6,8 @@ from django.core.management import call_command
 from PIL import Image
 
 from core import demo
-from core.models import Author, MediaImage, SiteSettings
+from core.models import Author, Delivery, MediaImage, Newsletter, SiteSettings, Subscriber
+from core.newsletter.items import find_problems
 
 pytestmark = pytest.mark.django_db
 
@@ -133,3 +134,34 @@ def test_author_profile_is_filled_only_while_it_is_empty(seed_demo):
     Author.objects.update(role_fa="real")
     seed_demo("--reset")
     assert Author.objects.get().role_fa == "real"
+
+
+def test_newsletters_and_twenty_invented_subscribers(seed_demo):
+    for args in [[], [], ["--reset"]]:
+        seed_demo(*args)
+        assert Subscriber.objects.count() == 20
+        assert set(Subscriber.objects.values_list("status", flat=True)) == set(Subscriber.Status)
+        # Nothing waits, so the command that sends has nothing to do.
+        statuses = Newsletter.objects.order_by("status").values_list("status", flat=True)
+        assert list(statuses) == ["draft", "sent"]
+        assert set(Delivery.objects.values_list("status", flat=True)) == {"sent"}
+    addresses = Subscriber.objects.values_list("email", flat=True)
+    assert all(address.endswith("@example.com") for address in addresses)
+
+
+def test_real_subscribers_and_changed_newsletters_are_kept(seed_demo):
+    seed_demo()
+    Subscriber.objects.create(email="real@example.org", language="fa")
+    Newsletter.objects.filter(status="draft").update(subject="changed")
+    seed_demo("--reset")
+    assert Subscriber.objects.count() == 21
+    assert Newsletter.objects.filter(subject="changed").exists()
+
+
+def test_demo_newsletters_get_their_lessons_from_the_school(settings):
+    settings.DEBUG = True
+    call_command("seed_demo", stdout=StringIO())
+    for newsletter, lessons in zip(Newsletter.objects.order_by("status"), [2, 1], strict=True):
+        assert newsletter.lessons.count() == lessons
+        assert newsletter.episodes.count() == 1
+        assert find_problems(newsletter) == []

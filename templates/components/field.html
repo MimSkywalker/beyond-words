@@ -1,0 +1,16 @@
+{% load i18n icons %}
+{% comment %}
+  One field of a form with its label and its error. Django connects the error to the field.
+  Give the place in the form in "classes". With hidden_label=True only screen readers get the
+  label, so the field needs a placeholder.
+{% endcomment %}
+<div class="field {{ classes }}">
+  <label for="{{ field.id_for_label }}" class="{% if hidden_label %}sr-only{% else %}mb-2 block{% endif %}"><span class="font-bold en:font-semibold">{{ field.label }}</span>{% if optional %} <span class="text-text/85">{% translate "(optional)" %}</span>{% endif %}</label>
+  <div class="relative">{{ field }}{% if field.widget_type == "select" %}{% icon "chevron-down" "pointer-events-none absolute end-4.5 top-4.5 size-5" %}{% endif %}</div>
+  {% if field.errors %}
+    <div class="field-error">
+      {% icon "circle-alert" "mt-1 size-5" %}
+      <p id="{{ field.auto_id }}_error" class="min-w-0">{{ field.errors.0 }}</p>
+    </div>
+  {% endif %}
+</div>

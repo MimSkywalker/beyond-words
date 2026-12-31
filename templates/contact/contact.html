@@ -58,18 +58,18 @@
           {% else %}
             {% if is_limited %}
               {% translate "Too many messages. Please try again in an hour." as text %}
-              {% include "contact/notice.html" with text=text focus=True only %}
+              {% include "components/notice.html" with text=text focus=True only %}
             {% elif form.errors %}
               {% translate "Your message was not sent. Please correct the marked fields." as text %}
-              {% include "contact/notice.html" with text=text only %}
+              {% include "components/notice.html" with text=text only %}
             {% endif %}
             <form method="post" action="{% url 'contact:index' %}" class="grid gap-5 md:grid-cols-2 lg:gap-6 print:grid-cols-2 print:gap-4" novalidate>
               {% csrf_token %}
-              {% include "contact/field.html" with field=form.name only %}
-              {% include "contact/field.html" with field=form.email only %}
-              {% include "contact/field.html" with field=form.phone optional=True only %}
-              {% include "contact/field.html" with field=form.subject only %}
-              {% include "contact/field.html" with field=form.body classes="md:col-span-2 print:col-span-2" only %}
+              {% include "components/field.html" with field=form.name only %}
+              {% include "components/field.html" with field=form.email only %}
+              {% include "components/field.html" with field=form.phone optional=True only %}
+              {% include "components/field.html" with field=form.subject only %}
+              {% include "components/field.html" with field=form.body classes="md:col-span-2 print:col-span-2" only %}
               <div class="sr-only" aria-hidden="true">{{ form.more_info.label_tag }} {{ form.more_info }}</div>
               <button type="submit" class="button button-primary button-square md:min-w-45 md:justify-self-start">{% translate "Send message" %}</button>
             </form>

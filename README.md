@@ -187,6 +187,28 @@ In development, emails are printed in the terminal. To see them in a mail progra
 **In production, `EMAIL_HOST` and `DEFAULT_FROM_EMAIL` are required.** If one is missing, the site
 does not start, and the error names it. `.env.example` lists the other `EMAIL_` settings.
 
+## Newsletter
+
+A visitor signs up in two steps: the form, and then a button on the page of the link in the
+confirmation email. An address that nobody confirmed is deleted 30 days after its last request.
+
+Fateme writes a newsletter in the panel and presses "Send to all". That only puts it in the queue.
+This command sends the emails, at most 20 in one run, so a cron job must run it every 5 minutes:
+
+```bash
+.venv/bin/python manage.py send_newsletters
+```
+
+- `SITE_URL` in `.env` is the address of the site for the links in emails. **Production needs it**,
+  with `https://`. Development uses `http://localhost` with `DEV_PORT`.
+- `NEWSLETTER_HOURLY_LIMIT` (100 by default) is the most newsletter emails in any 60 minutes. Keep
+  it below the limit of the mail server, because confirmation emails are not counted.
+- Two runs at the same time are safe: the second one does nothing.
+- A refused address is tried three times, an hour apart, and is then "failed". The panel has a
+  button to try the failed ones again.
+- If a run breaks while an email is leaving, that email becomes "not certain" and is never sent
+  again. So a person can miss an email, but never gets it twice.
+
 ## Sample lessons
 
 `school/sample_lessons/` has two lessons as Markdown files in the style of Obsidian. Run this once
@@ -207,8 +229,8 @@ image that already has the same address or name is left alone.
 ```
 
 Use `--only <app>` for one app, and `--reset` to delete the demo data and create it again.
-It makes the site settings, sample texts for the profile of the default author, and three sample
-images. Images with the same names are kept.
+It makes the site settings, sample texts for the profile of the default author, three sample
+images, twenty invented newsletter subscribers and two newsletters. Images with the same names are kept.
 Site settings that are already filled in are kept, but `--reset` replaces them with the demo values.
 
 For the résumé it makes invented items and one sample PDF file for each language, printed by the

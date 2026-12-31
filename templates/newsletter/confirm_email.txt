@@ -1,0 +1,9 @@
+{% load i18n %}{% autoescape off %}{% translate "Hello," %}
+{% blocktranslate with name=site.display_name trimmed %}
+  This address was entered to subscribe to the newsletter of {{ name }}. To finish, open this link:
+{% endblocktranslate %}
+
+{{ confirm_url }}
+
+{% translate "If you did not ask for this, please ignore this email. Without a confirmation, no newsletter is sent." %}
+{% endautoescape %}

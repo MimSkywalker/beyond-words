@@ -116,6 +116,11 @@ MEDIA_ROOT = BASE_DIR / "media"
 # The port of the development server. The demo audio needs a full address, so it depends on this.
 DEV_PORT = env.int("DEV_PORT", default=8010)
 
+# The address of the site for links in emails, which are also sent without a request.
+SITE_URL = env("SITE_URL", default=f"http://localhost:{DEV_PORT}").strip().rstrip("/")
+if not SITE_URL.startswith(("http://", "https://")) or SITE_URL.count("/") != 2:
+    raise ImproperlyConfigured("SITE_URL must look like https://example.com, without a path.")
+
 # Where uploaded files are kept. Cloud storage is added here before the public launch.
 MEDIA_BACKENDS = {"local": "django.core.files.storage.FileSystemStorage"}
 MEDIA_STORAGE = env("MEDIA_STORAGE", default="local")
@@ -146,4 +151,9 @@ if EMAIL_USE_TLS and EMAIL_USE_SSL:
     raise ImproperlyConfigured("Only one of EMAIL_USE_TLS and EMAIL_USE_SSL can be on.")
 # Seconds for each step with the mail server. The visitor waits for it after sending a message.
 EMAIL_TIMEOUT = env.int("EMAIL_TIMEOUT", default=5)
+# The most emails of the newsletter in any 60 minutes. It must be below the limit of the mail
+# server, because the emails of the forms are not counted.
+NEWSLETTER_HOURLY_LIMIT = env.int("NEWSLETTER_HOURLY_LIMIT", default=100)
+if NEWSLETTER_HOURLY_LIMIT < 1:
+    raise ImproperlyConfigured("NEWSLETTER_HOURLY_LIMIT must be 1 or more.")
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="webmaster@localhost")

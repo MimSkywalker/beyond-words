@@ -25,7 +25,17 @@ from tests.utils import fa
 
 pytestmark = [pytest.mark.django_db, pytest.mark.urls("tests.testapp.root_urls")]
 
-CORE_ITEMS = [fa(name) for name in ["site settings", "image library", "topics", "authors"]]
+CORE_ITEMS = [
+    fa(name)
+    for name in [
+        "site settings",
+        "image library",
+        "topics",
+        "authors",
+        "newsletter subscribers",
+        "newsletters",
+    ]
+]
 LIST_URL = "/admin/testapp/article/"
 UPDATE_URL = f"{LIST_URL}update-all-texts/"
 # Only a programmer can cause these, so they stay in English.

@@ -146,7 +146,17 @@ class SiteSettingsAdmin(
     formfield_overrides = {models.URLField: {"assume_scheme": "https"}}
     fieldsets = [
         (_("Name and introduction"), {"fields": ["site_name", "tagline", "intro", "photo"]}),
-        (_("Homepage"), {"fields": ["hero_title", "hero_subtitle"]}),
+        (
+            _("Homepage"),
+            {
+                "description": _(
+                    "The two lines about you on the homepage come from your profile: open "
+                    "“authors” in the menu, choose your name, and change the name, the short role "
+                    "and the field of study."
+                ),
+                "fields": ["hero_title", "hero_subtitle", "show_podcast_on_home"],
+            },
+        ),
         (_("Contact details"), {"fields": [("email", "message_email"), "phone", "footer_text"]}),
         (
             _("Social links"),
@@ -450,6 +460,9 @@ class AuthorAdmin(LeftToRightMixin, LanguageLabelsMixin, ModelAdmin, Translation
         is_default = obj is not None and obj.is_default
         return super().has_delete_permission(request, obj) and not is_default
 
+
+# In this place, the newsletter comes after the other items of the menu.
+from .newsletter import admin as newsletter_admin  # noqa: E402, F401
 
 # There is one role on this site, so groups and single permissions only add noise.
 admin.site.unregister(Group)
