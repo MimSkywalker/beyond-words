@@ -6,6 +6,7 @@ from django.views.generic import TemplateView
 from school.models import Episode, Lesson
 
 from .models import Author, SiteSettings
+from .newsletter.forms import NewsletterForm
 from .sections import get_section
 from .views import SectionMixin
 
@@ -46,6 +47,7 @@ class HomeView(SectionMixin, TemplateView):
             introduction=introduction(),
             lessons=lessons,
             episodes=episodes,
+            newsletter_form=NewsletterForm(),
             show_resume=get_section("resume").is_enabled(site_settings),
             **kwargs,
         )

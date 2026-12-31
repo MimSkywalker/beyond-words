@@ -1,0 +1,18 @@
+{% extends "newsletter/page.html" %}
+{% load i18n %}
+
+{% block heading %}{% translate "Stay Updated" %}{% endblock %}
+
+{% block content %}
+  <div class="card mx-auto max-w-180 px-5 py-12 text-center" data-newsletter-card>
+    <h1 class="text-[26px] font-bold en:font-semibold">{% translate "Stay Updated" %}</h1>
+    <p class="mt-4">{% translate "Receive news of new lessons and resources by email." %}</p>
+    <div class="mt-6 text-start">
+      {% if is_limited %}
+        {% translate "Too many tries. Please try again in an hour." as text %}
+        {% include "contact/notice.html" with text=text focus=True only %}
+      {% endif %}
+      {% include "newsletter/form.html" %}
+    </div>
+  </div>
+{% endblock %}

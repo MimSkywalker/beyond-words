@@ -1,0 +1,39 @@
+{% load i18n %}<!doctype html>
+{% comment %}
+  The base of the newsletter emails. A mail program reads no style sheet, so every style is written
+  on its element, and tables hold the layout. See also contact/email.html.
+{% endcomment %}
+<html lang="{{ language }}" dir="{{ direction }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="robots" content="noindex">
+    <title>{{ subject }}</title>
+  </head>
+  <body dir="{{ direction }}" bgcolor="#F8F7F4" style="margin: 0; padding: 0; background-color: #F8F7F4; color: #444441; font-family: Tahoma, sans-serif; font-size: 16px; line-height: 1.8;">
+    <table role="presentation" dir="{{ direction }}" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F8F7F4" style="background-color: #F8F7F4; color: #444441; font-family: Tahoma, sans-serif; font-size: 16px; line-height: 1.8;">
+      <tr>
+        <td align="center" style="padding: 0;">
+          <table role="presentation" dir="{{ direction }}" width="600" cellpadding="0" cellspacing="0" border="0" style="width: 100%; max-width: 600px; table-layout: fixed; text-align: {{ side }};">
+            <tr>
+              <td align="{{ side }}" style="padding: 24px 32px; font-size: 20px; font-weight: bold;">{{ site.display_name }}</td>
+            </tr>
+            <tr>
+              <td align="{{ side }}" bgcolor="#DEE2E4" style="padding: 32px; background-color: #DEE2E4;">
+                <h1 style="margin: 0; font-size: 26px; line-height: 1.6;">{{ subject }}</h1>
+                {% block lead %}{% endblock %}
+              </td>
+            </tr>
+            <tr>
+              <td align="{{ side }}" style="padding: 32px; overflow-wrap: anywhere; word-break: break-word;">{% block body %}{% endblock %}</td>
+            </tr>
+            <tr>
+              <td align="center" bgcolor="#BEC5CA" style="padding: 24px 32px; background-color: #BEC5CA; font-size: 14px; text-align: center;">{% block footer %}{{ site.display_name }}{% if site.tagline %} · {{ site.tagline }}{% endif %}{% endblock %}</td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% comment %} The base of every page of the newsletter: one card, and nothing for search engines. {% endcomment %}
+
+{% block title %}{% block heading %}{% endblock %} | {{ site.display_name }}{% endblock %}
+
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}

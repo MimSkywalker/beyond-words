@@ -1,0 +1,12 @@
+{% extends "newsletter/page.html" %}
+{% load i18n %}
+
+{% block heading %}{% translate "One step to go" %}{% endblock %}
+
+{% block content %}
+  <div class="card mx-auto max-w-180 px-5 py-12 text-center" data-newsletter-card>
+    <h1 class="text-[26px] font-bold en:font-semibold">{% translate "One step to go" %}</h1>
+    <p class="mt-4">{% translate "Press the button to confirm your subscription to the newsletter." %}</p>
+    <form method="post" class="mt-6">{% csrf_token %}<button type="submit" class="button button-primary button-square">{% translate "Confirm subscription" %}</button></form>
+  </div>
+{% endblock %}

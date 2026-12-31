@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 08:59+0330\n"
+"POT-Creation-Date: 2026-12-31 09:02+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -86,7 +86,7 @@ msgstr "موضوع پیام"
 msgid "Please select a subject."
 msgstr "موضوع پیام را انتخاب کنید."
 
-#: contact/forms.py
+#: contact/forms.py core/newsletter/forms.py
 msgid "Leave this field empty"
 msgstr "این فیلد را خالی بگذارید"
 
@@ -110,11 +110,11 @@ msgstr "متن پیام"
 msgid "Please enter your name."
 msgstr "نام خود را بنویسید."
 
-#: contact/forms.py
+#: contact/forms.py core/newsletter/forms.py
 msgid "Please enter your email address."
 msgstr "نشانی ایمیل خود را بنویسید."
 
-#: contact/forms.py
+#: contact/forms.py core/newsletter/forms.py
 msgid "This email address is not valid. Please check it."
 msgstr "نشانی ایمیل درست نیست؛ آن را بررسی کنید."
 
@@ -1192,6 +1192,54 @@ msgstr "استفاده از فرم"
 msgid "uses of forms"
 msgstr "استفاده از فرم‌ها"
 
+#: core/models.py
+msgid "Not confirmed"
+msgstr "تأییدنشده"
+
+#: core/models.py
+msgid "Confirmed"
+msgstr "تأییدشده"
+
+#: core/models.py
+msgid "Unsubscribed"
+msgstr "لغوشده"
+
+#: core/models.py
+msgid "newsletter language"
+msgstr "زبان خبرنامه"
+
+#: core/models.py
+msgid "signed up at"
+msgstr "زمان عضویت"
+
+#: core/models.py
+msgid "confirmed at"
+msgstr "زمان تأیید"
+
+#: core/models.py
+msgid "unsubscribed at"
+msgstr "زمان لغو"
+
+#: core/models.py
+msgid "newsletter subscriber"
+msgstr "عضو خبرنامه"
+
+#: core/models.py
+msgid "newsletter subscribers"
+msgstr "عضوهای خبرنامه"
+
+#: core/newsletter/emails.py
+msgid "Confirm your subscription"
+msgstr "یک قدم تا عضویت"
+
+#: core/newsletter/emails.py
+msgid "You are already subscribed"
+msgstr "شما از پیش عضو خبرنامه هستید"
+
+#: core/newsletter/forms.py
+msgid "Your email address"
+msgstr "نشانی ایمیل شما"
+
 #: core/rerender.py
 msgid ""
 "Your change is saved, but the links in the other texts could not be updated."
@@ -2098,7 +2146,8 @@ msgstr "از صفحهٔ اول ادامه دهید یا مطالب آموزشی 
 msgid "Continue from the homepage."
 msgstr "از صفحهٔ اول ادامه دهید."
 
-#: templates/404.html templates/500.html
+#: templates/404.html templates/500.html templates/newsletter/check_email.html
+#: templates/newsletter/confirmed.html templates/newsletter/invalid_link.html
 msgid "Back to the homepage"
 msgstr "بازگشت به صفحهٔ اول"
 
@@ -2363,7 +2412,7 @@ msgstr "برای پاسخ به فرستنده، به همین ایمیل پاس�
 msgid "Open in the panel"
 msgstr "باز کردن در پنل"
 
-#: templates/contact/email.html
+#: templates/contact/email.html templates/newsletter/confirm_email.html
 msgid "If the button does not work, open this link:"
 msgstr "اگر دکمه کار نمی‌کند، این پیوند را باز کنید:"
 
@@ -2395,6 +2444,14 @@ msgstr "مشاهدهٔ همه"
 #, python-format
 msgid "Latest Episodes of the %(name)s Podcast"
 msgstr "تازه‌ترین قسمت‌های پادکست %(name)s"
+
+#: templates/core/home.html templates/newsletter/sign_up.html
+msgid "Stay Updated"
+msgstr "از تازه‌ها باخبر شوید"
+
+#: templates/core/home.html templates/newsletter/sign_up.html
+msgid "Receive news of new lessons and resources by email."
+msgstr "خبر مطالب و منابع تازه را در ایمیل‌تان دریافت کنید."
 
 #: templates/core/section_placeholder.html
 msgid "This section is being prepared."
@@ -2471,6 +2528,157 @@ msgstr "متنی را از Obsidian اینجا بچسبانید. در این ص�
 #: templates/core/styleguide.html
 msgid "Log in to the admin to try the editors."
 msgstr "برای امتحان کردن ویرایشگرها وارد بخش مدیریت شوید."
+
+#: templates/newsletter/already_email.html
+#: templates/newsletter/already_email.txt
+#: templates/newsletter/confirm_email.html
+#: templates/newsletter/confirm_email.txt
+msgid "Hello,"
+msgstr "سلام،"
+
+#: templates/newsletter/already_email.html
+#: templates/newsletter/already_email.txt
+#, python-format
+msgid ""
+"This address already receives the newsletter of %(name)s, in this language: "
+"%(language)s. You do not need to do anything."
+msgstr ""
+"این نشانی از پیش عضو خبرنامهٔ %(name)s است و خبرنامه را به این زبان دریافت "
+"می‌کند: %(language)s. لازم نیست کاری انجام دهید."
+
+#: templates/newsletter/already_email.html
+#: templates/newsletter/already_email.txt
+#, python-format
+msgid ""
+"To receive it in the other language (%(language)s), first unsubscribe, and "
+"then sign up again on this page:"
+msgstr ""
+"برای دریافت خبرنامه به زبان دیگر (%(language)s)، نخست عضویت را لغو کنید و "
+"سپس در این صفحه دوباره عضو شوید:"
+
+#: templates/newsletter/already_email.html
+#: templates/newsletter/already_email.txt templates/newsletter/unsubscribe.html
+msgid "Unsubscribe"
+msgstr "لغو عضویت"
+
+#: templates/newsletter/check_email.html
+msgid "Confirm your email"
+msgstr "ایمیل‌تان را تأیید کنید"
+
+#: templates/newsletter/check_email.html
+#, python-format
+msgid "We sent a confirmation link to <bdi dir=\"ltr\">%(address)s</bdi>."
+msgstr "پیوند تأیید را به <bdi dir=\"ltr\">%(address)s</bdi> فرستادیم."
+
+#: templates/newsletter/check_email.html
+msgid "We sent a confirmation link to your email address."
+msgstr "پیوند تأیید را به ایمیل شما فرستادیم."
+
+#: templates/newsletter/check_email.html
+msgid ""
+"Open the link to finish subscribing. If you do not see the email, please "
+"also check your spam folder."
+msgstr ""
+"برای کامل شدن عضویت، روی آن پیوند بزنید. اگر ایمیل را نمی‌بینید، پوشهٔ هرزنامه "
+"را هم نگاه کنید."
+
+#: templates/newsletter/confirm.html
+msgid "One step to go"
+msgstr "یک قدم تا عضویت"
+
+#: templates/newsletter/confirm.html
+msgid "Press the button to confirm your subscription to the newsletter."
+msgstr "برای تأیید عضویت در خبرنامه، دکمهٔ زیر را بزنید."
+
+#: templates/newsletter/confirm.html templates/newsletter/confirm_email.html
+msgid "Confirm subscription"
+msgstr "تأیید عضویت"
+
+#: templates/newsletter/confirm_email.html
+#, python-format
+msgid ""
+"This address was entered to subscribe to the newsletter of %(name)s. To "
+"finish, press the button below."
+msgstr ""
+"این نشانی برای عضویت در خبرنامهٔ %(name)s ثبت شده است. برای کامل شدن عضویت، "
+"دکمهٔ زیر را بزنید."
+
+#: templates/newsletter/confirm_email.html
+#: templates/newsletter/confirm_email.txt
+msgid ""
+"If you did not ask for this, please ignore this email. Without a "
+"confirmation, no newsletter is sent."
+msgstr ""
+"اگر شما این درخواست را نداده‌اید، این ایمیل را نادیده بگیرید. بدون تأیید، "
+"خبرنامه‌ای فرستاده نمی‌شود."
+
+#: templates/newsletter/confirm_email.txt
+#, python-format
+msgid ""
+"This address was entered to subscribe to the newsletter of %(name)s. To "
+"finish, open this link:"
+msgstr ""
+"این نشانی برای عضویت در خبرنامهٔ %(name)s ثبت شده است. برای کامل شدن عضویت، "
+"این پیوند را باز کنید:"
+
+#: templates/newsletter/confirmed.html
+msgid "Your subscription is confirmed"
+msgstr "عضویت شما تأیید شد"
+
+#: templates/newsletter/confirmed.html
+msgid ""
+"From now on, news of new lessons and episodes will reach your email. You can "
+"unsubscribe at any time."
+msgstr ""
+"از این پس، خبر مطالب و قسمت‌های تازه به ایمیل‌تان می‌رسد. هر زمان بخواهید "
+"می‌توانید عضویت را لغو کنید."
+
+#: templates/newsletter/confirmed.html
+msgid "View lessons"
+msgstr "دیدن مطالب آموزشی"
+
+#: templates/newsletter/form.html
+msgid "Subscribe"
+msgstr "عضویت"
+
+#: templates/newsletter/invalid_link.html
+msgid "This link is not valid"
+msgstr "این پیوند معتبر نیست"
+
+#: templates/newsletter/invalid_link.html
+msgid ""
+"It may have been used before, or its time may be over. Please subscribe to "
+"the newsletter again."
+msgstr ""
+"شاید پیش‌تر استفاده شده یا مهلتش گذشته باشد. لطفاً دوباره در خبرنامه عضو شوید."
+
+#: templates/newsletter/sign_up.html
+msgid "Too many tries. Please try again in an hour."
+msgstr "تعداد تلاش‌ها بیش از حد مجاز است. لطفاً یک ساعت دیگر دوباره تلاش کنید."
+
+#: templates/newsletter/unsubscribe.html
+msgid "Unsubscribe from the newsletter"
+msgstr "لغو عضویت در خبرنامه"
+
+#: templates/newsletter/unsubscribe.html
+msgid "Press the button to stop receiving the newsletter."
+msgstr "برای این‌که دیگر خبرنامه را دریافت نکنید، دکمهٔ زیر را بزنید."
+
+#: templates/newsletter/unsubscribed.html
+msgid "You have been unsubscribed"
+msgstr "عضویت شما لغو شد"
+
+#: templates/newsletter/unsubscribed.html
+msgid ""
+"You will not receive any more emails from this newsletter. If this was a "
+"mistake, you can subscribe again."
+msgstr ""
+"دیگر ایمیلی از این خبرنامه دریافت نمی‌کنید. اگر اشتباهی پیش آمده، می‌توانید "
+"دوباره عضو شوید."
+
+#: templates/newsletter/unsubscribed.html
+msgid "Subscribe again"
+msgstr "عضویت دوباره"
 
 #: templates/resume/resume.html
 msgid "Download résumé (PDF)"

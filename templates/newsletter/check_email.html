@@ -1,0 +1,16 @@
+{% extends "newsletter/page.html" %}
+{% load i18n %}
+
+{% block heading %}{% translate "Confirm your email" %}{% endblock %}
+
+{% block content %}
+  <div class="card mx-auto max-w-180 px-5 py-12 text-center" data-newsletter-card>
+    <h1 class="text-[26px] font-bold en:font-semibold">{% translate "Confirm your email" %}</h1>
+    <p class="mt-4">{% if address %}{% blocktranslate trimmed %}
+      We sent a confirmation link to <bdi dir="ltr">{{ address }}</bdi>.
+    {% endblocktranslate %}{% else %}{% translate "We sent a confirmation link to your email address." %}{% endif %} {% translate "Open the link to finish subscribing. If you do not see the email, please also check your spam folder." %}</p>
+    {% url "core:home" as url %}
+    {% translate "Back to the homepage" as text %}
+    <p class="mt-6">{% include "components/button.html" with url=url text=text only %}</p>
+  </div>
+{% endblock %}

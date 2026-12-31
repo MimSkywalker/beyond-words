@@ -1,4 +1,5 @@
 import re
+import secrets
 import unicodedata
 
 from django.conf import settings
@@ -728,3 +729,41 @@ class FormTry(models.Model):
 
     def __str__(self):
         return self.form
+
+
+def new_token():
+    """Return a secret part for a link, which nobody can guess."""
+    return secrets.token_urlsafe(32)
+
+
+class Subscriber(models.Model):
+    """An email address for the newsletter. Only a confirmed one gets it."""
+
+    class Status(models.TextChoices):
+        WAITING = "waiting", _("Not confirmed")
+        CONFIRMED = "confirmed", _("Confirmed")
+        UNSUBSCRIBED = "unsubscribed", _("Unsubscribed")
+
+    # Always in small letters, so that one address cannot be here twice.
+    email = models.EmailField(_("email"), unique=True)
+    language = models.CharField(_("newsletter language"), max_length=2, choices=settings.LANGUAGES)
+    status = models.CharField(
+        _("status"), max_length=12, choices=Status.choices, default=Status.WAITING
+    )
+    created_at = models.DateTimeField(_("signed up at"), default=timezone.now, editable=False)
+    confirmed_at = models.DateTimeField(_("confirmed at"), null=True, editable=False)
+    unsubscribed_at = models.DateTimeField(_("unsubscribed at"), null=True, editable=False)
+    # The last use of the form with this address, and the last email that it sent.
+    requested_at = models.DateTimeField(default=timezone.now, editable=False)
+    last_email_at = models.DateTimeField(null=True, editable=False)
+    # Stored and not signed, so that old emails keep their links when the secret key changes.
+    token = models.CharField(max_length=43, unique=True, default=new_token, editable=False)
+    confirm_token = models.CharField(max_length=43, unique=True, null=True, editable=False)  # noqa: DJ001
+
+    class Meta:
+        verbose_name = _("newsletter subscriber")
+        verbose_name_plural = _("newsletter subscribers")
+        ordering = ["-created_at", "-pk"]
+
+    def __str__(self):
+        return self.email

@@ -1,0 +1,12 @@
+{% extends "newsletter/email_base.html" %}
+{% load i18n %}
+
+{% block body %}
+  <p style="margin: 0 0 16px;">{% translate "Hello," %}<br>{% blocktranslate with name=site.display_name trimmed %}
+    This address was entered to subscribe to the newsletter of {{ name }}. To finish, press the button below.
+  {% endblocktranslate %}</p>
+  {% translate "Confirm subscription" as text %}
+  {% include "newsletter/email_button.html" with url=confirm_url text=text only %}
+  <p style="margin: 0 0 16px; font-size: 14px;">{% translate "If the button does not work, open this link:" %}<br><a href="{{ confirm_url }}" dir="ltr" style="color: #444441;">{{ confirm_url }}</a></p>
+  <p style="margin: 0; font-size: 14px;">{% translate "If you did not ask for this, please ignore this email. Without a confirmation, no newsletter is sent." %}</p>
+{% endblock %}

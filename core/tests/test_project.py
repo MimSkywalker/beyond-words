@@ -43,6 +43,7 @@ def test_production_settings_pass_the_deploy_check():
         "DJANGO_ALLOWED_HOSTS": "example.com",
         "EMAIL_HOST": "mail.example.com",
         "DEFAULT_FROM_EMAIL": "website@example.com",
+        "SITE_URL": "https://example.com",
     }
     # Only the browser tests need this variable; it must never reach production.
     env.pop("DJANGO_ALLOW_ASYNC_UNSAFE", None)
@@ -67,6 +68,7 @@ def test_styleguide_does_not_exist_in_production():
         "DJANGO_ALLOWED_HOSTS": "example.com",
         "EMAIL_HOST": "mail.example.com",
         "DEFAULT_FROM_EMAIL": "website@example.com",
+        "SITE_URL": "https://example.com",
     }
     env.pop("DJANGO_ALLOW_ASYNC_UNSAFE", None)
     code = """
@@ -119,6 +121,7 @@ def run_with_settings(name, code=PRINT_EMAIL_SETTINGS, **changes):
         "DJANGO_ALLOWED_HOSTS": "example.com",
         "EMAIL_USE_TLS": "off",
         "EMAIL_USE_SSL": "off",
+        "SITE_URL": "https://example.com",
         **empty,
         **changes,
     }
@@ -140,6 +143,18 @@ def test_production_stops_without_the_email_settings(missing, value):
     assert f"ImproperlyConfigured: {missing} is missing. Production needs it" in result.stderr
     result = run_with_settings("prod", **values)
     assert result.stdout.split() == ["smtp", "5"], result.stderr
+
+
+@pytest.mark.parametrize("value", ["", "http://example.com"])
+def test_production_stops_without_its_own_secure_address(value):
+    mail = {"EMAIL_HOST": "mail.example.com", "DEFAULT_FROM_EMAIL": "website@example.com"}
+    result = run_with_settings("prod", SITE_URL=value, **mail)
+    assert "ImproperlyConfigured: SITE_URL" in result.stderr
+
+
+@pytest.mark.parametrize("value", ["example.com", "https://example.com/path"])
+def test_address_of_the_site_must_be_only_a_domain(value):
+    assert "SITE_URL must look like" in run_with_settings("dev", SITE_URL=value).stderr
 
 
 def test_development_and_tests_start_without_a_mail_server():

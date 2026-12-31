@@ -1,0 +1,12 @@
+{% load i18n %}{% autoescape off %}{% translate "Hello," %}
+{% blocktranslate with name=site.display_name language=current_name trimmed %}
+  This address already receives the newsletter of {{ name }}, in this language: {{ language }}. You do not need to do anything.
+{% endblocktranslate %}
+
+{% blocktranslate with language=other_name trimmed %}
+  To receive it in the other language ({{ language }}), first unsubscribe, and then sign up again on this page:
+{% endblocktranslate %}
+{{ other_url }}
+
+{% translate "Unsubscribe" %}: {{ unsubscribe_url }}
+{% endautoescape %}

@@ -1,0 +1,20 @@
+{% extends "newsletter/page.html" %}
+{% load i18n %}
+
+{% block heading %}{% translate "Your subscription is confirmed" %}{% endblock %}
+
+{% block content %}
+  <div class="card mx-auto max-w-180 px-5 py-12 text-center" data-newsletter-card>
+    <h1 class="text-[26px] font-bold en:font-semibold">{% translate "Your subscription is confirmed" %}</h1>
+    <p class="mt-4">{% translate "From now on, news of new lessons and episodes will reach your email. You can unsubscribe at any time." %}</p>
+    {% if show_school %}
+      {% url "school:index" as url %}
+      {% translate "View lessons" as text %}
+      <p class="mt-6">{% include "components/button.html" with url=url text=text style="primary" shape="square" only %}</p>
+    {% else %}
+      {% url "core:home" as url %}
+      {% translate "Back to the homepage" as text %}
+      <p class="mt-6">{% include "components/button.html" with url=url text=text only %}</p>
+    {% endif %}
+  </div>
+{% endblock %}

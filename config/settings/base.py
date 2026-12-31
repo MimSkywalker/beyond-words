@@ -116,6 +116,11 @@ MEDIA_ROOT = BASE_DIR / "media"
 # The port of the development server. The demo audio needs a full address, so it depends on this.
 DEV_PORT = env.int("DEV_PORT", default=8010)
 
+# The address of the site for links in emails, which are also sent without a request.
+SITE_URL = env("SITE_URL", default=f"http://localhost:{DEV_PORT}").strip().rstrip("/")
+if not SITE_URL.startswith(("http://", "https://")) or SITE_URL.count("/") != 2:
+    raise ImproperlyConfigured("SITE_URL must look like https://example.com, without a path.")
+
 # Where uploaded files are kept. Cloud storage is added here before the public launch.
 MEDIA_BACKENDS = {"local": "django.core.files.storage.FileSystemStorage"}
 MEDIA_STORAGE = env("MEDIA_STORAGE", default="local")

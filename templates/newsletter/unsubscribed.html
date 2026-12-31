@@ -1,0 +1,14 @@
+{% extends "newsletter/page.html" %}
+{% load i18n %}
+
+{% block heading %}{% translate "You have been unsubscribed" %}{% endblock %}
+
+{% block content %}
+  <div class="card mx-auto max-w-180 px-5 py-12 text-center" data-newsletter-card>
+    <h1 class="text-[26px] font-bold en:font-semibold">{% translate "You have been unsubscribed" %}</h1>
+    <p class="mt-4">{% translate "You will not receive any more emails from this newsletter. If this was a mistake, you can subscribe again." %}</p>
+    {% url "core:newsletter" as url %}
+    {% translate "Subscribe again" as text %}
+    <p class="mt-6">{% include "components/button.html" with url=url text=text only %}</p>
+  </div>
+{% endblock %}

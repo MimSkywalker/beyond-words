@@ -52,4 +52,11 @@
       </div>
     </section>
   {% endif %}
+
+  <section class="mt-14" data-newsletter>
+    {% translate "Stay Updated" as title %}
+    {% include "components/section_title.html" with title=title only %}
+    <p class="mt-6">{% translate "Receive news of new lessons and resources by email." %}</p>
+    <div class="mt-6">{% include "newsletter/form.html" with form=newsletter_form %}</div>
+  </section>
 {% endblock %}
