@@ -6,9 +6,9 @@ from django.utils.functional import cached_property
 from django.utils.translation import get_language
 from django.views.generic import FormView
 
+from core.client_ip import get_client_ip, hash_ip
 from core.views import SectionMixin
 
-from .client_ip import get_client_ip, hash_ip
 from .forms import ContactForm
 from .limit import save_within_limit
 from .models import Service

@@ -676,3 +676,20 @@ class FinishedTask(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class FormTry(models.Model):
+    """One use of a public form, only to count them for an hour. See `core.limit`."""
+
+    form = models.CharField(max_length=20)
+    # A keyed code. The address itself is never stored.
+    ip_hash = models.CharField(max_length=64)
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        verbose_name = _("use of a form")
+        verbose_name_plural = _("uses of forms")
+        indexes = [models.Index(fields=["form", "ip_hash", "created_at"], name="core_form_limit")]
+
+    def __str__(self):
+        return self.form
