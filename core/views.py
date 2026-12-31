@@ -32,11 +32,6 @@ def page_not_found(request, exception):
     return render(request, "404.html", context, status=404)
 
 
-class HomeView(SectionMixin, TemplateView):
-    section_key = "home"
-    template_name = "core/home.html"
-
-
 class SectionPlaceholderView(SectionMixin, TemplateView):
     """Temporary first page of a section, until its own phase builds the real one."""
 

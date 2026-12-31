@@ -25,8 +25,8 @@ SETTINGS = {
         "I am a master's student in linguistics. I read and write about syntax, semantics and "
         "the relation between language and mind, and I teach the basics of linguistics."
     ),
-    "hero_title_fa": "زبان، بیش از واژه‌هاست.",
-    "hero_title_en": "Language is more than words.",
+    "hero_title_fa": "زبان، ==بیش== از واژه‌هاست.",
+    "hero_title_en": "Language is ==more== than words.",
     "hero_subtitle_fa": "پلی میان ذهن‌ها، آینهٔ فرهنگ و پنجره‌ای رو به جهان.",
     "hero_subtitle_en": "A bridge between minds, a mirror of culture, and a window to the world.",
     "footer_text_fa": "زبان · ذهن · جامعه",
@@ -51,6 +51,8 @@ SETTINGS = {
 AUTHOR = {
     "role_fa": "پژوهشگر و مدرس زبان‌شناسی",
     "role_en": "Linguistics researcher and teacher",
+    "field_and_degree_fa": "دانشجوی کارشناسی ارشد زبان‌شناسی",
+    "field_and_degree_en": "M.A. student in Linguistics",
     "bio_fa": "دانشجوی کارشناسی ارشد زبان‌شناسی، علاقه‌مند به زبان‌شناسی شناختی و تحلیل گفتمان.",
     "bio_en": (
         "Master's student in linguistics, interested in cognitive linguistics and "

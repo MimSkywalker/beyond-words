@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fateme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 08:58+0330\n"
+"POT-Creation-Date: 2026-12-31 08:59+0330\n"
 "PO-Revision-Date: 2026-12-22 10:58+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -283,6 +283,15 @@ msgid "Homepage"
 msgstr "صفحهٔ اول"
 
 #: core/admin.py
+msgid ""
+"The two lines about you on the homepage come from your profile: open "
+"“authors” in the menu, choose your name, and change the name, the short role "
+"and the field of study."
+msgstr ""
+"دو خط معرفی شما در صفحهٔ اول از پروفایل‌تان می‌آید: در منو «نویسنده‌ها» را باز "
+"کنید، نام خود را انتخاب کنید و نام، نقش کوتاه و رشته و مقطع را تغییر دهید."
+
+#: core/admin.py
 msgid "Contact details"
 msgstr "اطلاعات تماس"
 
@@ -353,8 +362,8 @@ msgstr "نشانی یک مطلب منتشرشده عوض شد. لینک‌های
 msgid "The English page shows this item when these are filled in: %s"
 msgstr "این مورد وقتی در صفحهٔ انگلیسی می‌آید که این‌ها پر شده باشند: %s"
 
-#: core/admin.py core/formatting.py resume/demo_data/resume_pdf.html
-#: templates/resume/resume.html
+#: core/admin.py core/formatting.py core/home.py
+#: resume/demo_data/resume_pdf.html templates/resume/resume.html
 msgid ", "
 msgstr "، "
 
@@ -546,6 +555,12 @@ msgstr "%(size)s کیلوبایت"
 #, python-format
 msgid "%(size)s MB"
 msgstr "%(size)s مگابایت"
+
+#: core/hero.py
+msgid "Put == once before and once after the orange word, such as ==word==."
+msgstr ""
+"علامت == را یک بار پیش از واژهٔ نارنجی و یک بار پس از آن بگذارید، مانند "
+"==واژه==."
 
 #: core/markdown/callouts.py
 msgctxt "callout"
@@ -752,12 +767,31 @@ msgid "short introduction"
 msgstr "معرفی کوتاه"
 
 #: core/models.py
+msgid ""
+"Only for search engines: they can show it under the address of the site. "
+"Visitors do not see it on the homepage."
+msgstr ""
+"فقط برای موتورهای جستجو: می‌توانند آن را زیر نشانی سایت نشان دهند. "
+"بازدیدکننده‌ها آن را در صفحهٔ اول نمی‌بینند."
+
+#: core/models.py
 msgid "photo"
 msgstr "عکس"
 
 #: core/models.py
+msgid "Shown on the homepage and in the résumé."
+msgstr "در صفحهٔ اول و رزومه نشان داده می‌شود."
+
+#: core/models.py
 msgid "homepage main sentence"
 msgstr "جملهٔ اصلی صفحهٔ اول"
+
+#: core/models.py
+msgid ""
+"To make one word orange, write two equal signs on each side of it, such as "
+"<span dir=\"ltr\">==word==</span>."
+msgstr ""
+"برای نارنجی شدن یک واژه، دو علامت مساوی در هر طرف آن بنویسید، مانند ==واژه==."
 
 #: core/models.py
 msgid "homepage second sentence"
@@ -880,6 +914,16 @@ msgstr "پادکست در Apple Podcasts"
 #: core/models.py
 msgid "podcast on Spotify"
 msgstr "پادکست در Spotify"
+
+#: core/models.py
+msgid "show the podcast on the homepage"
+msgstr "نمایش پادکست در صفحهٔ اول"
+
+#: core/models.py
+msgid ""
+"Only for the homepage. The podcast pages, the menu and the feed do not "
+"change."
+msgstr "فقط برای صفحهٔ اول. صفحه‌های پادکست، منو و فید تغییری نمی‌کنند."
 
 #: core/models.py
 msgid "show the résumé"
@@ -1082,6 +1126,11 @@ msgstr "خط زیر نام، مثل «پژوهشگر و مدرس»."
 #: core/models.py
 msgid "field of study and degree"
 msgstr "رشته و مقطع"
+
+#: core/models.py
+msgid ""
+"In your own profile, this is also the second line about you on the homepage."
+msgstr "در پروفایل خودتان، این متن خط دوم معرفی شما در صفحهٔ اول هم هست."
 
 #: core/models.py
 msgid "university or workplace"
@@ -2329,6 +2378,23 @@ msgid ""
 msgstr ""
 "برای تغییر ترتیب، هر ردیف را از دستگیرهٔ ابتدای آن بکشید و جابه‌جا کنید، بعد "
 "دکمهٔ «ذخیره» را بزنید."
+
+#: templates/core/home.html
+msgid "About me"
+msgstr "آشنایی با من"
+
+#: templates/core/home.html
+msgid "Latest Lessons"
+msgstr "آخرین مطالب آموزشی"
+
+#: templates/core/home.html
+msgid "View all"
+msgstr "مشاهدهٔ همه"
+
+#: templates/core/home.html
+#, python-format
+msgid "Latest Episodes of the %(name)s Podcast"
+msgstr "تازه‌ترین قسمت‌های پادکست %(name)s"
 
 #: templates/core/section_placeholder.html
 msgid "This section is being prepared."

@@ -16,6 +16,7 @@ from django.utils.translation import gettext, pgettext_lazy
 from django.utils.translation import gettext_lazy as _
 
 from .fields import PreparedImageField
+from .hero import validate_marked_word
 from .markdown import render_markdown
 from .markdown.links import IMAGE_NAME
 from .validators import validate_podcast_cover
@@ -46,9 +47,30 @@ class SiteSettings(models.Model):
     tagline = models.CharField(
         _("tagline"), max_length=200, blank=True, help_text=_("The short line under the site name.")
     )
-    intro = models.TextField(_("short introduction"), blank=True)
-    photo = PreparedImageField(_("photo"), upload_to="site", blank=True)
-    hero_title = models.CharField(_("homepage main sentence"), max_length=200, blank=True)
+    intro = models.TextField(
+        _("short introduction"),
+        blank=True,
+        help_text=_(
+            "Only for search engines: they can show it under the address of the site. "
+            "Visitors do not see it on the homepage."
+        ),
+    )
+    photo = PreparedImageField(
+        _("photo"),
+        upload_to="site",
+        blank=True,
+        help_text=_("Shown on the homepage and in the résumé."),
+    )
+    hero_title = models.CharField(
+        _("homepage main sentence"),
+        max_length=200,
+        blank=True,
+        validators=[validate_marked_word],
+        help_text=_(
+            "To make one word orange, write two equal signs on each side of it, such as "
+            '<span dir="ltr">==word==</span>.'
+        ),
+    )
     hero_subtitle = models.CharField(_("homepage second sentence"), max_length=300, blank=True)
     footer_text = models.CharField(_("footer text"), max_length=200, blank=True)
 
@@ -119,6 +141,14 @@ class SiteSettings(models.Model):
     podcast_telegram_url = models.URLField(_("podcast on Telegram"), blank=True)
     podcast_apple_podcasts_url = models.URLField(_("podcast on Apple Podcasts"), blank=True)
     podcast_spotify_url = models.URLField(_("podcast on Spotify"), blank=True)
+
+    show_podcast_on_home = models.BooleanField(
+        _("show the podcast on the homepage"),
+        default=True,
+        help_text=_(
+            "Only for the homepage. The podcast pages, the menu and the feed do not change."
+        ),
+    )
 
     show_resume = models.BooleanField(_("show the résumé"), default=False)
     show_publications = models.BooleanField(_("show the publications"), default=False)
@@ -586,7 +616,12 @@ class Author(SlugMixin, models.Model):
         blank=True,
         help_text=_("The line under the name, such as “Researcher and teacher”."),
     )
-    field_and_degree = models.CharField(_("field of study and degree"), max_length=200, blank=True)
+    field_and_degree = models.CharField(
+        _("field of study and degree"),
+        max_length=200,
+        blank=True,
+        help_text=_("In your own profile, this is also the second line about you on the homepage."),
+    )
     workplace = models.CharField(_("university or workplace"), max_length=200, blank=True)
     bio = models.TextField(_("short introduction"), blank=True)
     photo = PreparedImageField(_("photo"), upload_to="authors", blank=True)

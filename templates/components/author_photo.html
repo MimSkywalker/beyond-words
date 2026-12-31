@@ -1,2 +1,5 @@
-{% comment %} The photo of an author, or the first letter of the name. "classes" has the size. {% endcomment %}
-{% if author.photo %}<img src="{{ author.photo.url }}" alt="" width="{{ author.photo.width }}" height="{{ author.photo.height }}" class="{{ classes }} shrink-0 rounded-full object-cover">{% else %}<span class="{{ classes }} flex shrink-0 items-center justify-center rounded-full bg-peach font-bold en:font-semibold" aria-hidden="true">{{ author.initial }}</span>{% endif %}
+{% comment %}
+  The photo of an author, or the first letter of the name. "classes" has the size. Another object
+  with a photo can also be the author; then give the letter in "initial".
+{% endcomment %}
+{% if author.photo %}<img src="{{ author.photo.url }}" alt="" width="{{ author.photo.width }}" height="{{ author.photo.height }}" class="{{ classes }} shrink-0 rounded-full object-cover">{% else %}<span class="{{ classes }} flex shrink-0 items-center justify-center rounded-full bg-peach font-bold en:font-semibold" aria-hidden="true">{% firstof initial author.initial %}</span>{% endif %}

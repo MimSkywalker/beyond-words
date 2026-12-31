@@ -1,7 +1,11 @@
 from django import template
 from django.conf import settings
 
+from core.hero import render_marked
+
 register = template.Library()
+
+register.filter("orange_word", render_marked)
 
 
 @register.simple_tag

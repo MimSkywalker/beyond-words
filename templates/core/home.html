@@ -1,9 +1,55 @@
 {% extends "base.html" %}
+{% load content i18n static %}
+
+{% block meta %}
+  {% if site.intro %}<meta name="description" content="{{ site.intro }}">{% endif %}
+{% endblock %}
+
+{% block assets %}
+  {% if episodes %}<script src="{% static 'js/audio-player.js' %}" defer></script>{% endif %}
+{% endblock %}
 
 {% block content %}
-  {% firstof site.hero_title site.display_name as title %}
-  {% include "components/section_title.html" with title=title level=1 only %}
-  {% if site.hero_subtitle %}<p class="mt-8 text-[1.2em] leading-relaxed">{{ site.hero_subtitle }}</p>{% endif %}
-  {% if site.photo %}<img src="{{ site.photo.url }}" alt="{{ site.display_name }}" width="{{ site.photo.width }}" height="{{ site.photo.height }}" class="mt-8 h-auto w-60 rounded-xl">{% endif %}
-  {% if site.intro %}<div class="mt-8 max-w-190 space-y-4 leading-8">{{ site.intro|linebreaks }}</div>{% endif %}
+  <div data-hero>
+    <h1 class="section-title">{% firstof site.hero_title site.display_name as title %}{{ title|orange_word }}</h1>
+    {% if site.hero_subtitle %}<p class="mt-8 text-[1.2em] leading-relaxed">{{ site.hero_subtitle }}</p>{% endif %}
+    {% if show_resume %}
+      {% url "resume:index" as resume_url %}
+      {% translate "About me" as text %}
+      <p class="mt-8">{% include "components/button.html" with url=resume_url text=text arrow=True only %}</p>
+    {% endif %}
+  </div>
+
+  {% if introduction %}
+    <div class="mt-8 flex items-center gap-5" data-introduction>
+      {% if site.photo or introduction.initial %}{% include "components/author_photo.html" with author=site initial=introduction.initial classes="size-20" %}{% endif %}
+      <div>
+        {% if introduction.first_line %}<p class="font-bold">{{ introduction.first_line }}</p>{% endif %}
+        {% if introduction.second_line %}<p>{{ introduction.second_line }}</p>{% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if lessons %}
+    <section class="mt-14" data-lessons>
+      {% translate "Latest Lessons" as title %}
+      {% include "components/section_title.html" with title=title only %}
+      <p class="mt-4"><a href="{% url 'school:index' %}" class="underline">{% translate "View all" %}</a></p>
+      <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {% for item in lessons %}{% include "components/content_card.html" with label=item.topic.name level=3 %}{% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% if episodes %}
+    <section class="mt-14" data-podcast>
+      {% blocktranslate asvar title with name=site.podcast_title trimmed %}
+        Latest Episodes of the {{ name }} Podcast
+      {% endblocktranslate %}
+      {% include "components/section_title.html" with title=title only %}
+      <div class="mt-8 grid gap-3">
+        {% for episode in episodes %}{% include "school/episode_row.html" %}{% endfor %}
+      </div>
+    </section>
+  {% endif %}
 {% endblock %}
