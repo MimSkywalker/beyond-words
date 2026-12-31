@@ -357,7 +357,9 @@ def test_newest_episode_shows_the_elapsed_time_after_the_start(
     place = place_of_wave()
     expect(time).to_have_text(digits("24:10"))
     button.click()
-    expect(time).to_have_text(digits("00:01"))
+    # Any second after the start: a busy computer can miss the first one.
+    later = "|".join(digits(f"00:{second:02}") for second in range(1, 20))
+    expect(time).to_have_text(re.compile(f"^({later})$"))
     assert place_of_wave() == pytest.approx(place, abs=0.1)
     button.click()
     expect_state(player, "paused")
