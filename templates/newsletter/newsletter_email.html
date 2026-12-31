@@ -1,19 +1,19 @@
 {% extends "newsletter/email_base.html" %}
 {% load i18n %}
 
-{% block lead %}{% if summary %}<p style="margin: 16px 0 0;">{{ summary }}</p>{% endif %}{% endblock %}
+{% block lead %}{{ summary }}{% endblock %}
 
 {% block body %}
   {{ body }}
   {% if lessons %}
     {% translate "Lessons" as title %}
     {% translate "Read the lesson" as link_text %}
-    {% include "newsletter/email_items.html" with items=lessons width=150 height=112 %}
+    {% include "newsletter/email_items.html" with items=lessons width=150 width_percent="32%" %}
   {% endif %}
   {% if episodes %}
     {% translate "Podcast" as title %}
     {% translate "Listen to the episode" as link_text %}
-    {% include "newsletter/email_items.html" with items=episodes width=96 height=96 %}
+    {% include "newsletter/email_items.html" with items=episodes width=96 width_percent="22%" %}
   {% endif %}
   {% if all_url %}
     {% translate "See all lessons" as text %}

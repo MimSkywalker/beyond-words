@@ -1,13 +1,14 @@
 {% comment %} The lessons or the episodes in an email, each in its own card. {% endcomment %}
-<h2 style="margin: 24px 0 12px; font-size: 20px; line-height: 1.6;">{{ title }}</h2>
+<h2 style="margin: 32px 0 0; font-size: 19px; line-height: 1.8;">{{ title }}</h2>
+{% include "newsletter/email_line.html" with width=48 height=3 margin="4px 0 16px" only %}
 {% for item in items %}
   <table role="presentation" dir="{{ direction }}" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="margin: 0 0 16px; border-collapse: separate; background-color: #FFFFFF; border: 1px solid #E4E5E2; border-radius: 12px;">
     <tr>
-      {% if item.image %}<td width="{{ width }}" valign="top" style="padding: 16px;"><a href="{{ item.url }}"><img src="{{ item.image }}" alt="" width="{{ width }}" height="{{ height }}" style="display: block; border: 0; border-radius: 8px;"></a></td>{% endif %}
-      <td align="{{ side }}" valign="middle" style="padding: 16px; text-align: {{ side }};">
+      {% if item.image %}<td width="{{ width_percent }}" valign="middle" style="width: {{ width_percent }}; padding: 16px; padding-{{ other_side }}: 4px;"><a href="{{ item.url }}"><img src="{{ item.image }}" alt="" width="{{ width }}" style="display: block; width: 100%; max-width: {{ width }}px; height: auto; border: 0; border-radius: 8px;"></a></td>{% endif %}
+      <td align="{{ side }}" valign="middle" style="padding: 14px 16px; text-align: {{ side }}; line-height: 1.9;">
         <span style="font-size: 14px;">{{ item.details|join:" · " }}</span><br>
-        <strong style="font-size: 17px;">{{ item.title }}</strong><br>
-        <a href="{{ item.url }}" style="color: #444441;">{{ link_text }}</a>
+        <strong style="font-size: 16px;">{{ item.title }}</strong><br>
+        <a href="{{ item.url }}" style="color: #444441; font-size: 15px; text-decoration: none; border-bottom: 2px solid #F0803C;">{{ link_text }}</a>
       </td>
     </tr>
   </table>

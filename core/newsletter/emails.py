@@ -3,6 +3,7 @@
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
+from django.templatetags.static import static
 from django.utils.translation import gettext, override
 
 from core.formatting import format_minutes, format_reading_time
@@ -22,6 +23,8 @@ def email_context(language, subject):
         "direction": "rtl" if is_persian else "ltr",
         # Some mail programs do not know the words "start" and "end".
         "side": "right" if is_persian else "left",
+        "other_side": "left" if is_persian else "right",
+        "banner_url": full_url(static(f"images/newsletter-{language}.png")),
         "subject": subject,
     }
 

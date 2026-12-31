@@ -1,0 +1,10 @@
+<!-- The drawing at the top of the newsletter emails. Mail programs cannot show an SVG, so the site
+     uses two pictures of it: static/images/newsletter-fa.png, and its mirror newsletter-en.png. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -15 200 220" width="200" height="220">
+  <circle cx="0" cy="205" r="149" fill="#F6D9C8"/>
+  <circle cx="0" cy="205" r="80" fill="#BEC5CA"/>
+  <g fill="none" stroke="#F0803C" stroke-width="1.8">
+    <circle cx="0" cy="205" r="186"/>
+    <circle cx="110" cy="71" r="84"/>
+  </g>
+</svg>
