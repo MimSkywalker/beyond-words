@@ -1,0 +1,19 @@
+{% load i18n icons %}
+{% comment %}
+  Where the podcast can also be heard: only the links that are filled in, and the feed. They are
+  buttons, or with boxed=True a card.
+{% endcomment %}
+{% if boxed %}
+  <section class="card px-5 pt-4.5 pb-4 xl:px-7">
+    <h2 class="text-[18px] leading-9 font-bold en:text-[21px] en:font-semibold lg:text-[19px]">{% translate "Listen on" %}</h2>
+    <ul class="mt-1 divide-y divide-border" data-platforms>
+      {% for link in platform_links %}<li><a href="{{ link.url }}" target="_blank" rel="noopener" class="flex min-h-13.5 items-center gap-3 decoration-orange decoration-2 underline-offset-8 hover:underline">{% icon link.platform.icon "size-5" %}<span class="min-w-0 flex-1">{{ link.platform.label }}</span>{% icon "external-link" "size-[18px] opacity-80" %}</a></li>{% endfor %}
+      <li><a href="{% url 'podcast_feed' %}" target="_blank" rel="noopener" class="flex min-h-13.5 items-center gap-3 decoration-orange decoration-2 underline-offset-8 hover:underline">{% icon "rss" "size-5" %}<span class="min-w-0 flex-1">{% translate "RSS feed" %}</span>{% icon "external-link" "size-[18px] opacity-80" %}</a></li>
+    </ul>
+  </section>
+{% else %}
+  <ul class="flex flex-wrap gap-2.5 lg:gap-3.5" data-platforms>
+    {% for link in platform_links %}<li class="max-lg:grow"><a href="{{ link.url }}" target="_blank" rel="noopener" class="pill">{% icon link.platform.icon "size-5" %}{% blocktranslate with name=link.platform.label %}Listen on {{ name }}{% endblocktranslate %}</a></li>{% endfor %}
+    <li class="max-lg:grow"><a href="{% url 'podcast_feed' %}" target="_blank" rel="noopener" class="pill">{% icon "rss" "size-5" %}{% translate "RSS feed" %}</a></li>
+  </ul>
+{% endif %}

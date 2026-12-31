@@ -1,2 +1,2 @@
-{% comment %} The peach label of a topic. {% endcomment %}
-<span class="label">{{ text }}</span>
+{% comment %} The peach label of a topic, or with shape="square" the number of an episode. {% endcomment %}
+<span class="label{% if shape == 'square' %} label-square{% endif %}">{{ text }}</span>

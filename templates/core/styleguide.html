@@ -6,7 +6,7 @@
 {% block meta %}<meta name="robots" content="noindex">{% endblock %}
 
 {% block assets %}
-  {% include "components/content_assets.html" with has_math=result.has_math has_mermaid=result.has_mermaid only %}
+  {% include "components/content_assets.html" with has_math=result.has_math has_mermaid=result.has_mermaid audio=True only %}
   {% if editors %}
     <link rel="stylesheet" href="{% static 'unfold/fonts/material-symbols/styles.css' %}">
     {{ editors.media }}
@@ -78,6 +78,10 @@
       </div>
     </div>
     <div class="mt-8">{% include "components/author_box.html" with author=author only %}</div>
+    <div class="mt-8 grid gap-4" data-episodes>
+      {% include "components/audio_player.html" %}
+      {% include "school/episode_row.html" %}
+    </div>
   </section>
 
   <section class="mt-16 lg:mt-23">

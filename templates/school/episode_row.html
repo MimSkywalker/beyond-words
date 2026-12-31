@@ -1,0 +1,18 @@
+{% load formatting i18n icons %}
+{% comment %} One episode in a list. The button plays it here, and the title opens its page. {% endcomment %}
+<article class="player card px-4 lg:px-5.5" data-episode data-player data-state="paused">
+  <div class="flex items-center gap-3.5 py-4 lg:gap-5">
+    {% include "school/episode_logo.html" with classes="size-15 shrink-0 rounded-lg border border-border object-cover" lazy=True %}
+    <div class="grid min-w-0 flex-1 gap-y-1.5 lg:flex lg:items-center lg:gap-x-6.5">
+      <p class="flex flex-wrap items-center gap-x-2.5 text-[15px] text-text/85 en:text-[17px] lg:contents lg:text-[16px] lg:en:text-[18px]">
+        <span class="lg:-me-1.5 lg:shrink-0">{% include "components/label.html" with text=episode.label shape="square" only %}</span>
+        <span class="lg:order-1 lg:shrink-0" data-duration-text>{{ episode.duration|duration_minutes }}</span>
+      </p>
+      <h3 class="text-pretty text-[17px] leading-7 font-bold en:text-[20px] en:font-semibold lg:text-[21px] lg:leading-8 en:lg:text-[24px]"><a href="{{ episode.get_absolute_url }}" class="decoration-orange decoration-2 underline-offset-8 hover:underline">{{ episode.title }}</a></h3>
+    </div>
+    <p class="hidden w-39 shrink-0 items-center gap-2.5 text-[16px] text-text/85 en:text-[18px] lg:flex en:lg:w-48" data-date>{% icon "calendar" "size-[15px]" %}{{ episode.published_at|site_date }}</p>
+    {% include "components/play_button.html" with classes="size-11.5" title=episode.title only %}
+  </div>
+  {% include "components/player_audio.html" %}
+  {% include "components/player_status.html" %}
+</article>

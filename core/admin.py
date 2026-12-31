@@ -140,7 +140,7 @@ class SiteSettingsAdmin(
     TranslationAdmin,
 ):
     menu_icon = "tune"
-    left_to_right_fields = ["email", "message_email", "phone"]
+    left_to_right_fields = ["email", "message_email", "phone", "podcast_owner_email"]
     link_fields = [section.flag for section in SECTIONS if section.flag]
     # A link typed without "https://" gets it, instead of the old "http://".
     formfield_overrides = {models.URLField: {"assume_scheme": "https"}}
@@ -157,6 +157,22 @@ class SiteSettingsAdmin(
                     "linkedin_url",
                     "google_scholar_url",
                     "researchgate_url",
+                ]
+            },
+        ),
+        (
+            _("Podcast"),
+            {
+                "fields": [
+                    "podcast_name",
+                    "podcast_description",
+                    "podcast_cover",
+                    "podcast_category",
+                    "podcast_owner_email",
+                    "podcast_castbox_url",
+                    "podcast_telegram_url",
+                    "podcast_apple_podcasts_url",
+                    "podcast_spotify_url",
                 ]
             },
         ),

@@ -1,0 +1,3 @@
+{% load i18n icons %}
+{% comment %} The link beside the title of some episodes. On a phone it is a button below them. {% endcomment %}
+<a href="{% url 'school:podcast' %}" class="flex min-h-14 items-center justify-center gap-3.5 rounded-full border border-text px-5 hover:bg-text/8 lg:col-start-2 lg:row-start-1 lg:min-h-0 lg:self-end lg:rounded-none lg:border-0 lg:px-0 lg:pb-3 lg:decoration-orange lg:decoration-2 lg:underline-offset-8 lg:hover:bg-transparent lg:hover:underline">{% translate "All episodes" %}{% icon "arrow-right" "size-[18px] rtl:-scale-x-100" %}</a>

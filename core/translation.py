@@ -5,7 +5,16 @@ from .models import Author, ContentModel, FAQItem, MediaImage, SiteSettings, Top
 
 @register(SiteSettings)
 class SiteSettingsTranslationOptions(TranslationOptions):
-    fields = ("site_name", "tagline", "intro", "hero_title", "hero_subtitle", "footer_text")
+    fields = (
+        "site_name",
+        "tagline",
+        "intro",
+        "hero_title",
+        "hero_subtitle",
+        "footer_text",
+        "podcast_name",
+        "podcast_description",
+    )
 
 
 @register(MediaImage)

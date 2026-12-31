@@ -331,7 +331,7 @@ def test_reading_and_deleting_do_not_change_the_limit_code(fateme):
 # The link in the email
 
 
-@pytest.mark.parametrize("host", ["localhost:8001", "www.example.com"])
+@pytest.mark.parametrize("host", ["localhost:8010", "www.example.com"])
 def test_link_in_the_email_opens_the_message(client, mailoutbox, settings, host):
     settings.ALLOWED_HOSTS = ["localhost", "www.example.com"]
     SiteSettings(show_contact=True, message_email="private@example.com").save()

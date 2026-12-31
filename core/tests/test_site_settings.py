@@ -81,7 +81,13 @@ def test_admin_opens_the_form_directly(fateme):
     assert "//ajax.googleapis.com" not in page
 
     response = fateme.post(
-        add_url, {"site_name_en": "Fateme", "show_resume": "on", "telegram_url": "example.com/a"}
+        add_url,
+        {
+            "site_name_en": "Fateme",
+            "show_resume": "on",
+            "telegram_url": "example.com/a",
+            "podcast_category": "Education",
+        },
     )
     assert response.status_code == 302
     saved = SiteSettings.objects.get()
@@ -108,7 +114,11 @@ def test_admin_has_the_two_emails_next_to_each_other(fateme):
 
     fateme.post(
         reverse("admin:core_sitesettings_add"),
-        {"email": "public@example.com", "message_email": "private@example.com"},
+        {
+            "email": "public@example.com",
+            "message_email": "private@example.com",
+            "podcast_category": "Education",
+        },
     )
     saved = SiteSettings.objects.get()
     assert (saved.email, saved.message_email) == ("public@example.com", "private@example.com")

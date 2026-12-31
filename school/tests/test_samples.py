@@ -1,12 +1,13 @@
 import pytest
 from django.core.management import call_command
+from mutagen.mp3 import MPEGInfo
 from PIL import Image
 
 from core.models import MediaImage, SiteSettings, Topic
 from school import demo
-from school.models import Lesson
+from school.models import Episode, Lesson
 
-from .factories import LessonFactory
+from .factories import EpisodeFactory, LessonFactory
 
 pytestmark = pytest.mark.django_db
 
@@ -93,3 +94,69 @@ def test_demo_runs_again_without_copies_and_reset_keeps_changed_lessons(seed_dem
     assert Topic.objects.count() == 6
     files = {folder: len(list((settings.MEDIA_ROOT / folder).iterdir())) for folder in ["covers"]}
     assert files == {"covers": len(demo.COVERS)}
+
+
+def test_demo_podcast_has_what_the_pages_need(seed_demo, client, settings):
+    seed_demo()
+    episodes = Episode.objects.published()
+    assert [episode.number for episode in episodes] == list(range(12, 0, -1))
+    assert [episode.number for episode in episodes.visible_in("en")] == [12, 11, 10, 5, 1]
+    assert all(episode.text_warnings == () for episode in episodes)
+    assert {episode.cover_side for episode in episodes} == {1400}
+    latest = episodes[0]
+    assert latest.questions.count() == 3
+    assert "callout-reading" in latest.body_html_fa
+    assert 'href="/fa/school/lessons/metaphor-and-the-human-mind/"' in latest.body_html_fa
+    assert 'href="/en/school/lessons/metaphor-and-the-human-mind/"' in latest.body_html_en
+
+    audio = settings.MEDIA_ROOT / demo.AUDIO_NAME
+    assert latest.audio_url == f"http://localhost:{settings.DEV_PORT}/media/{demo.AUDIO_NAME}"
+    assert latest.file_size == audio.stat().st_size
+    with audio.open("rb") as file:
+        assert round(MPEGInfo(file).length) == demo.AUDIO_SECONDS
+    assert SiteSettings.load().podcast_cover.width == 1400
+    for path in ["/fa/school/", "/en/school/podcast/", "/podcast/feed.xml"]:
+        assert client.get(path).status_code == 200
+
+
+def test_demo_podcast_keeps_what_a_person_wrote(seed_demo, settings):
+    SiteSettings(show_school=True, podcast_name_fa="نام خودم").save()
+    EpisodeFactory(number=3, title_fa="قسمت خودم")
+    seed_demo()
+    assert SiteSettings.load().podcast_description_fa in (None, "")
+    assert Episode.objects.get(number=3).title_fa == "قسمت خودم"
+    assert Episode.objects.count() == 12
+
+    changed = Episode.objects.get(number=5)
+    changed.summary_fa = "خلاصهٔ تازه"
+    changed.save()
+    seed_demo("--reset")
+    assert Episode.objects.get(number=5).summary_fa == "خلاصهٔ تازه"
+    assert Episode.objects.get(number=3).title_fa == "قسمت خودم"
+    assert SiteSettings.load().podcast_name_fa == "نام خودم"
+    assert Episode.objects.count() == 12
+    assert len(list((settings.MEDIA_ROOT / "podcast").iterdir())) == 1
+
+
+def test_demo_audio_follows_the_port_and_changes_nothing_else(seed_demo, settings):
+    settings.DEV_PORT = 8001
+    seed_demo()
+    real = EpisodeFactory(number=100, audio_url="https://audio.example.com/demo-silence.mp3")
+    before = {item["id"]: item for item in Episode.objects.values()}
+    settings.DEV_PORT = 8010
+    seed_demo()
+    after = {item["id"]: item for item in Episode.objects.values()}
+    assert before.pop(real.pk) == after.pop(real.pk)
+    assert len(after) == 12
+    for key, item in after.items():
+        assert item.pop("audio_url") == f"http://localhost:8010/media/{demo.AUDIO_NAME}"
+        before[key].pop("audio_url")
+        assert item == before[key]
+
+
+def test_reset_empties_the_podcast_settings_of_the_demo(seed_demo):
+    seed_demo()
+    demo.reset()
+    assert not any(getattr(SiteSettings.load(), name) for name in demo.podcast_fields())
+    assert not Episode.objects.exists()
+    assert not Topic.objects.exists()

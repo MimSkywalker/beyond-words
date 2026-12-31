@@ -115,6 +115,12 @@ def test_page_with_a_diagram_lets_the_browser_load_only_our_files(settings, medi
     template = "components/content_assets.html"
     page = render_to_string(template, {"has_mermaid": True})
     assert f"img-src 'self' {source}" in page
+    assert "https:;" not in page
+    # Only a page with a player lets the browser play audio of other sites, and nothing else.
+    with_audio = render_to_string(template, {"has_mermaid": True, "audio": True})
+    own_media = "" if media_url.startswith("/") else media_url
+    assert f"media-src 'self' {own_media} https:;" in with_audio
+    assert with_audio.replace(" https:;", ";") == page
     assert "Content-Security-Policy" not in render_to_string(template, {"has_math": True})
 
 

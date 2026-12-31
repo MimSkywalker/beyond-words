@@ -1,0 +1,6 @@
+{% load formatting i18n %}
+{% comment %} Jumps back or forward. "seconds" is negative for back, and "number" is the text on it. {% endcomment %}
+<button type="button" class="skip-button" aria-label="{{ label }}" data-skip="{{ seconds }}">
+  <svg viewBox="0 0 36 36" aria-hidden="true"{% if seconds > 0 %} class="-scale-x-100"{% endif %}><path d="M4 17.6A14 14 0 1 0 11.2 7.4M11 1.2v7.4h6.6" /></svg>
+  <span aria-hidden="true">{{ number|site_digits }}</span>
+</button>

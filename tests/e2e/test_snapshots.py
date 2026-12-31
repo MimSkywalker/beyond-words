@@ -171,6 +171,23 @@ def test_school(watched_page, live_server, width, name, path, language):
     check_snapshot(page.locator("main > .site-container"), f"lesson-{language}-{width}")
 
 
+@pytest.mark.usefixtures("demo_school")
+@pytest.mark.parametrize("language", ["fa", "en"])
+@pytest.mark.parametrize(
+    ("name", "path"),
+    [("podcast", ""), ("episode", "metaphor-in-everyday-speech/")],
+    ids=["podcast", "episode"],
+)
+def test_podcast(watched_page, live_server, width, name, path, language):
+    page = watched_page
+    page.goto(f"{live_server.url}/{language}/school/podcast/{path}", wait_until="networkidle")
+    for image in page.locator("main img").all():
+        image.scroll_into_view_if_needed()
+        expect(image).not_to_have_js_property("naturalWidth", 0)
+    page.evaluate("scrollTo(0, 0)")
+    check_snapshot(page.locator("main"), f"{name}-{language}-{width}")
+
+
 @pytest.mark.parametrize("language", ["fa", "en"])
 def test_contact(watched_page, live_server, width, language):
     restore_default_services()

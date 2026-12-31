@@ -1,0 +1,9 @@
+{% load i18n %}
+{% comment %}
+  The button that plays an episode here. With "title", its name for screen readers also names the
+  episode, because a list has many of these buttons.
+{% endcomment %}
+{% if title %}{% blocktranslate asvar play_text %}Play {{ title }}{% endblocktranslate %}{% blocktranslate asvar pause_text %}Pause {{ title }}{% endblocktranslate %}{% else %}{% translate "Play" as play_text %}{% translate "Pause" as pause_text %}{% endif %}
+<button type="button" class="play-button player-ui {{ classes }}" aria-label="{{ play_text }}" data-toggle data-play="{{ play_text }}" data-pause="{{ pause_text }}">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-sign" d="M7.5 5.2v13.6a.6.6 0 0 0 .92.5l10.6-6.8a.6.6 0 0 0 0-1L8.42 4.7a.6.6 0 0 0-.92.5z" /><path class="pause-sign" d="M7.9 5h1.7a.8.8 0 0 1 .8.8v12.4a.8.8 0 0 1-.8.8H7.9a.8.8 0 0 1-.8-.8V5.8a.8.8 0 0 1 .8-.8zm6.5 0h1.7a.8.8 0 0 1 .8.8v12.4a.8.8 0 0 1-.8.8h-1.7a.8.8 0 0 1-.8-.8V5.8a.8.8 0 0 1 .8-.8z" /></svg>
+</button>

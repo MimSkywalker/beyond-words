@@ -1,4 +1,4 @@
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 
 import pytest
 from django.template import Context, Template
@@ -29,6 +29,11 @@ def render(filter_name, value, language):
         ("site_digits", "2nd", "۲nd", "2nd"),
         ("site_digits", 0, "۰", "0"),
         ("reading_time", 8, "۸ دقیقه", "8 min read"),
+        ("duration_minutes", timedelta(minutes=24, seconds=10), "۲۴ دقیقه", "24 min"),
+        ("duration_minutes", timedelta(seconds=20), "۱ دقیقه", "1 min"),
+        ("duration_clock", timedelta(minutes=24, seconds=10), "۲۴:۱۰", "24:10"),
+        ("duration_clock", timedelta(seconds=9), "۰۰:۰۹", "00:09"),
+        ("duration_clock", timedelta(hours=1, minutes=5, seconds=9), "۱:۰۵:۰۹", "1:05:09"),
     ],
 )
 def test_filter_in_both_languages(filter_name, value, persian, english):

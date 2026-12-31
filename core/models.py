@@ -12,12 +12,13 @@ from django.db.models.signals import post_delete, post_save
 from django.dispatch import receiver
 from django.utils import timezone
 from django.utils.text import slugify
-from django.utils.translation import gettext
+from django.utils.translation import gettext, pgettext_lazy
 from django.utils.translation import gettext_lazy as _
 
 from .fields import PreparedImageField
 from .markdown import render_markdown
 from .markdown.links import IMAGE_NAME
+from .validators import validate_podcast_cover
 
 
 class SiteSettings(models.Model):
@@ -27,6 +28,19 @@ class SiteSettings(models.Model):
     # Each server process has its own cache. This is the longest time
     # that another process can still show the old values after a change.
     CACHE_SECONDS = 60
+
+    class PodcastCategory(models.TextChoices):
+        """Some of the categories of Apple Podcasts, which other apps use too.
+
+        The part after the slash is a subcategory. The feed needs the English names.
+        """
+
+        EDUCATION = "Education", pgettext_lazy("podcast category", "Education")
+        COURSES = "Education/Courses", _("Education: courses")
+        LANGUAGE_LEARNING = "Education/Language Learning", _("Education: language learning")
+        SCIENCE = "Science", _("Science")
+        SOCIAL_SCIENCES = "Science/Social Sciences", _("Science: social sciences")
+        SOCIETY = "Society & Culture", _("Society and culture")
 
     site_name = models.CharField(_("site name"), max_length=100, blank=True)
     tagline = models.CharField(
@@ -69,6 +83,43 @@ class SiteSettings(models.Model):
     google_scholar_url = models.URLField(_("Google Scholar link"), blank=True)
     researchgate_url = models.URLField(_("ResearchGate link"), blank=True)
 
+    podcast_name = models.CharField(
+        _("podcast name"),
+        max_length=100,
+        blank=True,
+        help_text=_("If it is empty, the name of the linguistics school is used."),
+    )
+    podcast_description = models.TextField(
+        _("podcast description"),
+        blank=True,
+        help_text=_("One or two sentences, for the podcast page and the podcast apps."),
+    )
+    podcast_cover = PreparedImageField(
+        _("podcast cover"),
+        upload_to="podcast",
+        blank=True,
+        validators=[validate_podcast_cover],
+        help_text=_("A square JPG or PNG image, from 1400 to 3000 pixels on each side."),
+    )
+    podcast_category = models.CharField(
+        _("podcast category"),
+        max_length=50,
+        choices=PodcastCategory.choices,
+        default=PodcastCategory.EDUCATION,
+    )
+    podcast_owner_email = models.EmailField(
+        _("email of the podcast owner"),
+        blank=True,
+        help_text=_(
+            "Warning: everyone can read this address in the feed. Podcast apps send a code to it "
+            "when you register the podcast. Leave it empty until an app asks for it."
+        ),
+    )
+    podcast_castbox_url = models.URLField(_("podcast on Castbox"), blank=True)
+    podcast_telegram_url = models.URLField(_("podcast on Telegram"), blank=True)
+    podcast_apple_podcasts_url = models.URLField(_("podcast on Apple Podcasts"), blank=True)
+    podcast_spotify_url = models.URLField(_("podcast on Spotify"), blank=True)
+
     show_resume = models.BooleanField(_("show the résumé"), default=False)
     show_publications = models.BooleanField(_("show the publications"), default=False)
     show_school = models.BooleanField(_("show the linguistics school"), default=False)
@@ -92,6 +143,10 @@ class SiteSettings(models.Model):
     @property
     def display_name(self):
         return self.site_name or gettext("Fateme Ebrahimipur")
+
+    @property
+    def podcast_title(self):
+        return self.podcast_name or gettext("Linguistics School")
 
     @property
     def phone_link(self):
