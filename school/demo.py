@@ -18,6 +18,7 @@ from django.utils.dateparse import parse_duration
 from PIL import Image, ImageDraw
 
 from core.models import FAQItem, MediaImage, SiteSettings, Topic
+from core.newsletter import demo as newsletter
 from core.rerender import rerender_content
 
 from .models import Episode, Lesson, LessonAttachment
@@ -503,6 +504,7 @@ def seed():
             seed_lesson(slug)
     seed_episodes()
     seed_podcast_settings()
+    newsletter.add_items()
     # The links to newer lessons are only found now.
     rerender_content(only_with_links=True)
     if not SiteSettings.load().show_school:

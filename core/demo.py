@@ -9,6 +9,7 @@ from django.core.files.base import ContentFile
 from PIL import Image, ImageDraw
 
 from .models import Author, MediaImage, SiteSettings
+from .newsletter import demo as newsletter
 
 PHOTO_NAME = "demo-portrait.png"
 
@@ -254,15 +255,17 @@ def reset_author():
 def seed():
     seed_images()
     seed_author()
+    newsletter.seed()
     return seed_settings()
 
 
 def reset():
-    """Delete the demo images and the site settings.
+    """Delete the demo images, the demo newsletters and the site settings.
 
     The settings are deleted even if they are real: there is only one row to put the demo in.
     """
     reset_author()
+    newsletter.reset()
     for name in IMAGES:
         MediaImage.objects.filter(name=name).delete()
     SiteSettings.objects.all().delete()
