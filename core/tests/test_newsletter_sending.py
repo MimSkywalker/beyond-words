@@ -260,8 +260,11 @@ def test_second_run_at_the_same_moment_sends_nothing(mailoutbox):
         assert not mailoutbox
         assert Delivery.objects.get().status == Status.WAITING
     finally:
-        # The end of a process frees its lock.
+        # The end of a process frees its lock, a few milliseconds later. This waits for it.
         other.close()
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT pg_advisory_lock(%s)", [sending.LOCK])
+            cursor.execute("SELECT pg_advisory_unlock(%s)", [sending.LOCK])
     send_waiting()
     assert len(mailoutbox) == 1
     # And this run gave its own lock back.

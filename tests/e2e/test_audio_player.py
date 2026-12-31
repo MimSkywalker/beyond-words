@@ -112,8 +112,18 @@ def colors_of_wave(page):
     return columns(orange, everywhere), columns(gray, everywhere), handle
 
 
+def colors_when_handle_is_drawn(page):
+    """Look again for a short time: on a busy computer a picture can be older than the page."""
+    for _ in range(50):
+        colors = colors_of_wave(page)
+        if colors[2] is not None:
+            break
+        page.wait_for_timeout(100)
+    return colors
+
+
 def assert_wave_is_at_the_end(page):
-    orange, gray, handle = colors_of_wave(page)
+    orange, gray, handle = colors_when_handle_is_drawn(page)
     assert gray == []
     width = page.locator(".wave-bars").bounding_box()["width"]
     assert handle == pytest.approx(width, abs=1)
@@ -196,7 +206,7 @@ def test_orange_part_of_the_wave_ends_at_the_handle(page, site, episode, path, s
         slider.blur()
 
     move("725")
-    orange, gray, handle = colors_of_wave(page)
+    orange, gray, handle = colors_when_handle_is_drawn(page)
     assert handle == pytest.approx(width / 2, abs=1)
     assert orange[-1] <= handle <= gray[0] + 1
     # Bars that are lower than the handle are hidden behind it.
