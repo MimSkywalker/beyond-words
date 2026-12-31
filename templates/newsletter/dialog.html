@@ -1,0 +1,21 @@
+{% load i18n formatting %}
+{% comment %} The question in the dialogs of a newsletter in the panel. {% endcomment %}
+<p>
+  {% if is_test %}
+    {% if address %}{% translate "The test goes to this address:" %} <strong dir="ltr">{{ address }}</strong>{% else %}{% translate "Write your email in your user account first. Nothing was sent." %}{% endif %}
+  {% elif is_again %}
+    {% blocktranslate count count=count with number=count|site_digits trimmed %}
+      {{ number }} failed email will be tried again.
+    {% plural %}
+      {{ number }} failed emails will be tried again.
+    {% endblocktranslate %}
+  {% elif count %}
+    <strong data-count>{% blocktranslate count count=count with number=count|site_digits trimmed %}
+      This newsletter goes to {{ number }} subscriber.
+    {% plural %}
+      This newsletter goes to {{ number }} subscribers.
+    {% endblocktranslate %}</strong> {% translate "newsletter language" %}: {{ language }}
+  {% else %}
+    {% translate "Nothing was sent: this language has no confirmed subscriber." %}
+  {% endif %}
+</p>

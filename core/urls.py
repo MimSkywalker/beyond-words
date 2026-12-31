@@ -23,4 +23,9 @@ urlpatterns = [
         newsletter.UnsubscribeView.as_view(),
         name="newsletter_unsubscribe",
     ),
+    path(
+        "newsletter/view/<uuid:public_id>/",
+        newsletter.NewsletterWebView.as_view(),
+        name="newsletter_web",
+    ),
 ]

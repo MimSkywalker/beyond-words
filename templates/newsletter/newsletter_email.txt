@@ -1,0 +1,23 @@
+{% load i18n %}{% autoescape off %}{{ subject }}
+{% if summary %}
+{{ summary }}
+{% endif %}
+{{ body_text }}
+{% if lessons %}
+{% translate "Lessons" %}
+{% for item in lessons %}
+- {{ item.title }} ({{ item.details|join:" · " }})
+  {{ item.url }}
+{% endfor %}{% endif %}{% if episodes %}
+{% translate "Podcast" %}
+{% for item in episodes %}
+- {{ item.title }} ({{ item.details|join:" · " }})
+  {{ item.url }}
+{% endfor %}{% endif %}
+---
+{% blocktranslate with name=site.display_name trimmed %}
+  You received this email because you are subscribed to the newsletter of {{ name }}.
+{% endblocktranslate %}
+{% translate "Unsubscribe" %}: {{ unsubscribe_url }}
+{% translate "View in browser" %}: {{ web_url }}
+{% endautoescape %}

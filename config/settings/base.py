@@ -151,4 +151,9 @@ if EMAIL_USE_TLS and EMAIL_USE_SSL:
     raise ImproperlyConfigured("Only one of EMAIL_USE_TLS and EMAIL_USE_SSL can be on.")
 # Seconds for each step with the mail server. The visitor waits for it after sending a message.
 EMAIL_TIMEOUT = env.int("EMAIL_TIMEOUT", default=5)
+# The most emails of the newsletter in any 60 minutes. It must be below the limit of the mail
+# server, because the emails of the forms are not counted.
+NEWSLETTER_HOURLY_LIMIT = env.int("NEWSLETTER_HOURLY_LIMIT", default=100)
+if NEWSLETTER_HOURLY_LIMIT < 1:
+    raise ImproperlyConfigured("NEWSLETTER_HOURLY_LIMIT must be 1 or more.")
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="webmaster@localhost")

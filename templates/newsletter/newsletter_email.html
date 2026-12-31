@@ -1,0 +1,28 @@
+{% extends "newsletter/email_base.html" %}
+{% load i18n %}
+
+{% block lead %}{% if summary %}<p style="margin: 16px 0 0;">{{ summary }}</p>{% endif %}{% endblock %}
+
+{% block body %}
+  {{ body }}
+  {% if lessons %}
+    {% translate "Lessons" as title %}
+    {% translate "Read the lesson" as link_text %}
+    {% include "newsletter/email_items.html" with items=lessons width=150 height=112 %}
+  {% endif %}
+  {% if episodes %}
+    {% translate "Podcast" as title %}
+    {% translate "Listen to the episode" as link_text %}
+    {% include "newsletter/email_items.html" with items=episodes width=96 height=96 %}
+  {% endif %}
+  {% if all_url %}
+    {% translate "See all lessons" as text %}
+    {% include "newsletter/email_button.html" with url=all_url text=text only %}
+  {% endif %}
+{% endblock %}
+
+{% block footer %}
+  {% if unsubscribe_url %}{% blocktranslate with name=site.display_name trimmed %}
+    You received this email because you are subscribed to the newsletter of {{ name }}.
+  {% endblocktranslate %}<br><a href="{{ unsubscribe_url }}" style="color: #444441;">{% translate "Unsubscribe" %}</a> · <a href="{{ web_url }}" style="color: #444441;">{% translate "View in browser" %}</a>{% else %}{{ block.super }}{% endif %}
+{% endblock %}

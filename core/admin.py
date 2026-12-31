@@ -461,6 +461,9 @@ class AuthorAdmin(LeftToRightMixin, LanguageLabelsMixin, ModelAdmin, Translation
         return super().has_delete_permission(request, obj) and not is_default
 
 
+# In this place, the newsletter comes after the other items of the menu.
+from .newsletter import admin as newsletter_admin  # noqa: E402, F401
+
 # There is one role on this site, so groups and single permissions only add noise.
 admin.site.unregister(Group)
 admin.site.unregister(User)

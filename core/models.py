@@ -1,6 +1,7 @@
 import re
 import secrets
 import unicodedata
+import uuid
 
 from django.conf import settings
 from django.contrib.contenttypes.fields import GenericForeignKey
@@ -767,3 +768,89 @@ class Subscriber(models.Model):
 
     def __str__(self):
         return self.email
+
+
+class Newsletter(TimeStampedModel):
+    """One newsletter. After "Send to all" nobody can change it."""
+
+    class Status(models.TextChoices):
+        DRAFT = "draft", _("Draft")
+        QUEUED = "queued", _("Being sent")
+        SENT = "sent", pgettext_lazy("newsletter", "Sent")
+
+    language = models.CharField(
+        _("language"),
+        max_length=2,
+        choices=settings.LANGUAGES,
+        default="fa",
+        help_text=_("Only the subscribers of this language get it."),
+    )
+    subject = models.CharField(_("email subject"), max_length=200)
+    summary = models.CharField(
+        _("short summary"),
+        max_length=300,
+        blank=True,
+        help_text=_("One sentence under the title. You can leave it empty."),
+    )
+    body_md = models.TextField(
+        _("text"),
+        help_text=_(
+            "You can use Markdown for paragraphs, headings, bold text, lists and links. "
+            "Mail programs do not show pictures in the text, formulas and diagrams."
+        ),
+    )
+    # Names and not classes, because the school uses the models of this file.
+    lessons = models.ManyToManyField("school.Lesson", blank=True, verbose_name=_("lessons"))
+    episodes = models.ManyToManyField(
+        "school.Episode", blank=True, verbose_name=_("podcast episodes")
+    )
+    status = models.CharField(
+        _("status"), max_length=10, choices=Status.choices, default=Status.DRAFT, editable=False
+    )
+    # The address of "view in browser". Nobody can guess it.
+    public_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    queued_at = models.DateTimeField(_("sending started at"), null=True, editable=False)
+    finished_at = models.DateTimeField(_("sending finished at"), null=True, editable=False)
+
+    class Meta:
+        verbose_name = _("newsletter")
+        verbose_name_plural = _("newsletters")
+        ordering = ["-created_at", "-pk"]
+
+    def __str__(self):
+        return self.subject
+
+
+class Delivery(models.Model):
+    """One newsletter for one subscriber. There is only one row, so nobody gets it twice."""
+
+    class Status(models.TextChoices):
+        WAITING = "waiting", _("Waiting")
+        # Saved before the email leaves. After a crash, nobody knows if it did.
+        SENDING = "sending", _("Leaving now")
+        SENT = "sent", pgettext_lazy("email", "Sent")
+        FAILED = "failed", _("Failed")
+        UNCERTAIN = "uncertain", _("Not certain")
+        SKIPPED = "skipped", _("Left out (unsubscribed)")
+
+    newsletter = models.ForeignKey(Newsletter, on_delete=models.CASCADE, related_name="deliveries")
+    # Empty after a subscriber is deleted. The numbers stay right without the address.
+    subscriber = models.ForeignKey(
+        Subscriber, on_delete=models.SET_NULL, null=True, related_name="deliveries"
+    )
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.WAITING)
+    tries = models.PositiveSmallIntegerField(default=0)
+    # The last try. The hourly limit counts these.
+    tried_at = models.DateTimeField(null=True, db_index=True)
+
+    class Meta:
+        verbose_name = _("sent email")
+        verbose_name_plural = _("sent emails")
+        constraints = [
+            models.UniqueConstraint(
+                fields=["newsletter", "subscriber"], name="core_one_email_for_each_subscriber"
+            ),
+        ]
+
+    def __str__(self):
+        return self.get_status_display()

@@ -6,7 +6,8 @@ import logging
 
 from django.conf import settings
 from django.core import signing
-from django.shortcuts import redirect
+from django.http import Http404
+from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
 from django.utils.decorators import method_decorator
 from django.utils.translation import get_language
@@ -16,9 +17,10 @@ from django.views.generic import FormView, TemplateView
 
 from core.client_ip import get_client_ip, hash_ip
 from core.limit import allow_try
-from core.models import SiteSettings, Subscriber
+from core.models import Newsletter, SiteSettings, Subscriber
 from core.sections import get_section
 
+from .emails import email_context, newsletter_context
 from .forms import NewsletterForm
 from .subscribers import confirm, find_by_confirm_token, sign_up, unsubscribe
 
@@ -127,3 +129,21 @@ class UnsubscribeView(LinkView):
 
     def run(self, token):
         return unsubscribe(token)
+
+
+@method_decorator(never_cache, name="dispatch")
+class NewsletterWebView(TemplateView):
+    """A newsletter in the browser, without any personal link. Only the panel sees a draft."""
+
+    template_name = "newsletter/newsletter_email.html"
+
+    def get_context_data(self, public_id, **kwargs):
+        newsletter = get_object_or_404(Newsletter, public_id=public_id, language=get_language())
+        is_draft = newsletter.status == Newsletter.Status.DRAFT
+        if is_draft and not self.request.user.has_perm("core.view_newsletter"):
+            raise Http404("This newsletter was not sent yet.")
+        return super().get_context_data(
+            **email_context(newsletter.language, newsletter.subject),
+            **newsletter_context(newsletter),
+            **kwargs,
+        )

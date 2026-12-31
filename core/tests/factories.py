@@ -1,7 +1,7 @@
 import factory
 from django.utils import timezone
 
-from core.models import Subscriber
+from core.models import Newsletter, Subscriber
 
 
 class SubscriberFactory(factory.django.DjangoModelFactory):
@@ -14,3 +14,14 @@ class SubscriberFactory(factory.django.DjangoModelFactory):
     language = "fa"
     status = Subscriber.Status.CONFIRMED
     confirmed_at = factory.LazyFunction(timezone.now)
+
+
+class NewsletterFactory(factory.django.DjangoModelFactory):
+    """A draft in Persian."""
+
+    class Meta:
+        model = Newsletter
+
+    subject = "خبرنامهٔ نمونه"
+    body_md = "متن نمونه"
+    language = "fa"
