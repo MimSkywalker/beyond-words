@@ -1,6 +1,9 @@
 """The look of the homepage: the main part with its drawing, and the parts below it."""
 
+from io import BytesIO
+
 import pytest
+from PIL import Image
 from playwright.sync_api import expect
 
 from core.models import Author, SiteSettings
@@ -123,6 +126,18 @@ def test_drawing_and_text_at_every_width(open_home, language, width):
     edge = (width - side) / 2 + (74 if width >= 1280 else 40 if is_large else 20)
     start = width - title["x"] - title["width"] if language == "fa" else title["x"]
     assert start == pytest.approx(edge, abs=1)
+
+
+@pytest.mark.parametrize("width", [1024, 1440, 1500, 1920])
+@LANGUAGES
+def test_no_piece_of_the_arc_is_left_in_the_corner(open_home, language, width):
+    page = open_home(language, width)
+    top = page.locator("[data-hero]").bounding_box()["y"]
+    clip = {"x": width - 40 if language == "fa" else 0, "y": top, "width": 40, "height": 40}
+    corner = Image.open(BytesIO(page.screenshot(clip=clip))).convert("RGB")
+    assert corner.getcolors() == [(1600, corner.getpixel((0, 0)))]
+    # The end of the arc is there when the whole arc fits, so that it never stops in the middle.
+    expect(page.locator(".hero-arc-end")).to_be_visible(visible=width == 1920)
 
 
 @LANGUAGES

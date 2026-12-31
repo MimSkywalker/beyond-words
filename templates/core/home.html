@@ -12,7 +12,7 @@
 {% block main_class %}flex-1 wrap-anywhere{% endblock %}
 
 {% block content %}
-  <div class="hero color-band" data-hero>
+  <div class="hero @container color-band" data-hero>
     {% include "components/hero_drawing.html" only %}
     <div class="site-container relative w-full">
       <h1 class="hero-title">{% firstof site.hero_title site.display_name as title %}{{ title|orange_word }}</h1>

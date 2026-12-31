@@ -2,6 +2,8 @@
   The drawing of the main part of the homepage, from the files of the designer. Only a decoration.
   It is made for Persian, and English mirrors it. On a phone it has thicker lines. What goes out of
   the picture is not cut here, so that the long arc also goes on in a wider window.
+  In the large one the long arc has two parts, because a tiny piece of its end would stay in the
+  corner of the window. The end is shown only when the whole arc fits, see `.hero-arc-end`.
 {% endcomment %}
 <div class="hero-drawing" aria-hidden="true" data-hero-drawing>
   <svg class="lg:hidden" viewBox="0 -786 760 1656" data-size="small">
@@ -52,7 +54,8 @@
     <g fill="none">
     <g class="stroke-orange" stroke-width="2">
     <circle cx="34" cy="164" r="316"/>
-    <circle cx="980" cy="298" r="546"/>
+    <path d="M1526 298A546 546 0 1 1 980 -248"/>
+<path class="hero-arc-end" d="M980 -248A546 546 0 0 1 1526 298"/>
     <circle cx="0" cy="834" r="380"/>
     </g>
     <g class="stroke-orange" stroke-width="1.5" stroke-opacity=".55">
